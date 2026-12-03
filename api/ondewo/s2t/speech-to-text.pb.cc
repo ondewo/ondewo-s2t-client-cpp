@@ -143,6 +143,7 @@ PROTOBUF_CONSTEXPR TranscriptionReturnOptions::TranscriptionReturnOptions(
   , /*decltype(_impl_.return_alternative_words_)*/false
   , /*decltype(_impl_.return_word_timing_)*/false
   , /*decltype(_impl_.return_end_of_speech_candidate_)*/false
+  , /*decltype(_impl_.return_turn_decisions_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct TranscriptionReturnOptionsDefaultTypeInternal {
   PROTOBUF_CONSTEXPR TranscriptionReturnOptionsDefaultTypeInternal()
@@ -271,6 +272,7 @@ PROTOBUF_CONSTEXPR TranscribeStreamResponse::TranscribeStreamResponse(
     /*decltype(_impl_.transcriptions_)*/{}
   , /*decltype(_impl_.audio_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
   , /*decltype(_impl_.audio_uuid_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
+  , /*decltype(_impl_.turn_decision_)*/nullptr
   , /*decltype(_impl_.time_)*/0
   , /*decltype(_impl_.final_)*/false
   , /*decltype(_impl_.return_audio_)*/false
@@ -288,6 +290,24 @@ struct TranscribeStreamResponseDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TranscribeStreamResponseDefaultTypeInternal _TranscribeStreamResponse_default_instance_;
+PROTOBUF_CONSTEXPR TurnDecision::TurnDecision(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_._has_bits_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.outcome_)*/0
+  , /*decltype(_impl_.turn_detector_)*/0
+  , /*decltype(_impl_.end_of_turn_probability_)*/0
+  , /*decltype(_impl_.end_of_turn_probability_threshold_)*/0
+  , /*decltype(_impl_.silence_seconds_)*/0} {}
+struct TurnDecisionDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR TurnDecisionDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~TurnDecisionDefaultTypeInternal() {}
+  union {
+    TurnDecision _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 TurnDecisionDefaultTypeInternal _TurnDecision_default_instance_;
 PROTOBUF_CONSTEXPR TranscribeFileRequest::TranscribeFileRequest(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.audio_file_)*/{&::_pbi::fixed_address_empty_string, ::_pbi::ConstantInitialized{}}
@@ -1348,8 +1368,8 @@ struct ListS2tNormalizationPipelinesResponseDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 ListS2tNormalizationPipelinesResponseDefaultTypeInternal _ListS2tNormalizationPipelinesResponse_default_instance_;
 }  // namespace s2t
 }  // namespace ondewo
-static ::_pb::Metadata file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[80];
-static const ::_pb::EnumDescriptor* file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[8];
+static ::_pb::Metadata file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[81];
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[10];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto = nullptr;
 
 const uint32_t TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -1471,6 +1491,7 @@ const uint32_t TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto::offsets[] 
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscriptionReturnOptions, _impl_.return_alternative_words_nr_),
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscriptionReturnOptions, _impl_.return_word_timing_),
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscriptionReturnOptions, _impl_.return_end_of_speech_candidate_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscriptionReturnOptions, _impl_.return_turn_decisions_),
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::UtteranceDetectionOptions, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::UtteranceDetectionOptions, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1561,8 +1582,25 @@ const uint32_t TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto::offsets[] 
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscribeStreamResponse, _impl_.utterance_start_),
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscribeStreamResponse, _impl_.audio_uuid_),
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscribeStreamResponse, _impl_.end_of_speech_candidate_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscribeStreamResponse, _impl_.turn_decision_),
   ::_pbi::kInvalidFieldOffsetTag,
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscribeStreamResponse, _impl_.oneof_config_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TurnDecision, _impl_._has_bits_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TurnDecision, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TurnDecision, _impl_.outcome_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TurnDecision, _impl_.turn_detector_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TurnDecision, _impl_.end_of_turn_probability_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TurnDecision, _impl_.end_of_turn_probability_threshold_),
+  PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TurnDecision, _impl_.silence_seconds_),
+  ~0u,
+  ~0u,
+  0,
+  1,
+  ~0u,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::ondewo::s2t::TranscribeFileRequest, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -2359,79 +2397,80 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 77, 88, -1, sizeof(::ondewo::s2t::S2tCloudProviderConfigGoogle)},
   { 93, 101, -1, sizeof(::ondewo::s2t::S2tCloudProviderConfigMicrosoft)},
   { 103, -1, -1, sizeof(::ondewo::s2t::TranscriptionReturnOptions)},
-  { 118, 131, -1, sizeof(::ondewo::s2t::UtteranceDetectionOptions)},
-  { 136, -1, -1, sizeof(::ondewo::s2t::PostProcessingOptions)},
-  { 146, -1, -1, sizeof(::ondewo::s2t::Transcription)},
-  { 156, -1, -1, sizeof(::ondewo::s2t::TranscriptionAlternative)},
-  { 165, -1, -1, sizeof(::ondewo::s2t::WordDetail)},
-  { 176, -1, -1, sizeof(::ondewo::s2t::WordAlternative)},
-  { 184, -1, -1, sizeof(::ondewo::s2t::TranscribeStreamRequest)},
-  { 194, -1, -1, sizeof(::ondewo::s2t::TranscribeStreamResponse)},
-  { 210, -1, -1, sizeof(::ondewo::s2t::TranscribeFileRequest)},
-  { 218, -1, -1, sizeof(::ondewo::s2t::TranscribeFileResponse)},
-  { 227, -1, -1, sizeof(::ondewo::s2t::S2tPipelineId)},
-  { 234, -1, -1, sizeof(::ondewo::s2t::ListS2tPipelinesRequest)},
-  { 244, -1, -1, sizeof(::ondewo::s2t::ListS2tPipelinesResponse)},
-  { 251, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguagesRequest)},
-  { 259, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguagesResponse)},
-  { 266, -1, -1, sizeof(::ondewo::s2t::ListS2tDomainsRequest)},
-  { 274, -1, -1, sizeof(::ondewo::s2t::ListS2tDomainsResponse)},
-  { 281, -1, -1, sizeof(::ondewo::s2t::S2tGetServiceInfoResponse)},
-  { 288, -1, -1, sizeof(::ondewo::s2t::Speech2TextConfig)},
-  { 302, -1, -1, sizeof(::ondewo::s2t::S2tDescription)},
-  { 312, -1, -1, sizeof(::ondewo::s2t::S2tInference)},
-  { 321, -1, -1, sizeof(::ondewo::s2t::AcousticModels)},
-  { 337, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceAmazon)},
-  { 349, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceDeepgram)},
-  { 362, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceGoogle)},
-  { 375, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceMicrosoft)},
-  { 384, -1, -1, sizeof(::ondewo::s2t::Whisper)},
-  { 394, -1, -1, sizeof(::ondewo::s2t::WhisperTriton)},
-  { 408, -1, -1, sizeof(::ondewo::s2t::Wav2Vec)},
-  { 416, -1, -1, sizeof(::ondewo::s2t::Wav2VecTriton)},
-  { 428, -1, -1, sizeof(::ondewo::s2t::Parakeet)},
-  { 439, -1, -1, sizeof(::ondewo::s2t::PtFiles)},
-  { 447, -1, -1, sizeof(::ondewo::s2t::CkptFile)},
-  { 454, -1, -1, sizeof(::ondewo::s2t::LanguageModels)},
-  { 465, -1, -1, sizeof(::ondewo::s2t::StreamingServer)},
-  { 475, 488, -1, sizeof(::ondewo::s2t::StreamingSpeechRecognition)},
-  { 495, 514, -1, sizeof(::ondewo::s2t::TurnDetectionOptions)},
-  { 526, 535, -1, sizeof(::ondewo::s2t::TurnDetectionChatLlmOptions)},
-  { 538, 549, -1, sizeof(::ondewo::s2t::TurnDetectionEndOfUtteranceLlmOptions)},
-  { 554, 562, -1, sizeof(::ondewo::s2t::TurnDetectionOndewoDeOptions)},
-  { 564, 572, -1, sizeof(::ondewo::s2t::TurnDetectionOndewoDeFusionOptions)},
-  { 574, 586, -1, sizeof(::ondewo::s2t::TurnDetectionPipecatSmartTurnOptions)},
-  { 592, -1, -1, sizeof(::ondewo::s2t::TurnDetectionConversationContext)},
-  { 599, -1, -1, sizeof(::ondewo::s2t::TurnDetectionContextTurn)},
-  { 607, -1, -1, sizeof(::ondewo::s2t::TurnDetectionHoldBands)},
-  { 614, -1, -1, sizeof(::ondewo::s2t::TurnDetectionHoldBand)},
-  { 622, 630, -1, sizeof(::ondewo::s2t::OpenaiLlmOptions_DefaultHeadersEntry_DoNotUse)},
-  { 632, 640, -1, sizeof(::ondewo::s2t::OpenaiLlmOptions_LogitBiasEntry_DoNotUse)},
-  { 642, 682, -1, sizeof(::ondewo::s2t::OpenaiLlmOptions)},
-  { 716, -1, -1, sizeof(::ondewo::s2t::VoiceActivityDetection)},
-  { 729, -1, -1, sizeof(::ondewo::s2t::Pyannote)},
-  { 741, 755, -1, sizeof(::ondewo::s2t::Silero)},
-  { 763, 776, -1, sizeof(::ondewo::s2t::WespeakerTsd)},
-  { 783, -1, -1, sizeof(::ondewo::s2t::PostProcessing)},
-  { 791, -1, -1, sizeof(::ondewo::s2t::PostProcessors)},
-  { 800, -1, -1, sizeof(::ondewo::s2t::SymSpell)},
-  { 809, -1, -1, sizeof(::ondewo::s2t::S2tNormalization)},
-  { 817, 835, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessing)},
-  { 847, 856, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingTranslationOptions)},
-  { 859, 872, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingInverseNormalizationOptions)},
-  { 879, 892, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingNormalizationOptions)},
-  { 899, 909, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingSummarizationOptions)},
-  { 913, 921, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingSubTaskOptions)},
-  { 923, -1, -1, sizeof(::ondewo::s2t::Logging)},
-  { 931, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguageModelsRequest)},
-  { 938, -1, -1, sizeof(::ondewo::s2t::LanguageModelPipelineId)},
-  { 946, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguageModelsResponse)},
-  { 953, -1, -1, sizeof(::ondewo::s2t::CreateUserLanguageModelRequest)},
-  { 960, -1, -1, sizeof(::ondewo::s2t::DeleteUserLanguageModelRequest)},
-  { 967, -1, -1, sizeof(::ondewo::s2t::AddDataToUserLanguageModelRequest)},
-  { 975, -1, -1, sizeof(::ondewo::s2t::TrainUserLanguageModelRequest)},
-  { 983, -1, -1, sizeof(::ondewo::s2t::ListS2tNormalizationPipelinesRequest)},
-  { 990, -1, -1, sizeof(::ondewo::s2t::ListS2tNormalizationPipelinesResponse)},
+  { 119, 132, -1, sizeof(::ondewo::s2t::UtteranceDetectionOptions)},
+  { 137, -1, -1, sizeof(::ondewo::s2t::PostProcessingOptions)},
+  { 147, -1, -1, sizeof(::ondewo::s2t::Transcription)},
+  { 157, -1, -1, sizeof(::ondewo::s2t::TranscriptionAlternative)},
+  { 166, -1, -1, sizeof(::ondewo::s2t::WordDetail)},
+  { 177, -1, -1, sizeof(::ondewo::s2t::WordAlternative)},
+  { 185, -1, -1, sizeof(::ondewo::s2t::TranscribeStreamRequest)},
+  { 195, -1, -1, sizeof(::ondewo::s2t::TranscribeStreamResponse)},
+  { 212, 223, -1, sizeof(::ondewo::s2t::TurnDecision)},
+  { 228, -1, -1, sizeof(::ondewo::s2t::TranscribeFileRequest)},
+  { 236, -1, -1, sizeof(::ondewo::s2t::TranscribeFileResponse)},
+  { 245, -1, -1, sizeof(::ondewo::s2t::S2tPipelineId)},
+  { 252, -1, -1, sizeof(::ondewo::s2t::ListS2tPipelinesRequest)},
+  { 262, -1, -1, sizeof(::ondewo::s2t::ListS2tPipelinesResponse)},
+  { 269, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguagesRequest)},
+  { 277, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguagesResponse)},
+  { 284, -1, -1, sizeof(::ondewo::s2t::ListS2tDomainsRequest)},
+  { 292, -1, -1, sizeof(::ondewo::s2t::ListS2tDomainsResponse)},
+  { 299, -1, -1, sizeof(::ondewo::s2t::S2tGetServiceInfoResponse)},
+  { 306, -1, -1, sizeof(::ondewo::s2t::Speech2TextConfig)},
+  { 320, -1, -1, sizeof(::ondewo::s2t::S2tDescription)},
+  { 330, -1, -1, sizeof(::ondewo::s2t::S2tInference)},
+  { 339, -1, -1, sizeof(::ondewo::s2t::AcousticModels)},
+  { 355, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceAmazon)},
+  { 367, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceDeepgram)},
+  { 380, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceGoogle)},
+  { 393, -1, -1, sizeof(::ondewo::s2t::S2tCloudServiceMicrosoft)},
+  { 402, -1, -1, sizeof(::ondewo::s2t::Whisper)},
+  { 412, -1, -1, sizeof(::ondewo::s2t::WhisperTriton)},
+  { 426, -1, -1, sizeof(::ondewo::s2t::Wav2Vec)},
+  { 434, -1, -1, sizeof(::ondewo::s2t::Wav2VecTriton)},
+  { 446, -1, -1, sizeof(::ondewo::s2t::Parakeet)},
+  { 457, -1, -1, sizeof(::ondewo::s2t::PtFiles)},
+  { 465, -1, -1, sizeof(::ondewo::s2t::CkptFile)},
+  { 472, -1, -1, sizeof(::ondewo::s2t::LanguageModels)},
+  { 483, -1, -1, sizeof(::ondewo::s2t::StreamingServer)},
+  { 493, 506, -1, sizeof(::ondewo::s2t::StreamingSpeechRecognition)},
+  { 513, 532, -1, sizeof(::ondewo::s2t::TurnDetectionOptions)},
+  { 544, 553, -1, sizeof(::ondewo::s2t::TurnDetectionChatLlmOptions)},
+  { 556, 567, -1, sizeof(::ondewo::s2t::TurnDetectionEndOfUtteranceLlmOptions)},
+  { 572, 580, -1, sizeof(::ondewo::s2t::TurnDetectionOndewoDeOptions)},
+  { 582, 590, -1, sizeof(::ondewo::s2t::TurnDetectionOndewoDeFusionOptions)},
+  { 592, 604, -1, sizeof(::ondewo::s2t::TurnDetectionPipecatSmartTurnOptions)},
+  { 610, -1, -1, sizeof(::ondewo::s2t::TurnDetectionConversationContext)},
+  { 617, -1, -1, sizeof(::ondewo::s2t::TurnDetectionContextTurn)},
+  { 625, -1, -1, sizeof(::ondewo::s2t::TurnDetectionHoldBands)},
+  { 632, -1, -1, sizeof(::ondewo::s2t::TurnDetectionHoldBand)},
+  { 640, 648, -1, sizeof(::ondewo::s2t::OpenaiLlmOptions_DefaultHeadersEntry_DoNotUse)},
+  { 650, 658, -1, sizeof(::ondewo::s2t::OpenaiLlmOptions_LogitBiasEntry_DoNotUse)},
+  { 660, 700, -1, sizeof(::ondewo::s2t::OpenaiLlmOptions)},
+  { 734, -1, -1, sizeof(::ondewo::s2t::VoiceActivityDetection)},
+  { 747, -1, -1, sizeof(::ondewo::s2t::Pyannote)},
+  { 759, 773, -1, sizeof(::ondewo::s2t::Silero)},
+  { 781, 794, -1, sizeof(::ondewo::s2t::WespeakerTsd)},
+  { 801, -1, -1, sizeof(::ondewo::s2t::PostProcessing)},
+  { 809, -1, -1, sizeof(::ondewo::s2t::PostProcessors)},
+  { 818, -1, -1, sizeof(::ondewo::s2t::SymSpell)},
+  { 827, -1, -1, sizeof(::ondewo::s2t::S2tNormalization)},
+  { 835, 853, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessing)},
+  { 865, 874, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingTranslationOptions)},
+  { 877, 890, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingInverseNormalizationOptions)},
+  { 897, 910, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingNormalizationOptions)},
+  { 917, 927, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingSummarizationOptions)},
+  { 931, 939, -1, sizeof(::ondewo::s2t::S2tLlmPostProcessingSubTaskOptions)},
+  { 941, -1, -1, sizeof(::ondewo::s2t::Logging)},
+  { 949, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguageModelsRequest)},
+  { 956, -1, -1, sizeof(::ondewo::s2t::LanguageModelPipelineId)},
+  { 964, -1, -1, sizeof(::ondewo::s2t::ListS2tLanguageModelsResponse)},
+  { 971, -1, -1, sizeof(::ondewo::s2t::CreateUserLanguageModelRequest)},
+  { 978, -1, -1, sizeof(::ondewo::s2t::DeleteUserLanguageModelRequest)},
+  { 985, -1, -1, sizeof(::ondewo::s2t::AddDataToUserLanguageModelRequest)},
+  { 993, -1, -1, sizeof(::ondewo::s2t::TrainUserLanguageModelRequest)},
+  { 1001, -1, -1, sizeof(::ondewo::s2t::ListS2tNormalizationPipelinesRequest)},
+  { 1008, -1, -1, sizeof(::ondewo::s2t::ListS2tNormalizationPipelinesResponse)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -2450,6 +2489,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::ondewo::s2t::_WordAlternative_default_instance_._instance,
   &::ondewo::s2t::_TranscribeStreamRequest_default_instance_._instance,
   &::ondewo::s2t::_TranscribeStreamResponse_default_instance_._instance,
+  &::ondewo::s2t::_TurnDecision_default_instance_._instance,
   &::ondewo::s2t::_TranscribeFileRequest_default_instance_._instance,
   &::ondewo::s2t::_TranscribeFileResponse_default_instance_._instance,
   &::ondewo::s2t::_S2tPipelineId_default_instance_._instance,
@@ -2580,7 +2620,7 @@ const char descriptor_table_protodef_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[]
   "n_api\030\001 \001(\010H\000\210\001\001\022\'\n\032use_detailed_output_"
   "format\030\002 \001(\010H\001\210\001\001B\035\n\033_use_fast_transcrip"
   "tion_apiB\035\n\033_use_detailed_output_format\""
-  "\327\002\n\032TranscriptionReturnOptions\022\036\n\026return"
+  "\366\002\n\032TranscriptionReturnOptions\022\036\n\026return"
   "_start_of_speech\030\001 \001(\010\022\024\n\014return_audio\030\002"
   " \001(\010\022\037\n\027return_confidence_score\030\003 \001(\010\022)\n"
   "!return_alternative_transcriptions\030\004 \001(\010"
@@ -2588,466 +2628,489 @@ const char descriptor_table_protodef_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[]
   "\030\005 \001(\005\022 \n\030return_alternative_words\030\006 \001(\010"
   "\022#\n\033return_alternative_words_nr\030\007 \001(\005\022\032\n"
   "\022return_word_timing\030\010 \001(\010\022&\n\036return_end_"
-  "of_speech_candidate\030\t \001(\010\"\337\002\n\031UtteranceD"
-  "etectionOptions\022\036\n\024transcribe_not_final\030"
-  "\001 \001(\010H\000\022\032\n\022next_chunk_timeout\030\002 \001(\002\022:\n\016t"
-  "urn_detection\030\003 \001(\0132 .ondewo.s2t.TurnDet"
-  "ectionOptionsH\001\022!\n\024min_audio_chunk_size\030"
-  "\004 \001(\003H\002\210\001\001\0220\n#transcribe_not_final_perio"
-  "d_seconds\030\005 \001(\002H\003\210\001\001B\034\n\032oneof_transcribe"
-  "_not_finalB\026\n\024oneof_turn_detectionB\027\n\025_m"
-  "in_audio_chunk_sizeB&\n$_transcribe_not_f"
-  "inal_period_seconds\"\220\001\n\025PostProcessingOp"
-  "tions\022\033\n\023spelling_correction\030\001 \001(\010\022\021\n\tno"
-  "rmalize\030\002 \001(\010\022*\n\006config\030\003 \001(\0132\032.ondewo.s"
-  "2t.PostProcessing\022\033\n\023llm_post_processing"
-  "\030\004 \001(\010\"\243\001\n\rTranscription\022\025\n\rtranscriptio"
-  "n\030\001 \001(\t\022\030\n\020confidence_score\030\002 \001(\002\022%\n\005wor"
-  "ds\030\003 \003(\0132\026.ondewo.s2t.WordDetail\022:\n\014alte"
-  "rnatives\030\004 \003(\0132$.ondewo.s2t.Transcriptio"
-  "nAlternative\"i\n\030TranscriptionAlternative"
-  "\022\022\n\ntranscript\030\001 \001(\t\022\022\n\nconfidence\030\002 \001(\002"
-  "\022%\n\005words\030\003 \003(\0132\026.ondewo.s2t.WordDetail\""
-  "\214\001\n\nWordDetail\022\022\n\nstart_time\030\001 \001(\002\022\020\n\010en"
-  "d_time\030\002 \001(\002\022\014\n\004word\030\003 \001(\t\022\022\n\nconfidence"
-  "\030\004 \001(\002\0226\n\021word_alternatives\030\005 \003(\0132\033.onde"
-  "wo.s2t.WordAlternative\"3\n\017WordAlternativ"
-  "e\022\014\n\004word\030\001 \001(\t\022\022\n\nconfidence\030\002 \001(\002\"\216\001\n\027"
-  "TranscribeStreamRequest\022\023\n\013audio_chunk\030\001"
-  " \001(\014\022\025\n\rend_of_stream\030\002 \001(\010\0223\n\006config\030\003 "
-  "\001(\0132#.ondewo.s2t.TranscribeRequestConfig"
-  "\022\022\n\nmute_audio\030\004 \001(\010\"\244\002\n\030TranscribeStrea"
-  "mResponse\0221\n\016transcriptions\030\001 \003(\0132\031.onde"
-  "wo.s2t.Transcription\022\014\n\004time\030\002 \001(\002\022\r\n\005fi"
-  "nal\030\003 \001(\010\022\024\n\014return_audio\030\004 \001(\010\022\r\n\005audio"
-  "\030\005 \001(\014\022\027\n\017utterance_start\030\006 \001(\010\022\022\n\naudio"
-  "_uuid\030\007 \001(\t\022\037\n\027end_of_speech_candidate\030\t"
-  " \001(\010\0225\n\006config\030\010 \001(\0132#.ondewo.s2t.Transc"
-  "ribeRequestConfigH\000B\016\n\014oneof_config\"`\n\025T"
-  "ranscribeFileRequest\022\022\n\naudio_file\030\001 \001(\014"
-  "\0223\n\006config\030\002 \001(\0132#.ondewo.s2t.Transcribe"
-  "RequestConfig\"m\n\026TranscribeFileResponse\022"
-  "1\n\016transcriptions\030\001 \003(\0132\031.ondewo.s2t.Tra"
-  "nscription\022\014\n\004time\030\002 \001(\002\022\022\n\naudio_uuid\030\003"
-  " \001(\t\"\033\n\rS2tPipelineId\022\n\n\002id\030\001 \001(\t\"o\n\027Lis"
-  "tS2tPipelinesRequest\022\021\n\tlanguages\030\001 \003(\t\022"
-  "\027\n\017pipeline_owners\030\002 \003(\t\022\017\n\007domains\030\003 \003("
-  "\t\022\027\n\017registered_only\030\004 \001(\010\"S\n\030ListS2tPip"
-  "elinesResponse\0227\n\020pipeline_configs\030\001 \003(\013"
-  "2\035.ondewo.s2t.Speech2TextConfig\"C\n\027ListS"
-  "2tLanguagesRequest\022\017\n\007domains\030\001 \003(\t\022\027\n\017p"
-  "ipeline_owners\030\002 \003(\t\"-\n\030ListS2tLanguages"
-  "Response\022\021\n\tlanguages\030\001 \003(\t\"C\n\025ListS2tDo"
-  "mainsRequest\022\021\n\tlanguages\030\001 \003(\t\022\027\n\017pipel"
-  "ine_owners\030\002 \003(\t\")\n\026ListS2tDomainsRespon"
-  "se\022\017\n\007domains\030\001 \003(\t\",\n\031S2tGetServiceInfo"
-  "Response\022\017\n\007version\030\001 \001(\t\"\345\002\n\021Speech2Tex"
-  "tConfig\022\n\n\002id\030\001 \001(\t\022/\n\013description\030\002 \001(\013"
-  "2\032.ondewo.s2t.S2tDescription\022\016\n\006active\030\003"
-  " \001(\010\022+\n\tinference\030\004 \001(\0132\030.ondewo.s2t.S2t"
-  "Inference\0225\n\020streaming_server\030\005 \001(\0132\033.on"
-  "dewo.s2t.StreamingServer\022D\n\030voice_activi"
-  "ty_detection\030\006 \001(\0132\".ondewo.s2t.VoiceAct"
-  "ivityDetection\0223\n\017post_processing\030\007 \001(\0132"
-  "\032.ondewo.s2t.PostProcessing\022$\n\007logging\030\010"
-  " \001(\0132\023.ondewo.s2t.Logging\"\\\n\016S2tDescript"
-  "ion\022\020\n\010language\030\001 \001(\t\022\026\n\016pipeline_owner\030"
-  "\002 \001(\t\022\016\n\006domain\030\003 \001(\t\022\020\n\010comments\030\004 \001(\t\""
-  "\261\001\n\014S2tInference\0223\n\017acoustic_models\030\001 \001("
-  "\0132\032.ondewo.s2t.AcousticModels\0223\n\017languag"
-  "e_models\030\002 \001(\0132\032.ondewo.s2t.LanguageMode"
-  "ls\0227\n\021inference_backend\030\003 \001(\0162\034.ondewo.s"
-  "2t.InferenceBackend\"\226\004\n\016AcousticModels\022\014"
-  "\n\004type\030\001 \001(\t\022$\n\007wav2vec\030\002 \001(\0132\023.ondewo.s"
-  "2t.Wav2Vec\0221\n\016wav2vec_triton\030\003 \001(\0132\031.ond"
-  "ewo.s2t.Wav2VecTriton\022$\n\007whisper\030\004 \001(\0132\023"
-  ".ondewo.s2t.Whisper\0221\n\016whisper_triton\030\005 "
-  "\001(\0132\031.ondewo.s2t.WhisperTriton\022C\n\030s2t_cl"
-  "oud_service_amazon\030\006 \001(\0132!.ondewo.s2t.S2"
-  "tCloudServiceAmazon\022G\n\032s2t_cloud_service"
-  "_deepgram\030\007 \001(\0132#.ondewo.s2t.S2tCloudSer"
-  "viceDeepgram\022C\n\030s2t_cloud_service_google"
-  "\030\010 \001(\0132!.ondewo.s2t.S2tCloudServiceGoogl"
-  "e\022I\n\033s2t_cloud_service_microsoft\030\t \001(\0132$"
-  ".ondewo.s2t.S2tCloudServiceMicrosoft\022&\n\010"
-  "parakeet\030\n \001(\0132\024.ondewo.s2t.Parakeet\"\315\001\n"
-  "\025S2tCloudServiceAmazon\022\020\n\010language\030\001 \001(\t"
-  "\022\033\n\023streaming_available\030\002 \001(\010\022,\n$enable_"
-  "partial_results_stabilization\030\003 \001(\010\022!\n\031p"
-  "artial_results_stability\030\004 \001(\t\022\033\n\023langua"
-  "ge_model_name\030\005 \001(\t\022\027\n\017vocabulary_name\030\006"
-  " \001(\t\"\243\001\n\027S2tCloudServiceDeepgram\022\022\n\nmode"
-  "l_name\030\001 \001(\t\022\020\n\010language\030\002 \001(\t\022\021\n\tpunctu"
-  "ate\030\003 \001(\010\022\024\n\014smart_format\030\004 \001(\010\022\020\n\010numer"
-  "als\030\005 \001(\010\022\024\n\014measurements\030\006 \001(\010\022\021\n\tdicta"
-  "tion\030\007 \001(\010\"\341\001\n\025S2tCloudServiceGoogle\022\022\n\n"
-  "model_name\030\001 \001(\t\022\020\n\010language\030\002 \001(\t\022$\n\034en"
-  "able_automatic_punctuation\030\003 \001(\010\022 \n\030enab"
-  "le_word_time_offsets\030\004 \001(\010\022\036\n\026enable_wor"
-  "d_confidence\030\005 \001(\010\022 \n\030transcript_normali"
-  "zation\030\006 \001(\010\022\030\n\020max_alternatives\030\007 \001(\005\"t"
-  "\n\030S2tCloudServiceMicrosoft\022\020\n\010language\030\001"
-  " \001(\t\022\"\n\032use_fast_transcription_api\030\002 \001(\010"
-  "\022\"\n\032use_detailed_output_format\030\003 \001(\010\"N\n\007"
-  "Whisper\022\022\n\nmodel_path\030\001 \001(\t\022\017\n\007use_gpu\030\002"
-  " \001(\010\022\020\n\010language\030\003 \001(\t\022\014\n\004task\030\004 \001(\t\"\326\001\n"
-  "\rWhisperTriton\022\026\n\016processor_path\030\001 \001(\t\022\031"
-  "\n\021triton_model_name\030\002 \001(\t\022\034\n\024triton_mode"
-  "l_version\030\003 \001(\t\022\034\n\024check_status_timeout\030"
-  "\004 \001(\003\022\020\n\010language\030\005 \001(\t\022\014\n\004task\030\006 \001(\t\022\032\n"
-  "\022triton_server_host\030\007 \001(\t\022\032\n\022triton_serv"
-  "er_port\030\010 \001(\003\".\n\007Wav2Vec\022\022\n\nmodel_path\030\001"
-  " \001(\t\022\017\n\007use_gpu\030\002 \001(\010\"\266\001\n\rWav2VecTriton\022"
-  "\026\n\016processor_path\030\001 \001(\t\022\031\n\021triton_model_"
-  "name\030\002 \001(\t\022\034\n\024triton_model_version\030\003 \001(\t"
-  "\022\034\n\024check_status_timeout\030\004 \001(\003\022\032\n\022triton"
-  "_server_host\030\005 \001(\t\022\032\n\022triton_server_port"
-  "\030\006 \001(\003\"\231\001\n\010Parakeet\022\031\n\021triton_model_name"
-  "\030\001 \001(\t\022\034\n\024triton_model_version\030\002 \001(\t\022\034\n\024"
-  "check_status_timeout\030\003 \001(\003\022\032\n\022triton_ser"
-  "ver_host\030\004 \001(\t\022\032\n\022triton_server_port\030\005 \001"
-  "(\003\"%\n\007PtFiles\022\014\n\004path\030\001 \001(\t\022\014\n\004step\030\002 \001("
-  "\t\"\030\n\010CkptFile\022\014\n\004path\030\001 \001(\t\"\210\001\n\016Language"
-  "Models\022\014\n\004path\030\001 \001(\t\022\021\n\tbeam_size\030\002 \001(\003\022"
-  "\022\n\ndefault_lm\030\003 \001(\t\022 \n\030beam_search_score"
-  "r_alpha\030\004 \001(\002\022\037\n\027beam_search_scorer_beta"
-  "\030\005 \001(\002\"\221\001\n\017StreamingServer\022\014\n\004host\030\001 \001(\t"
-  "\022\014\n\004port\030\002 \001(\003\022\024\n\014output_style\030\003 \001(\t\022L\n\034"
-  "streaming_speech_recognition\030\004 \001(\0132&.ond"
-  "ewo.s2t.StreamingSpeechRecognition\"\326\002\n\032S"
-  "treamingSpeechRecognition\022!\n\024transcribe_"
-  "not_final\030\001 \001(\010H\000\210\001\001\022\027\n\017decoding_method\030"
-  "\002 \001(\t\022\025\n\rsampling_rate\030\003 \001(\003\022\034\n\024min_audi"
-  "o_chunk_size\030\004 \001(\003\022\032\n\022next_chunk_timeout"
-  "\030\005 \001(\002\0228\n\016turn_detection\030\006 \001(\0132 .ondewo."
-  "s2t.TurnDetectionOptions\0220\n#transcribe_n"
-  "ot_final_period_seconds\030\007 \001(\002H\001\210\001\001B\027\n\025_t"
-  "ranscribe_not_finalB&\n$_transcribe_not_f"
-  "inal_period_seconds\"\335\010\n\024TurnDetectionOpt"
-  "ions\022\023\n\006active\030\001 \001(\010H\001\210\001\001\022&\n\031full_uttera"
-  "nce_deployment\030\002 \001(\010H\002\210\001\001\022-\n\034turn_detect"
-  "ion_system_prompt\030\003 \001(\tB\002\030\001H\003\210\001\001\022+\n\032turn"
-  "_detection_user_prompt\030\004 \001(\tB\002\030\001H\004\210\001\001\022P\n"
-  "!turn_detection_llm_openai_options\030\005 \001(\013"
-  "2\034.ondewo.s2t.OpenaiLlmOptionsB\002\030\001H\005\210\001\001\022"
-  "+\n\036incomplete_max_silence_seconds\030\006 \001(\002H"
-  "\006\210\001\001\022^\n#turn_detection_conversation_cont"
-  "ext\030\007 \001(\0132,.ondewo.s2t.TurnDetectionConv"
-  "ersationContextH\007\210\001\001\022R\n\037turn_detection_c"
-  "hat_llm_options\030\010 \001(\0132\'.ondewo.s2t.TurnD"
-  "etectionChatLlmOptionsH\000\022h\n+turn_detecti"
-  "on_end_of_utterance_llm_options\030\t \001(\01321."
-  "ondewo.s2t.TurnDetectionEndOfUtteranceLl"
-  "mOptionsH\000\022T\n turn_detection_ondewo_de_o"
-  "ptions\030\n \001(\0132(.ondewo.s2t.TurnDetectionO"
-  "ndewoDeOptionsH\000\022a\n\'turn_detection_ondew"
-  "o_de_fusion_options\030\013 \001(\0132..ondewo.s2t.T"
-  "urnDetectionOndewoDeFusionOptionsH\000\022e\n)t"
-  "urn_detection_pipecat_smart_turn_options"
-  "\030\014 \001(\01320.ondewo.s2t.TurnDetectionPipecat"
-  "SmartTurnOptionsH\000B\025\n\023oneof_turn_detecto"
-  "rB\t\n\007_activeB\034\n\032_full_utterance_deployme"
-  "ntB\037\n\035_turn_detection_system_promptB\035\n\033_"
-  "turn_detection_user_promptB$\n\"_turn_dete"
-  "ction_llm_openai_optionsB!\n\037_incomplete_"
-  "max_silence_secondsB&\n$_turn_detection_c"
-  "onversation_context\"\313\001\n\033TurnDetectionCha"
-  "tLlmOptions\022=\n\022openai_llm_options\030\001 \001(\0132"
-  "\034.ondewo.s2t.OpenaiLlmOptionsH\000\210\001\001\022\032\n\rsy"
-  "stem_prompt\030\002 \001(\tH\001\210\001\001\022\030\n\013user_prompt\030\003 "
-  "\001(\tH\002\210\001\001B\025\n\023_openai_llm_optionsB\020\n\016_syst"
-  "em_promptB\016\n\014_user_prompt\"\255\003\n%TurnDetect"
-  "ionEndOfUtteranceLlmOptions\022=\n\022openai_ll"
-  "m_options\030\001 \001(\0132\034.ondewo.s2t.OpenaiLlmOp"
-  "tionsH\000\210\001\001\022.\n!end_of_turn_probability_th"
-  "reshold\030\002 \001(\002H\001\210\001\001\022J\n\031turn_detection_hol"
-  "d_bands\030\003 \001(\0132\".ondewo.s2t.TurnDetection"
-  "HoldBandsH\002\210\001\001\022 \n\023uncertain_min_words\030\004 "
-  "\001(\rH\003\210\001\001\022\036\n\021exact_probability\030\005 \001(\010H\004\210\001\001"
-  "B\025\n\023_openai_llm_optionsB$\n\"_end_of_turn_"
-  "probability_thresholdB\034\n\032_turn_detection"
-  "_hold_bandsB\026\n\024_uncertain_min_wordsB\024\n\022_"
-  "exact_probability\"\312\001\n\034TurnDetectionOndew"
-  "oDeOptions\022=\n\022openai_llm_options\030\001 \001(\0132\034"
+  "of_speech_candidate\030\t \001(\010\022\035\n\025return_turn"
+  "_decisions\030\n \001(\010\"\337\002\n\031UtteranceDetectionO"
+  "ptions\022\036\n\024transcribe_not_final\030\001 \001(\010H\000\022\032"
+  "\n\022next_chunk_timeout\030\002 \001(\002\022:\n\016turn_detec"
+  "tion\030\003 \001(\0132 .ondewo.s2t.TurnDetectionOpt"
+  "ionsH\001\022!\n\024min_audio_chunk_size\030\004 \001(\003H\002\210\001"
+  "\001\0220\n#transcribe_not_final_period_seconds"
+  "\030\005 \001(\002H\003\210\001\001B\034\n\032oneof_transcribe_not_fina"
+  "lB\026\n\024oneof_turn_detectionB\027\n\025_min_audio_"
+  "chunk_sizeB&\n$_transcribe_not_final_peri"
+  "od_seconds\"\220\001\n\025PostProcessingOptions\022\033\n\023"
+  "spelling_correction\030\001 \001(\010\022\021\n\tnormalize\030\002"
+  " \001(\010\022*\n\006config\030\003 \001(\0132\032.ondewo.s2t.PostPr"
+  "ocessing\022\033\n\023llm_post_processing\030\004 \001(\010\"\243\001"
+  "\n\rTranscription\022\025\n\rtranscription\030\001 \001(\t\022\030"
+  "\n\020confidence_score\030\002 \001(\002\022%\n\005words\030\003 \003(\0132"
+  "\026.ondewo.s2t.WordDetail\022:\n\014alternatives\030"
+  "\004 \003(\0132$.ondewo.s2t.TranscriptionAlternat"
+  "ive\"i\n\030TranscriptionAlternative\022\022\n\ntrans"
+  "cript\030\001 \001(\t\022\022\n\nconfidence\030\002 \001(\002\022%\n\005words"
+  "\030\003 \003(\0132\026.ondewo.s2t.WordDetail\"\214\001\n\nWordD"
+  "etail\022\022\n\nstart_time\030\001 \001(\002\022\020\n\010end_time\030\002 "
+  "\001(\002\022\014\n\004word\030\003 \001(\t\022\022\n\nconfidence\030\004 \001(\002\0226\n"
+  "\021word_alternatives\030\005 \003(\0132\033.ondewo.s2t.Wo"
+  "rdAlternative\"3\n\017WordAlternative\022\014\n\004word"
+  "\030\001 \001(\t\022\022\n\nconfidence\030\002 \001(\002\"\216\001\n\027Transcrib"
+  "eStreamRequest\022\023\n\013audio_chunk\030\001 \001(\014\022\025\n\re"
+  "nd_of_stream\030\002 \001(\010\0223\n\006config\030\003 \001(\0132#.ond"
+  "ewo.s2t.TranscribeRequestConfig\022\022\n\nmute_"
+  "audio\030\004 \001(\010\"\325\002\n\030TranscribeStreamResponse"
+  "\0221\n\016transcriptions\030\001 \003(\0132\031.ondewo.s2t.Tr"
+  "anscription\022\014\n\004time\030\002 \001(\002\022\r\n\005final\030\003 \001(\010"
+  "\022\024\n\014return_audio\030\004 \001(\010\022\r\n\005audio\030\005 \001(\014\022\027\n"
+  "\017utterance_start\030\006 \001(\010\022\022\n\naudio_uuid\030\007 \001"
+  "(\t\022\037\n\027end_of_speech_candidate\030\t \001(\010\022/\n\rt"
+  "urn_decision\030\n \001(\0132\030.ondewo.s2t.TurnDeci"
+  "sion\0225\n\006config\030\010 \001(\0132#.ondewo.s2t.Transc"
+  "ribeRequestConfigH\000B\016\n\014oneof_config\"\334\006\n\014"
+  "TurnDecision\0221\n\007outcome\030\001 \001(\0162 .ondewo.s"
+  "2t.TurnDecision.Outcome\022<\n\rturn_detector"
+  "\030\002 \001(\0162%.ondewo.s2t.TurnDecision.TurnDet"
+  "ector\022$\n\027end_of_turn_probability\030\003 \001(\002H\000"
+  "\210\001\001\022.\n!end_of_turn_probability_threshold"
+  "\030\004 \001(\002H\001\210\001\001\022\027\n\017silence_seconds\030\005 \001(\002\"\316\002\n"
+  "\007Outcome\022\027\n\023OUTCOME_UNSPECIFIED\020\000\022\030\n\024OUT"
+  "COME_NOT_FINISHED\020\001\022\026\n\022OUTCOME_NO_VERDIC"
+  "T\020\002\022\033\n\027OUTCOME_DICTATION_GUARD\020\003\022\032\n\026OUTC"
+  "OME_HOLD_UNCERTAIN\020\004\022\032\n\026OUTCOME_HOLD_MIN"
+  "_DELAY\020\005\022\024\n\020OUTCOME_FINISHED\020\006\022\030\n\024OUTCOM"
+  "E_HOLD_ELAPSED\020\007\022\031\n\025OUTCOME_SILENCE_LIMI"
+  "T\020\010\022\031\n\025OUTCOME_END_OF_SPEECH\020\t\022\"\n\036OUTCOM"
+  "E_MAX_UTTERANCE_DURATION\020\n\022\031\n\025OUTCOME_EN"
+  "D_OF_STREAM\020\013\"\330\001\n\014TurnDetector\022\035\n\031TURN_D"
+  "ETECTOR_UNSPECIFIED\020\000\022\032\n\026TURN_DETECTOR_C"
+  "HAT_LLM\020\001\022&\n\"TURN_DETECTOR_END_OF_UTTERA"
+  "NCE_LLM\020\002\022\033\n\027TURN_DETECTOR_ONDEWO_DE\020\003\022\""
+  "\n\036TURN_DETECTOR_ONDEWO_DE_FUSION\020\004\022$\n TU"
+  "RN_DETECTOR_PIPECAT_SMART_TURN\020\005B\032\n\030_end"
+  "_of_turn_probabilityB$\n\"_end_of_turn_pro"
+  "bability_threshold\"`\n\025TranscribeFileRequ"
+  "est\022\022\n\naudio_file\030\001 \001(\014\0223\n\006config\030\002 \001(\0132"
+  "#.ondewo.s2t.TranscribeRequestConfig\"m\n\026"
+  "TranscribeFileResponse\0221\n\016transcriptions"
+  "\030\001 \003(\0132\031.ondewo.s2t.Transcription\022\014\n\004tim"
+  "e\030\002 \001(\002\022\022\n\naudio_uuid\030\003 \001(\t\"\033\n\rS2tPipeli"
+  "neId\022\n\n\002id\030\001 \001(\t\"o\n\027ListS2tPipelinesRequ"
+  "est\022\021\n\tlanguages\030\001 \003(\t\022\027\n\017pipeline_owner"
+  "s\030\002 \003(\t\022\017\n\007domains\030\003 \003(\t\022\027\n\017registered_o"
+  "nly\030\004 \001(\010\"S\n\030ListS2tPipelinesResponse\0227\n"
+  "\020pipeline_configs\030\001 \003(\0132\035.ondewo.s2t.Spe"
+  "ech2TextConfig\"C\n\027ListS2tLanguagesReques"
+  "t\022\017\n\007domains\030\001 \003(\t\022\027\n\017pipeline_owners\030\002 "
+  "\003(\t\"-\n\030ListS2tLanguagesResponse\022\021\n\tlangu"
+  "ages\030\001 \003(\t\"C\n\025ListS2tDomainsRequest\022\021\n\tl"
+  "anguages\030\001 \003(\t\022\027\n\017pipeline_owners\030\002 \003(\t\""
+  ")\n\026ListS2tDomainsResponse\022\017\n\007domains\030\001 \003"
+  "(\t\",\n\031S2tGetServiceInfoResponse\022\017\n\007versi"
+  "on\030\001 \001(\t\"\345\002\n\021Speech2TextConfig\022\n\n\002id\030\001 \001"
+  "(\t\022/\n\013description\030\002 \001(\0132\032.ondewo.s2t.S2t"
+  "Description\022\016\n\006active\030\003 \001(\010\022+\n\tinference"
+  "\030\004 \001(\0132\030.ondewo.s2t.S2tInference\0225\n\020stre"
+  "aming_server\030\005 \001(\0132\033.ondewo.s2t.Streamin"
+  "gServer\022D\n\030voice_activity_detection\030\006 \001("
+  "\0132\".ondewo.s2t.VoiceActivityDetection\0223\n"
+  "\017post_processing\030\007 \001(\0132\032.ondewo.s2t.Post"
+  "Processing\022$\n\007logging\030\010 \001(\0132\023.ondewo.s2t"
+  ".Logging\"\\\n\016S2tDescription\022\020\n\010language\030\001"
+  " \001(\t\022\026\n\016pipeline_owner\030\002 \001(\t\022\016\n\006domain\030\003"
+  " \001(\t\022\020\n\010comments\030\004 \001(\t\"\261\001\n\014S2tInference\022"
+  "3\n\017acoustic_models\030\001 \001(\0132\032.ondewo.s2t.Ac"
+  "ousticModels\0223\n\017language_models\030\002 \001(\0132\032."
+  "ondewo.s2t.LanguageModels\0227\n\021inference_b"
+  "ackend\030\003 \001(\0162\034.ondewo.s2t.InferenceBacke"
+  "nd\"\226\004\n\016AcousticModels\022\014\n\004type\030\001 \001(\t\022$\n\007w"
+  "av2vec\030\002 \001(\0132\023.ondewo.s2t.Wav2Vec\0221\n\016wav"
+  "2vec_triton\030\003 \001(\0132\031.ondewo.s2t.Wav2VecTr"
+  "iton\022$\n\007whisper\030\004 \001(\0132\023.ondewo.s2t.Whisp"
+  "er\0221\n\016whisper_triton\030\005 \001(\0132\031.ondewo.s2t."
+  "WhisperTriton\022C\n\030s2t_cloud_service_amazo"
+  "n\030\006 \001(\0132!.ondewo.s2t.S2tCloudServiceAmaz"
+  "on\022G\n\032s2t_cloud_service_deepgram\030\007 \001(\0132#"
+  ".ondewo.s2t.S2tCloudServiceDeepgram\022C\n\030s"
+  "2t_cloud_service_google\030\010 \001(\0132!.ondewo.s"
+  "2t.S2tCloudServiceGoogle\022I\n\033s2t_cloud_se"
+  "rvice_microsoft\030\t \001(\0132$.ondewo.s2t.S2tCl"
+  "oudServiceMicrosoft\022&\n\010parakeet\030\n \001(\0132\024."
+  "ondewo.s2t.Parakeet\"\315\001\n\025S2tCloudServiceA"
+  "mazon\022\020\n\010language\030\001 \001(\t\022\033\n\023streaming_ava"
+  "ilable\030\002 \001(\010\022,\n$enable_partial_results_s"
+  "tabilization\030\003 \001(\010\022!\n\031partial_results_st"
+  "ability\030\004 \001(\t\022\033\n\023language_model_name\030\005 \001"
+  "(\t\022\027\n\017vocabulary_name\030\006 \001(\t\"\243\001\n\027S2tCloud"
+  "ServiceDeepgram\022\022\n\nmodel_name\030\001 \001(\t\022\020\n\010l"
+  "anguage\030\002 \001(\t\022\021\n\tpunctuate\030\003 \001(\010\022\024\n\014smar"
+  "t_format\030\004 \001(\010\022\020\n\010numerals\030\005 \001(\010\022\024\n\014meas"
+  "urements\030\006 \001(\010\022\021\n\tdictation\030\007 \001(\010\"\341\001\n\025S2"
+  "tCloudServiceGoogle\022\022\n\nmodel_name\030\001 \001(\t\022"
+  "\020\n\010language\030\002 \001(\t\022$\n\034enable_automatic_pu"
+  "nctuation\030\003 \001(\010\022 \n\030enable_word_time_offs"
+  "ets\030\004 \001(\010\022\036\n\026enable_word_confidence\030\005 \001("
+  "\010\022 \n\030transcript_normalization\030\006 \001(\010\022\030\n\020m"
+  "ax_alternatives\030\007 \001(\005\"t\n\030S2tCloudService"
+  "Microsoft\022\020\n\010language\030\001 \001(\t\022\"\n\032use_fast_"
+  "transcription_api\030\002 \001(\010\022\"\n\032use_detailed_"
+  "output_format\030\003 \001(\010\"N\n\007Whisper\022\022\n\nmodel_"
+  "path\030\001 \001(\t\022\017\n\007use_gpu\030\002 \001(\010\022\020\n\010language\030"
+  "\003 \001(\t\022\014\n\004task\030\004 \001(\t\"\326\001\n\rWhisperTriton\022\026\n"
+  "\016processor_path\030\001 \001(\t\022\031\n\021triton_model_na"
+  "me\030\002 \001(\t\022\034\n\024triton_model_version\030\003 \001(\t\022\034"
+  "\n\024check_status_timeout\030\004 \001(\003\022\020\n\010language"
+  "\030\005 \001(\t\022\014\n\004task\030\006 \001(\t\022\032\n\022triton_server_ho"
+  "st\030\007 \001(\t\022\032\n\022triton_server_port\030\010 \001(\003\".\n\007"
+  "Wav2Vec\022\022\n\nmodel_path\030\001 \001(\t\022\017\n\007use_gpu\030\002"
+  " \001(\010\"\266\001\n\rWav2VecTriton\022\026\n\016processor_path"
+  "\030\001 \001(\t\022\031\n\021triton_model_name\030\002 \001(\t\022\034\n\024tri"
+  "ton_model_version\030\003 \001(\t\022\034\n\024check_status_"
+  "timeout\030\004 \001(\003\022\032\n\022triton_server_host\030\005 \001("
+  "\t\022\032\n\022triton_server_port\030\006 \001(\003\"\231\001\n\010Parake"
+  "et\022\031\n\021triton_model_name\030\001 \001(\t\022\034\n\024triton_"
+  "model_version\030\002 \001(\t\022\034\n\024check_status_time"
+  "out\030\003 \001(\003\022\032\n\022triton_server_host\030\004 \001(\t\022\032\n"
+  "\022triton_server_port\030\005 \001(\003\"%\n\007PtFiles\022\014\n\004"
+  "path\030\001 \001(\t\022\014\n\004step\030\002 \001(\t\"\030\n\010CkptFile\022\014\n\004"
+  "path\030\001 \001(\t\"\210\001\n\016LanguageModels\022\014\n\004path\030\001 "
+  "\001(\t\022\021\n\tbeam_size\030\002 \001(\003\022\022\n\ndefault_lm\030\003 \001"
+  "(\t\022 \n\030beam_search_scorer_alpha\030\004 \001(\002\022\037\n\027"
+  "beam_search_scorer_beta\030\005 \001(\002\"\221\001\n\017Stream"
+  "ingServer\022\014\n\004host\030\001 \001(\t\022\014\n\004port\030\002 \001(\003\022\024\n"
+  "\014output_style\030\003 \001(\t\022L\n\034streaming_speech_"
+  "recognition\030\004 \001(\0132&.ondewo.s2t.Streaming"
+  "SpeechRecognition\"\326\002\n\032StreamingSpeechRec"
+  "ognition\022!\n\024transcribe_not_final\030\001 \001(\010H\000"
+  "\210\001\001\022\027\n\017decoding_method\030\002 \001(\t\022\025\n\rsampling"
+  "_rate\030\003 \001(\003\022\034\n\024min_audio_chunk_size\030\004 \001("
+  "\003\022\032\n\022next_chunk_timeout\030\005 \001(\002\0228\n\016turn_de"
+  "tection\030\006 \001(\0132 .ondewo.s2t.TurnDetection"
+  "Options\0220\n#transcribe_not_final_period_s"
+  "econds\030\007 \001(\002H\001\210\001\001B\027\n\025_transcribe_not_fin"
+  "alB&\n$_transcribe_not_final_period_secon"
+  "ds\"\335\010\n\024TurnDetectionOptions\022\023\n\006active\030\001 "
+  "\001(\010H\001\210\001\001\022&\n\031full_utterance_deployment\030\002 "
+  "\001(\010H\002\210\001\001\022-\n\034turn_detection_system_prompt"
+  "\030\003 \001(\tB\002\030\001H\003\210\001\001\022+\n\032turn_detection_user_p"
+  "rompt\030\004 \001(\tB\002\030\001H\004\210\001\001\022P\n!turn_detection_l"
+  "lm_openai_options\030\005 \001(\0132\034.ondewo.s2t.Ope"
+  "naiLlmOptionsB\002\030\001H\005\210\001\001\022+\n\036incomplete_max"
+  "_silence_seconds\030\006 \001(\002H\006\210\001\001\022^\n#turn_dete"
+  "ction_conversation_context\030\007 \001(\0132,.ondew"
+  "o.s2t.TurnDetectionConversationContextH\007"
+  "\210\001\001\022R\n\037turn_detection_chat_llm_options\030\010"
+  " \001(\0132\'.ondewo.s2t.TurnDetectionChatLlmOp"
+  "tionsH\000\022h\n+turn_detection_end_of_utteran"
+  "ce_llm_options\030\t \001(\01321.ondewo.s2t.TurnDe"
+  "tectionEndOfUtteranceLlmOptionsH\000\022T\n tur"
+  "n_detection_ondewo_de_options\030\n \001(\0132(.on"
+  "dewo.s2t.TurnDetectionOndewoDeOptionsH\000\022"
+  "a\n\'turn_detection_ondewo_de_fusion_optio"
+  "ns\030\013 \001(\0132..ondewo.s2t.TurnDetectionOndew"
+  "oDeFusionOptionsH\000\022e\n)turn_detection_pip"
+  "ecat_smart_turn_options\030\014 \001(\01320.ondewo.s"
+  "2t.TurnDetectionPipecatSmartTurnOptionsH"
+  "\000B\025\n\023oneof_turn_detectorB\t\n\007_activeB\034\n\032_"
+  "full_utterance_deploymentB\037\n\035_turn_detec"
+  "tion_system_promptB\035\n\033_turn_detection_us"
+  "er_promptB$\n\"_turn_detection_llm_openai_"
+  "optionsB!\n\037_incomplete_max_silence_secon"
+  "dsB&\n$_turn_detection_conversation_conte"
+  "xt\"\313\001\n\033TurnDetectionChatLlmOptions\022=\n\022op"
+  "enai_llm_options\030\001 \001(\0132\034.ondewo.s2t.Open"
+  "aiLlmOptionsH\000\210\001\001\022\032\n\rsystem_prompt\030\002 \001(\t"
+  "H\001\210\001\001\022\030\n\013user_prompt\030\003 \001(\tH\002\210\001\001B\025\n\023_open"
+  "ai_llm_optionsB\020\n\016_system_promptB\016\n\014_use"
+  "r_prompt\"\255\003\n%TurnDetectionEndOfUtterance"
+  "LlmOptions\022=\n\022openai_llm_options\030\001 \001(\0132\034"
   ".ondewo.s2t.OpenaiLlmOptionsH\000\210\001\001\022.\n!end"
   "_of_turn_probability_threshold\030\002 \001(\002H\001\210\001"
-  "\001B\025\n\023_openai_llm_optionsB$\n\"_end_of_turn"
-  "_probability_threshold\"\320\001\n\"TurnDetection"
-  "OndewoDeFusionOptions\022=\n\022openai_llm_opti"
-  "ons\030\001 \001(\0132\034.ondewo.s2t.OpenaiLlmOptionsH"
-  "\000\210\001\001\022.\n!end_of_turn_probability_threshol"
-  "d\030\002 \001(\002H\001\210\001\001B\025\n\023_openai_llm_optionsB$\n\"_"
-  "end_of_turn_probability_threshold\"\374\002\n$Tu"
-  "rnDetectionPipecatSmartTurnOptions\022\027\n\nmo"
-  "del_name\030\001 \001(\tH\000\210\001\001\022\037\n\022triton_server_hos"
-  "t\030\002 \001(\tH\001\210\001\001\022\037\n\022triton_server_port\030\003 \001(\003"
-  "H\002\210\001\001\022\036\n\021max_audio_seconds\030\004 \001(\002H\003\210\001\001\022\034\n"
-  "\017timeout_seconds\030\005 \001(\002H\004\210\001\001\022.\n!end_of_tu"
-  "rn_probability_threshold\030\006 \001(\002H\005\210\001\001B\r\n\013_"
-  "model_nameB\025\n\023_triton_server_hostB\025\n\023_tr"
-  "iton_server_portB\024\n\022_max_audio_secondsB\022"
-  "\n\020_timeout_secondsB$\n\"_end_of_turn_proba"
-  "bility_threshold\"n\n TurnDetectionConvers"
-  "ationContext\022J\n\034turn_detection_context_t"
-  "urns\030\001 \003(\0132$.ondewo.s2t.TurnDetectionCon"
-  "textTurn\"\242\001\n\030TurnDetectionContextTurn\0227\n"
-  "\004role\030\001 \001(\0162).ondewo.s2t.TurnDetectionCo"
-  "ntextTurn.Role\022\014\n\004text\030\002 \001(\t\"\?\n\004Role\022\024\n\020"
-  "ROLE_UNSPECIFIED\020\000\022\r\n\tROLE_USER\020\001\022\022\n\016ROL"
-  "E_ASSISTANT\020\002\"^\n\026TurnDetectionHoldBands\022"
-  "D\n\031turn_detection_hold_bands\030\001 \003(\0132!.ond"
-  "ewo.s2t.TurnDetectionHoldBand\"O\n\025TurnDet"
-  "ectionHoldBand\022\031\n\021upper_probability\030\001 \001("
-  "\002\022\033\n\023max_silence_seconds\030\002 \001(\002\"\336\r\n\020Opena"
-  "iLlmOptions\022\024\n\007api_key\030\001 \001(\tH\000\210\001\001\022\031\n\014org"
-  "anization\030\002 \001(\tH\001\210\001\001\022\024\n\007project\030\003 \001(\tH\002\210"
-  "\001\001\022\033\n\016webhook_secret\030\004 \001(\tH\003\210\001\001\022\025\n\010base_"
-  "url\030\005 \001(\tH\004\210\001\001\022\037\n\022websocket_base_url\030\006 \001"
-  "(\tH\005\210\001\001\022\024\n\007timeout\030\007 \001(\002H\006\210\001\001\022\030\n\013max_ret"
-  "ries\030\010 \001(\005H\007\210\001\001\022I\n\017default_headers\030\t \003(\013"
-  "20.ondewo.s2t.OpenaiLlmOptions.DefaultHe"
-  "adersEntry\0223\n\rdefault_query\030\n \001(\0132\027.goog"
-  "le.protobuf.StructH\010\210\001\001\022\'\n\032strict_respon"
-  "se_validation\030\013 \001(\010H\t\210\001\001\022\r\n\005model\030\014 \001(\t\022"
-  "\036\n\021frequency_penalty\030\r \001(\002H\n\210\001\001\022\?\n\nlogit"
-  "_bias\030\016 \003(\0132+.ondewo.s2t.OpenaiLlmOption"
-  "s.LogitBiasEntry\022\025\n\010logprobs\030\017 \001(\010H\013\210\001\001\022"
-  "\"\n\025max_completion_tokens\030\020 \001(\005H\014\210\001\001\022\027\n\nm"
-  "ax_tokens\030\021 \001(\005H\r\210\001\001\022.\n\010metadata\030\022 \001(\0132\027"
-  ".google.protobuf.StructH\016\210\001\001\022\016\n\001n\030\023 \001(\005H"
-  "\017\210\001\001\022\035\n\020presence_penalty\030\024 \001(\002H\020\210\001\001\022\035\n\020p"
-  "rompt_cache_key\030\025 \001(\tH\021\210\001\001\022:\n\020reasoning_"
-  "effort\030\026 \001(\0162\033.ondewo.s2t.ReasoningEffor"
-  "tH\022\210\001\001\022\021\n\004seed\030\027 \001(\003H\023\210\001\001\0222\n\014service_tie"
-  "r\030\030 \001(\0162\027.ondewo.s2t.ServiceTierH\024\210\001\001\022\014\n"
-  "\004stop\030\031 \003(\t\022\022\n\005store\030\032 \001(\010H\025\210\001\001\022\030\n\013tempe"
-  "rature\030\033 \001(\002H\026\210\001\001\022\031\n\014top_logprobs\030\034 \001(\005H"
-  "\027\210\001\001\022\022\n\005top_p\030\035 \001(\002H\030\210\001\001\022\021\n\004user\030\036 \001(\tH\031"
-  "\210\001\001\022-\n\tverbosity\030\037 \001(\0162\025.ondewo.s2t.Verb"
-  "osityH\032\210\001\001\0223\n\rextra_headers\030  \001(\0132\027.goog"
-  "le.protobuf.StructH\033\210\001\001\0221\n\013extra_query\030!"
-  " \001(\0132\027.google.protobuf.StructH\034\210\001\001\0220\n\nex"
-  "tra_body\030\" \001(\0132\027.google.protobuf.StructH"
-  "\035\210\001\001\0325\n\023DefaultHeadersEntry\022\013\n\003key\030\001 \001(\t"
-  "\022\r\n\005value\030\002 \001(\t:\0028\001\0320\n\016LogitBiasEntry\022\013\n"
-  "\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\005:\0028\001B\n\n\010_api_ke"
-  "yB\017\n\r_organizationB\n\n\010_projectB\021\n\017_webho"
-  "ok_secretB\013\n\t_base_urlB\025\n\023_websocket_bas"
-  "e_urlB\n\n\010_timeoutB\016\n\014_max_retriesB\020\n\016_de"
-  "fault_queryB\035\n\033_strict_response_validati"
-  "onB\024\n\022_frequency_penaltyB\013\n\t_logprobsB\030\n"
-  "\026_max_completion_tokensB\r\n\013_max_tokensB\013"
-  "\n\t_metadataB\004\n\002_nB\023\n\021_presence_penaltyB\023"
-  "\n\021_prompt_cache_keyB\023\n\021_reasoning_effort"
-  "B\007\n\005_seedB\017\n\r_service_tierB\010\n\006_storeB\016\n\014"
-  "_temperatureB\017\n\r_top_logprobsB\010\n\006_top_pB"
-  "\007\n\005_userB\014\n\n_verbosityB\020\n\016_extra_headers"
-  "B\016\n\014_extra_queryB\r\n\013_extra_body\"\222\002\n\026Voic"
-  "eActivityDetection\022\016\n\006active\030\001 \001(\t\022\025\n\rsa"
-  "mpling_rate\030\002 \001(\003\022&\n\010pyannote\030\003 \001(\0132\024.on"
-  "dewo.s2t.Pyannote\022\"\n\006silero\030\004 \001(\0132\022.onde"
-  "wo.s2t.Silero\022/\n\rwespeaker_tsd\030\005 \001(\0132\030.o"
-  "ndewo.s2t.WespeakerTsd\022)\n\nvad_method\030\006 \001"
-  "(\0162\025.ondewo.s2t.VadMethod\022)\n\ntsd_method\030"
-  "\007 \001(\0162\025.ondewo.s2t.TsdMethod\"\241\001\n\010Pyannot"
-  "e\022\022\n\nmodel_name\030\001 \001(\t\022\026\n\016min_audio_size\030"
-  "\002 \001(\003\022\030\n\020min_duration_off\030\003 \001(\002\022\027\n\017min_d"
-  "uration_on\030\004 \001(\002\022\032\n\022triton_server_host\030\005"
-  " \001(\t\022\032\n\022triton_server_port\030\006 \001(\003\"\302\002\n\006Sil"
-  "ero\022\022\n\nmodel_name\030\001 \001(\t\022\026\n\016min_audio_siz"
-  "e\030\002 \001(\003\022\026\n\tthreshold\030\003 \001(\002H\000\210\001\001\022#\n\026min_s"
-  "peech_duration_ms\030\004 \001(\002H\001\210\001\001\022$\n\027min_sile"
-  "nce_duration_ms\030\005 \001(\002H\002\210\001\001\022\032\n\rspeech_pad"
-  "_ms\030\006 \001(\002H\003\210\001\001\022\032\n\022triton_server_host\030\007 \001"
-  "(\t\022\032\n\022triton_server_port\030\010 \001(\003B\014\n\n_thres"
-  "holdB\031\n\027_min_speech_duration_msB\032\n\030_min_"
-  "silence_duration_msB\020\n\016_speech_pad_ms\"\370\001"
-  "\n\014WespeakerTsd\022\016\n\006active\030\001 \001(\010\022\022\n\nmodel_"
-  "name\030\002 \001(\t\022\032\n\022triton_server_host\030\003 \001(\t\022\032"
-  "\n\022triton_server_port\030\004 \001(\003\022!\n\024similarity"
-  "_threshold\030\005 \001(\002H\000\210\001\001\022\035\n\020min_audio_lengt"
-  "h\030\006 \001(\002H\001\210\001\001\022\034\n\024reference_max_length\030\007 \001"
-  "(\002B\027\n\025_similarity_thresholdB\023\n\021_min_audi"
-  "o_length\"W\n\016PostProcessing\022\020\n\010pipeline\030\001"
-  " \003(\t\0223\n\017post_processors\030\002 \001(\0132\032.ondewo.s"
-  "2t.PostProcessors\"\255\001\n\016PostProcessors\022\'\n\t"
-  "sym_spell\030\001 \001(\0132\024.ondewo.s2t.SymSpell\0223\n"
-  "\rnormalization\030\002 \001(\0132\034.ondewo.s2t.S2tNor"
-  "malization\022=\n\023llm_post_processing\030\003 \001(\0132"
-  " .ondewo.s2t.S2tLlmPostProcessing\"Z\n\010Sym"
-  "Spell\022\021\n\tdict_path\030\001 \001(\t\022$\n\034max_dictiona"
-  "ry_edit_distance\030\002 \001(\003\022\025\n\rprefix_length\030"
-  "\003 \001(\003\"6\n\020S2tNormalization\022\020\n\010language\030\001 "
-  "\001(\t\022\020\n\010pipeline\030\002 \003(\t\"\211\016\n\024S2tLlmPostProc"
-  "essing\022Q\n&s2t_llm_post_processing_openai"
-  "_options\030\001 \001(\0132\034.ondewo.s2t.OpenaiLlmOpt"
-  "ionsH\000\210\001\001\0222\n%s2t_llm_post_processing_sys"
-  "tem_prompt\030\002 \001(\tH\001\210\001\001\0222\n%s2t_llm_post_pr"
-  "ocessing_ending_prompt\030\003 \001(\tH\002\210\001\001\022c\n&s2t"
-  "_llm_post_processing_casing_options\030\004 \001("
-  "\0132..ondewo.s2t.S2tLlmPostProcessingSubTa"
-  "skOptionsH\003\210\001\001\022h\n+s2t_llm_post_processin"
-  "g_punctuation_options\030\005 \001(\0132..ondewo.s2t"
-  ".S2tLlmPostProcessingSubTaskOptionsH\004\210\001\001"
-  "\022p\n3s2t_llm_post_processing_spelling_cor"
-  "rection_options\030\006 \001(\0132..ondewo.s2t.S2tLl"
-  "mPostProcessingSubTaskOptionsH\005\210\001\001\022p\n3s2"
-  "t_llm_post_processing_semantic_correctio"
-  "n_options\030\007 \001(\0132..ondewo.s2t.S2tLlmPostP"
-  "rocessingSubTaskOptionsH\006\210\001\001\022l\n+s2t_llm_"
-  "post_processing_translation_options\030\010 \001("
-  "\01322.ondewo.s2t.S2tLlmPostProcessingTrans"
-  "lationOptionsH\007\210\001\001\022\177\n5s2t_llm_post_proce"
-  "ssing_inverse_normalization_options\030\t \001("
-  "\0132;.ondewo.s2t.S2tLlmPostProcessingInver"
-  "seNormalizationOptionsH\010\210\001\001\022p\n-s2t_llm_p"
-  "ost_processing_normalization_options\030\n \001"
-  "(\01324.ondewo.s2t.S2tLlmPostProcessingNorm"
-  "alizationOptionsH\t\210\001\001\022p\n-s2t_llm_post_pr"
-  "ocessing_summarization_options\030\013 \001(\01324.o"
-  "ndewo.s2t.S2tLlmPostProcessingSummarizat"
-  "ionOptionsH\n\210\001\001\022h\n+s2t_llm_post_processi"
-  "ng_user_prompt_options\030\014 \001(\0132..ondewo.s2"
-  "t.S2tLlmPostProcessingSubTaskOptionsH\013\210\001"
-  "\001B)\n\'_s2t_llm_post_processing_openai_opt"
-  "ionsB(\n&_s2t_llm_post_processing_system_"
-  "promptB(\n&_s2t_llm_post_processing_endin"
-  "g_promptB)\n\'_s2t_llm_post_processing_cas"
-  "ing_optionsB.\n,_s2t_llm_post_processing_"
-  "punctuation_optionsB6\n4_s2t_llm_post_pro"
-  "cessing_spelling_correction_optionsB6\n4_"
-  "s2t_llm_post_processing_semantic_correct"
-  "ion_optionsB.\n,_s2t_llm_post_processing_"
-  "translation_optionsB8\n6_s2t_llm_post_pro"
-  "cessing_inverse_normalization_optionsB0\n"
-  "._s2t_llm_post_processing_normalization_"
-  "optionsB0\n._s2t_llm_post_processing_summ"
-  "arization_optionsB.\n,_s2t_llm_post_proce"
-  "ssing_user_prompt_options\"\214\001\n&S2tLlmPost"
-  "ProcessingTranslationOptions\022\023\n\006active\030\001"
-  " \001(\010H\000\210\001\001\022\025\n\010language\030\002 \001(\tH\001\210\001\001\022\023\n\006prom"
-  "pt\030\003 \001(\tH\002\210\001\001B\t\n\007_activeB\013\n\t_languageB\t\n"
-  "\007_prompt\"\207\005\n/S2tLlmPostProcessingInverse"
-  "NormalizationOptions\022\023\n\006active\030\001 \001(\010H\000\210\001"
-  "\001\022B\n\005email\030\002 \001(\0132..ondewo.s2t.S2tLlmPost"
-  "ProcessingSubTaskOptionsH\001\210\001\001\022I\n\014phone_n"
-  "umber\030\003 \001(\0132..ondewo.s2t.S2tLlmPostProce"
-  "ssingSubTaskOptionsH\002\210\001\001\022J\n\rdate_and_tim"
-  "e\030\004 \001(\0132..ondewo.s2t.S2tLlmPostProcessin"
-  "gSubTaskOptionsH\003\210\001\001\022O\n\022credit_card_numb"
-  "er\030\005 \001(\0132..ondewo.s2t.S2tLlmPostProcessi"
-  "ngSubTaskOptionsH\004\210\001\001\022S\n\026social_security"
-  "_number\030\006 \001(\0132..ondewo.s2t.S2tLlmPostPro"
-  "cessingSubTaskOptionsH\005\210\001\001\022F\n\ttime_zone\030"
-  "\007 \001(\0132..ondewo.s2t.S2tLlmPostProcessingS"
-  "ubTaskOptionsH\006\210\001\001B\t\n\007_activeB\010\n\006_emailB"
-  "\017\n\r_phone_numberB\020\n\016_date_and_timeB\025\n\023_c"
-  "redit_card_numberB\031\n\027_social_security_nu"
-  "mberB\014\n\n_time_zone\"\200\005\n(S2tLlmPostProcess"
-  "ingNormalizationOptions\022\023\n\006active\030\001 \001(\010H"
-  "\000\210\001\001\022B\n\005email\030\002 \001(\0132..ondewo.s2t.S2tLlmP"
-  "ostProcessingSubTaskOptionsH\001\210\001\001\022I\n\014phon"
-  "e_number\030\003 \001(\0132..ondewo.s2t.S2tLlmPostPr"
-  "ocessingSubTaskOptionsH\002\210\001\001\022J\n\rdate_and_"
-  "time\030\004 \001(\0132..ondewo.s2t.S2tLlmPostProces"
-  "singSubTaskOptionsH\003\210\001\001\022O\n\022credit_card_n"
-  "umber\030\005 \001(\0132..ondewo.s2t.S2tLlmPostProce"
-  "ssingSubTaskOptionsH\004\210\001\001\022S\n\026social_secur"
-  "ity_number\030\006 \001(\0132..ondewo.s2t.S2tLlmPost"
-  "ProcessingSubTaskOptionsH\005\210\001\001\022F\n\ttime_zo"
-  "ne\030\007 \001(\0132..ondewo.s2t.S2tLlmPostProcessi"
-  "ngSubTaskOptionsH\006\210\001\001B\t\n\007_activeB\010\n\006_ema"
-  "ilB\017\n\r_phone_numberB\020\n\016_date_and_timeB\025\n"
-  "\023_credit_card_numberB\031\n\027_social_security"
-  "_numberB\014\n\n_time_zone\"\266\001\n(S2tLlmPostProc"
-  "essingSummarizationOptions\022\023\n\006active\030\001 \001"
-  "(\010H\000\210\001\001\022\023\n\006prompt\030\002 \001(\tH\001\210\001\001\022\026\n\tmin_char"
-  "s\030\003 \001(\005H\002\210\001\001\022\026\n\tmax_chars\030\004 \001(\005H\003\210\001\001B\t\n\007"
-  "_activeB\t\n\007_promptB\014\n\n_min_charsB\014\n\n_max"
-  "_chars\"d\n\"S2tLlmPostProcessingSubTaskOpt"
-  "ions\022\023\n\006active\030\001 \001(\010H\000\210\001\001\022\023\n\006prompt\030\002 \001("
-  "\tH\001\210\001\001B\t\n\007_activeB\t\n\007_prompt\"%\n\007Logging\022"
-  "\014\n\004type\030\001 \001(\t\022\014\n\004path\030\002 \001(\t\"+\n\034ListS2tLa"
-  "nguageModelsRequest\022\013\n\003ids\030\001 \003(\t\"C\n\027Lang"
-  "uageModelPipelineId\022\023\n\013pipeline_id\030\001 \001(\t"
-  "\022\023\n\013model_names\030\002 \003(\t\"]\n\035ListS2tLanguage"
-  "ModelsResponse\022<\n\017lm_pipeline_ids\030\001 \003(\0132"
-  "#.ondewo.s2t.LanguageModelPipelineId\"=\n\036"
-  "CreateUserLanguageModelRequest\022\033\n\023langua"
-  "ge_model_name\030\001 \001(\t\"=\n\036DeleteUserLanguag"
+  "\001\022J\n\031turn_detection_hold_bands\030\003 \001(\0132\".o"
+  "ndewo.s2t.TurnDetectionHoldBandsH\002\210\001\001\022 \n"
+  "\023uncertain_min_words\030\004 \001(\rH\003\210\001\001\022\036\n\021exact"
+  "_probability\030\005 \001(\010H\004\210\001\001B\025\n\023_openai_llm_o"
+  "ptionsB$\n\"_end_of_turn_probability_thres"
+  "holdB\034\n\032_turn_detection_hold_bandsB\026\n\024_u"
+  "ncertain_min_wordsB\024\n\022_exact_probability"
+  "\"\312\001\n\034TurnDetectionOndewoDeOptions\022=\n\022ope"
+  "nai_llm_options\030\001 \001(\0132\034.ondewo.s2t.Opena"
+  "iLlmOptionsH\000\210\001\001\022.\n!end_of_turn_probabil"
+  "ity_threshold\030\002 \001(\002H\001\210\001\001B\025\n\023_openai_llm_"
+  "optionsB$\n\"_end_of_turn_probability_thre"
+  "shold\"\320\001\n\"TurnDetectionOndewoDeFusionOpt"
+  "ions\022=\n\022openai_llm_options\030\001 \001(\0132\034.ondew"
+  "o.s2t.OpenaiLlmOptionsH\000\210\001\001\022.\n!end_of_tu"
+  "rn_probability_threshold\030\002 \001(\002H\001\210\001\001B\025\n\023_"
+  "openai_llm_optionsB$\n\"_end_of_turn_proba"
+  "bility_threshold\"\374\002\n$TurnDetectionPipeca"
+  "tSmartTurnOptions\022\027\n\nmodel_name\030\001 \001(\tH\000\210"
+  "\001\001\022\037\n\022triton_server_host\030\002 \001(\tH\001\210\001\001\022\037\n\022t"
+  "riton_server_port\030\003 \001(\003H\002\210\001\001\022\036\n\021max_audi"
+  "o_seconds\030\004 \001(\002H\003\210\001\001\022\034\n\017timeout_seconds\030"
+  "\005 \001(\002H\004\210\001\001\022.\n!end_of_turn_probability_th"
+  "reshold\030\006 \001(\002H\005\210\001\001B\r\n\013_model_nameB\025\n\023_tr"
+  "iton_server_hostB\025\n\023_triton_server_portB"
+  "\024\n\022_max_audio_secondsB\022\n\020_timeout_second"
+  "sB$\n\"_end_of_turn_probability_threshold\""
+  "n\n TurnDetectionConversationContext\022J\n\034t"
+  "urn_detection_context_turns\030\001 \003(\0132$.onde"
+  "wo.s2t.TurnDetectionContextTurn\"\242\001\n\030Turn"
+  "DetectionContextTurn\0227\n\004role\030\001 \001(\0162).ond"
+  "ewo.s2t.TurnDetectionContextTurn.Role\022\014\n"
+  "\004text\030\002 \001(\t\"\?\n\004Role\022\024\n\020ROLE_UNSPECIFIED\020"
+  "\000\022\r\n\tROLE_USER\020\001\022\022\n\016ROLE_ASSISTANT\020\002\"^\n\026"
+  "TurnDetectionHoldBands\022D\n\031turn_detection"
+  "_hold_bands\030\001 \003(\0132!.ondewo.s2t.TurnDetec"
+  "tionHoldBand\"O\n\025TurnDetectionHoldBand\022\031\n"
+  "\021upper_probability\030\001 \001(\002\022\033\n\023max_silence_"
+  "seconds\030\002 \001(\002\"\336\r\n\020OpenaiLlmOptions\022\024\n\007ap"
+  "i_key\030\001 \001(\tH\000\210\001\001\022\031\n\014organization\030\002 \001(\tH\001"
+  "\210\001\001\022\024\n\007project\030\003 \001(\tH\002\210\001\001\022\033\n\016webhook_sec"
+  "ret\030\004 \001(\tH\003\210\001\001\022\025\n\010base_url\030\005 \001(\tH\004\210\001\001\022\037\n"
+  "\022websocket_base_url\030\006 \001(\tH\005\210\001\001\022\024\n\007timeou"
+  "t\030\007 \001(\002H\006\210\001\001\022\030\n\013max_retries\030\010 \001(\005H\007\210\001\001\022I"
+  "\n\017default_headers\030\t \003(\01320.ondewo.s2t.Ope"
+  "naiLlmOptions.DefaultHeadersEntry\0223\n\rdef"
+  "ault_query\030\n \001(\0132\027.google.protobuf.Struc"
+  "tH\010\210\001\001\022\'\n\032strict_response_validation\030\013 \001"
+  "(\010H\t\210\001\001\022\r\n\005model\030\014 \001(\t\022\036\n\021frequency_pena"
+  "lty\030\r \001(\002H\n\210\001\001\022\?\n\nlogit_bias\030\016 \003(\0132+.ond"
+  "ewo.s2t.OpenaiLlmOptions.LogitBiasEntry\022"
+  "\025\n\010logprobs\030\017 \001(\010H\013\210\001\001\022\"\n\025max_completion"
+  "_tokens\030\020 \001(\005H\014\210\001\001\022\027\n\nmax_tokens\030\021 \001(\005H\r"
+  "\210\001\001\022.\n\010metadata\030\022 \001(\0132\027.google.protobuf."
+  "StructH\016\210\001\001\022\016\n\001n\030\023 \001(\005H\017\210\001\001\022\035\n\020presence_"
+  "penalty\030\024 \001(\002H\020\210\001\001\022\035\n\020prompt_cache_key\030\025"
+  " \001(\tH\021\210\001\001\022:\n\020reasoning_effort\030\026 \001(\0162\033.on"
+  "dewo.s2t.ReasoningEffortH\022\210\001\001\022\021\n\004seed\030\027 "
+  "\001(\003H\023\210\001\001\0222\n\014service_tier\030\030 \001(\0162\027.ondewo."
+  "s2t.ServiceTierH\024\210\001\001\022\014\n\004stop\030\031 \003(\t\022\022\n\005st"
+  "ore\030\032 \001(\010H\025\210\001\001\022\030\n\013temperature\030\033 \001(\002H\026\210\001\001"
+  "\022\031\n\014top_logprobs\030\034 \001(\005H\027\210\001\001\022\022\n\005top_p\030\035 \001"
+  "(\002H\030\210\001\001\022\021\n\004user\030\036 \001(\tH\031\210\001\001\022-\n\tverbosity\030"
+  "\037 \001(\0162\025.ondewo.s2t.VerbosityH\032\210\001\001\0223\n\rext"
+  "ra_headers\030  \001(\0132\027.google.protobuf.Struc"
+  "tH\033\210\001\001\0221\n\013extra_query\030! \001(\0132\027.google.pro"
+  "tobuf.StructH\034\210\001\001\0220\n\nextra_body\030\" \001(\0132\027."
+  "google.protobuf.StructH\035\210\001\001\0325\n\023DefaultHe"
+  "adersEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005value\030\002 \001(\t:\002"
+  "8\001\0320\n\016LogitBiasEntry\022\013\n\003key\030\001 \001(\t\022\r\n\005val"
+  "ue\030\002 \001(\005:\0028\001B\n\n\010_api_keyB\017\n\r_organizatio"
+  "nB\n\n\010_projectB\021\n\017_webhook_secretB\013\n\t_bas"
+  "e_urlB\025\n\023_websocket_base_urlB\n\n\010_timeout"
+  "B\016\n\014_max_retriesB\020\n\016_default_queryB\035\n\033_s"
+  "trict_response_validationB\024\n\022_frequency_"
+  "penaltyB\013\n\t_logprobsB\030\n\026_max_completion_"
+  "tokensB\r\n\013_max_tokensB\013\n\t_metadataB\004\n\002_n"
+  "B\023\n\021_presence_penaltyB\023\n\021_prompt_cache_k"
+  "eyB\023\n\021_reasoning_effortB\007\n\005_seedB\017\n\r_ser"
+  "vice_tierB\010\n\006_storeB\016\n\014_temperatureB\017\n\r_"
+  "top_logprobsB\010\n\006_top_pB\007\n\005_userB\014\n\n_verb"
+  "osityB\020\n\016_extra_headersB\016\n\014_extra_queryB"
+  "\r\n\013_extra_body\"\222\002\n\026VoiceActivityDetectio"
+  "n\022\016\n\006active\030\001 \001(\t\022\025\n\rsampling_rate\030\002 \001(\003"
+  "\022&\n\010pyannote\030\003 \001(\0132\024.ondewo.s2t.Pyannote"
+  "\022\"\n\006silero\030\004 \001(\0132\022.ondewo.s2t.Silero\022/\n\r"
+  "wespeaker_tsd\030\005 \001(\0132\030.ondewo.s2t.Wespeak"
+  "erTsd\022)\n\nvad_method\030\006 \001(\0162\025.ondewo.s2t.V"
+  "adMethod\022)\n\ntsd_method\030\007 \001(\0162\025.ondewo.s2"
+  "t.TsdMethod\"\241\001\n\010Pyannote\022\022\n\nmodel_name\030\001"
+  " \001(\t\022\026\n\016min_audio_size\030\002 \001(\003\022\030\n\020min_dura"
+  "tion_off\030\003 \001(\002\022\027\n\017min_duration_on\030\004 \001(\002\022"
+  "\032\n\022triton_server_host\030\005 \001(\t\022\032\n\022triton_se"
+  "rver_port\030\006 \001(\003\"\302\002\n\006Silero\022\022\n\nmodel_name"
+  "\030\001 \001(\t\022\026\n\016min_audio_size\030\002 \001(\003\022\026\n\tthresh"
+  "old\030\003 \001(\002H\000\210\001\001\022#\n\026min_speech_duration_ms"
+  "\030\004 \001(\002H\001\210\001\001\022$\n\027min_silence_duration_ms\030\005"
+  " \001(\002H\002\210\001\001\022\032\n\rspeech_pad_ms\030\006 \001(\002H\003\210\001\001\022\032\n"
+  "\022triton_server_host\030\007 \001(\t\022\032\n\022triton_serv"
+  "er_port\030\010 \001(\003B\014\n\n_thresholdB\031\n\027_min_spee"
+  "ch_duration_msB\032\n\030_min_silence_duration_"
+  "msB\020\n\016_speech_pad_ms\"\370\001\n\014WespeakerTsd\022\016\n"
+  "\006active\030\001 \001(\010\022\022\n\nmodel_name\030\002 \001(\t\022\032\n\022tri"
+  "ton_server_host\030\003 \001(\t\022\032\n\022triton_server_p"
+  "ort\030\004 \001(\003\022!\n\024similarity_threshold\030\005 \001(\002H"
+  "\000\210\001\001\022\035\n\020min_audio_length\030\006 \001(\002H\001\210\001\001\022\034\n\024r"
+  "eference_max_length\030\007 \001(\002B\027\n\025_similarity"
+  "_thresholdB\023\n\021_min_audio_length\"W\n\016PostP"
+  "rocessing\022\020\n\010pipeline\030\001 \003(\t\0223\n\017post_proc"
+  "essors\030\002 \001(\0132\032.ondewo.s2t.PostProcessors"
+  "\"\255\001\n\016PostProcessors\022\'\n\tsym_spell\030\001 \001(\0132\024"
+  ".ondewo.s2t.SymSpell\0223\n\rnormalization\030\002 "
+  "\001(\0132\034.ondewo.s2t.S2tNormalization\022=\n\023llm"
+  "_post_processing\030\003 \001(\0132 .ondewo.s2t.S2tL"
+  "lmPostProcessing\"Z\n\010SymSpell\022\021\n\tdict_pat"
+  "h\030\001 \001(\t\022$\n\034max_dictionary_edit_distance\030"
+  "\002 \001(\003\022\025\n\rprefix_length\030\003 \001(\003\"6\n\020S2tNorma"
+  "lization\022\020\n\010language\030\001 \001(\t\022\020\n\010pipeline\030\002"
+  " \003(\t\"\211\016\n\024S2tLlmPostProcessing\022Q\n&s2t_llm"
+  "_post_processing_openai_options\030\001 \001(\0132\034."
+  "ondewo.s2t.OpenaiLlmOptionsH\000\210\001\001\0222\n%s2t_"
+  "llm_post_processing_system_prompt\030\002 \001(\tH"
+  "\001\210\001\001\0222\n%s2t_llm_post_processing_ending_p"
+  "rompt\030\003 \001(\tH\002\210\001\001\022c\n&s2t_llm_post_process"
+  "ing_casing_options\030\004 \001(\0132..ondewo.s2t.S2"
+  "tLlmPostProcessingSubTaskOptionsH\003\210\001\001\022h\n"
+  "+s2t_llm_post_processing_punctuation_opt"
+  "ions\030\005 \001(\0132..ondewo.s2t.S2tLlmPostProces"
+  "singSubTaskOptionsH\004\210\001\001\022p\n3s2t_llm_post_"
+  "processing_spelling_correction_options\030\006"
+  " \001(\0132..ondewo.s2t.S2tLlmPostProcessingSu"
+  "bTaskOptionsH\005\210\001\001\022p\n3s2t_llm_post_proces"
+  "sing_semantic_correction_options\030\007 \001(\0132."
+  ".ondewo.s2t.S2tLlmPostProcessingSubTaskO"
+  "ptionsH\006\210\001\001\022l\n+s2t_llm_post_processing_t"
+  "ranslation_options\030\010 \001(\01322.ondewo.s2t.S2"
+  "tLlmPostProcessingTranslationOptionsH\007\210\001"
+  "\001\022\177\n5s2t_llm_post_processing_inverse_nor"
+  "malization_options\030\t \001(\0132;.ondewo.s2t.S2"
+  "tLlmPostProcessingInverseNormalizationOp"
+  "tionsH\010\210\001\001\022p\n-s2t_llm_post_processing_no"
+  "rmalization_options\030\n \001(\01324.ondewo.s2t.S"
+  "2tLlmPostProcessingNormalizationOptionsH"
+  "\t\210\001\001\022p\n-s2t_llm_post_processing_summariz"
+  "ation_options\030\013 \001(\01324.ondewo.s2t.S2tLlmP"
+  "ostProcessingSummarizationOptionsH\n\210\001\001\022h"
+  "\n+s2t_llm_post_processing_user_prompt_op"
+  "tions\030\014 \001(\0132..ondewo.s2t.S2tLlmPostProce"
+  "ssingSubTaskOptionsH\013\210\001\001B)\n\'_s2t_llm_pos"
+  "t_processing_openai_optionsB(\n&_s2t_llm_"
+  "post_processing_system_promptB(\n&_s2t_ll"
+  "m_post_processing_ending_promptB)\n\'_s2t_"
+  "llm_post_processing_casing_optionsB.\n,_s"
+  "2t_llm_post_processing_punctuation_optio"
+  "nsB6\n4_s2t_llm_post_processing_spelling_"
+  "correction_optionsB6\n4_s2t_llm_post_proc"
+  "essing_semantic_correction_optionsB.\n,_s"
+  "2t_llm_post_processing_translation_optio"
+  "nsB8\n6_s2t_llm_post_processing_inverse_n"
+  "ormalization_optionsB0\n._s2t_llm_post_pr"
+  "ocessing_normalization_optionsB0\n._s2t_l"
+  "lm_post_processing_summarization_options"
+  "B.\n,_s2t_llm_post_processing_user_prompt"
+  "_options\"\214\001\n&S2tLlmPostProcessingTransla"
+  "tionOptions\022\023\n\006active\030\001 \001(\010H\000\210\001\001\022\025\n\010lang"
+  "uage\030\002 \001(\tH\001\210\001\001\022\023\n\006prompt\030\003 \001(\tH\002\210\001\001B\t\n\007"
+  "_activeB\013\n\t_languageB\t\n\007_prompt\"\207\005\n/S2tL"
+  "lmPostProcessingInverseNormalizationOpti"
+  "ons\022\023\n\006active\030\001 \001(\010H\000\210\001\001\022B\n\005email\030\002 \001(\0132"
+  "..ondewo.s2t.S2tLlmPostProcessingSubTask"
+  "OptionsH\001\210\001\001\022I\n\014phone_number\030\003 \001(\0132..ond"
+  "ewo.s2t.S2tLlmPostProcessingSubTaskOptio"
+  "nsH\002\210\001\001\022J\n\rdate_and_time\030\004 \001(\0132..ondewo."
+  "s2t.S2tLlmPostProcessingSubTaskOptionsH\003"
+  "\210\001\001\022O\n\022credit_card_number\030\005 \001(\0132..ondewo"
+  ".s2t.S2tLlmPostProcessingSubTaskOptionsH"
+  "\004\210\001\001\022S\n\026social_security_number\030\006 \001(\0132..o"
+  "ndewo.s2t.S2tLlmPostProcessingSubTaskOpt"
+  "ionsH\005\210\001\001\022F\n\ttime_zone\030\007 \001(\0132..ondewo.s2"
+  "t.S2tLlmPostProcessingSubTaskOptionsH\006\210\001"
+  "\001B\t\n\007_activeB\010\n\006_emailB\017\n\r_phone_numberB"
+  "\020\n\016_date_and_timeB\025\n\023_credit_card_number"
+  "B\031\n\027_social_security_numberB\014\n\n_time_zon"
+  "e\"\200\005\n(S2tLlmPostProcessingNormalizationO"
+  "ptions\022\023\n\006active\030\001 \001(\010H\000\210\001\001\022B\n\005email\030\002 \001"
+  "(\0132..ondewo.s2t.S2tLlmPostProcessingSubT"
+  "askOptionsH\001\210\001\001\022I\n\014phone_number\030\003 \001(\0132.."
+  "ondewo.s2t.S2tLlmPostProcessingSubTaskOp"
+  "tionsH\002\210\001\001\022J\n\rdate_and_time\030\004 \001(\0132..onde"
+  "wo.s2t.S2tLlmPostProcessingSubTaskOption"
+  "sH\003\210\001\001\022O\n\022credit_card_number\030\005 \001(\0132..ond"
+  "ewo.s2t.S2tLlmPostProcessingSubTaskOptio"
+  "nsH\004\210\001\001\022S\n\026social_security_number\030\006 \001(\0132"
+  "..ondewo.s2t.S2tLlmPostProcessingSubTask"
+  "OptionsH\005\210\001\001\022F\n\ttime_zone\030\007 \001(\0132..ondewo"
+  ".s2t.S2tLlmPostProcessingSubTaskOptionsH"
+  "\006\210\001\001B\t\n\007_activeB\010\n\006_emailB\017\n\r_phone_numb"
+  "erB\020\n\016_date_and_timeB\025\n\023_credit_card_num"
+  "berB\031\n\027_social_security_numberB\014\n\n_time_"
+  "zone\"\266\001\n(S2tLlmPostProcessingSummarizati"
+  "onOptions\022\023\n\006active\030\001 \001(\010H\000\210\001\001\022\023\n\006prompt"
+  "\030\002 \001(\tH\001\210\001\001\022\026\n\tmin_chars\030\003 \001(\005H\002\210\001\001\022\026\n\tm"
+  "ax_chars\030\004 \001(\005H\003\210\001\001B\t\n\007_activeB\t\n\007_promp"
+  "tB\014\n\n_min_charsB\014\n\n_max_chars\"d\n\"S2tLlmP"
+  "ostProcessingSubTaskOptions\022\023\n\006active\030\001 "
+  "\001(\010H\000\210\001\001\022\023\n\006prompt\030\002 \001(\tH\001\210\001\001B\t\n\007_active"
+  "B\t\n\007_prompt\"%\n\007Logging\022\014\n\004type\030\001 \001(\t\022\014\n\004"
+  "path\030\002 \001(\t\"+\n\034ListS2tLanguageModelsReque"
+  "st\022\013\n\003ids\030\001 \003(\t\"C\n\027LanguageModelPipeline"
+  "Id\022\023\n\013pipeline_id\030\001 \001(\t\022\023\n\013model_names\030\002"
+  " \003(\t\"]\n\035ListS2tLanguageModelsResponse\022<\n"
+  "\017lm_pipeline_ids\030\001 \003(\0132#.ondewo.s2t.Lang"
+  "uageModelPipelineId\"=\n\036CreateUserLanguag"
   "eModelRequest\022\033\n\023language_model_name\030\001 \001"
-  "(\t\"U\n!AddDataToUserLanguageModelRequest\022"
-  "\033\n\023language_model_name\030\001 \001(\t\022\023\n\013zipped_d"
-  "ata\030\002 \001(\014\"K\n\035TrainUserLanguageModelReque"
-  "st\022\033\n\023language_model_name\030\001 \001(\t\022\r\n\005order"
-  "\030\002 \001(\003\"8\n$ListS2tNormalizationPipelinesR"
-  "equest\022\020\n\010language\030\001 \001(\t\"L\n%ListS2tNorma"
-  "lizationPipelinesResponse\022#\n\033s2t_normali"
-  "zation_pipelines\030\001 \003(\t*M\n\010Decoding\022\013\n\007DE"
-  "FAULT\020\000\022\n\n\006GREEDY\020\001\022\027\n\023BEAM_SEARCH_WITH_"
-  "LM\020\002\022\017\n\013BEAM_SEARCH\020\003*\241\002\n\020InferenceBacke"
-  "nd\022\035\n\031INFERENCE_BACKEND_UNKNOWN\020\000\022\035\n\031INF"
-  "ERENCE_BACKEND_PYTORCH\020\001\022\032\n\026INFERENCE_BA"
-  "CKEND_FLAX\020\002\022*\n&INFERENCE_BACKEND_CLOUD_"
-  "SERVICE_AMAZON\020\003\022,\n(INFERENCE_BACKEND_CL"
-  "OUD_SERVICE_DEEPGRAM\020\004\022*\n&INFERENCE_BACK"
-  "END_CLOUD_SERVICE_GOOGLE\020\005\022-\n)INFERENCE_"
-  "BACKEND_CLOUD_SERVICE_MICROSOFT\020\006*\246\001\n\013Se"
-  "rviceTier\022\034\n\030SERVICE_TIER_UNSPECIFIED\020\000\022"
-  "\025\n\021SERVICE_TIER_AUTO\020\001\022\030\n\024SERVICE_TIER_D"
-  "EFAULT\020\002\022\025\n\021SERVICE_TIER_FLEX\020\003\022\026\n\022SERVI"
-  "CE_TIER_SCALE\020\004\022\031\n\025SERVICE_TIER_PRIORITY"
-  "\020\005*c\n\tVerbosity\022\031\n\025VERBOSITY_UNSPECIFIED"
-  "\020\000\022\021\n\rVERBOSITY_LOW\020\001\022\024\n\020VERBOSITY_MEDIU"
-  "M\020\002\022\022\n\016VERBOSITY_HIGH\020\003*\243\001\n\017ReasoningEff"
-  "ort\022 \n\034REASONING_EFFORT_UNSPECIFIED\020\000\022\034\n"
-  "\030REASONING_EFFORT_MINIMAL\020\001\022\030\n\024REASONING"
-  "_EFFORT_LOW\020\002\022\033\n\027REASONING_EFFORT_MEDIUM"
-  "\020\003\022\031\n\025REASONING_EFFORT_HIGH\020\004*W\n\tVadMeth"
-  "od\022\032\n\026VAD_METHOD_UNSPECIFIED\020\000\022\027\n\023VAD_ME"
-  "THOD_PYANNOTE\020\001\022\025\n\021VAD_METHOD_SILERO\020\002*o"
-  "\n\tTsdMethod\022\032\n\026TSD_METHOD_UNSPECIFIED\020\000\022"
-  "\023\n\017TSD_METHOD_NONE\020\001\022\027\n\023TSD_METHOD_PYANN"
-  "OTE\020\002\022\030\n\024TSD_METHOD_WESPEAKER\020\0032\363\013\n\013Spee"
-  "ch2Text\022Y\n\016TranscribeFile\022!.ondewo.s2t.T"
-  "ranscribeFileRequest\032\".ondewo.s2t.Transc"
-  "ribeFileResponse\"\000\022c\n\020TranscribeStream\022#"
-  ".ondewo.s2t.TranscribeStreamRequest\032$.on"
-  "dewo.s2t.TranscribeStreamResponse\"\000(\0010\001\022"
-  "L\n\016GetS2tPipeline\022\031.ondewo.s2t.S2tPipeli"
-  "neId\032\035.ondewo.s2t.Speech2TextConfig\"\000\022O\n"
-  "\021CreateS2tPipeline\022\035.ondewo.s2t.Speech2T"
-  "extConfig\032\031.ondewo.s2t.S2tPipelineId\"\000\022H"
-  "\n\021DeleteS2tPipeline\022\031.ondewo.s2t.S2tPipe"
-  "lineId\032\026.google.protobuf.Empty\"\000\022L\n\021Upda"
-  "teS2tPipeline\022\035.ondewo.s2t.Speech2TextCo"
-  "nfig\032\026.google.protobuf.Empty\"\000\022_\n\020ListS2"
-  "tPipelines\022#.ondewo.s2t.ListS2tPipelines"
-  "Request\032$.ondewo.s2t.ListS2tPipelinesRes"
-  "ponse\"\000\022_\n\020ListS2tLanguages\022#.ondewo.s2t"
-  ".ListS2tLanguagesRequest\032$.ondewo.s2t.Li"
-  "stS2tLanguagesResponse\"\000\022Y\n\016ListS2tDomai"
-  "ns\022!.ondewo.s2t.ListS2tDomainsRequest\032\"."
-  "ondewo.s2t.ListS2tDomainsResponse\"\000\022Q\n\016G"
-  "etServiceInfo\022\026.google.protobuf.Empty\032%."
-  "ondewo.s2t.S2tGetServiceInfoResponse\"\000\022n"
-  "\n\025ListS2tLanguageModels\022(.ondewo.s2t.Lis"
-  "tS2tLanguageModelsRequest\032).ondewo.s2t.L"
-  "istS2tLanguageModelsResponse\"\000\022_\n\027Create"
-  "UserLanguageModel\022*.ondewo.s2t.CreateUse"
+  "(\t\"=\n\036DeleteUserLanguageModelRequest\022\033\n\023"
+  "language_model_name\030\001 \001(\t\"U\n!AddDataToUs"
+  "erLanguageModelRequest\022\033\n\023language_model"
+  "_name\030\001 \001(\t\022\023\n\013zipped_data\030\002 \001(\014\"K\n\035Trai"
+  "nUserLanguageModelRequest\022\033\n\023language_mo"
+  "del_name\030\001 \001(\t\022\r\n\005order\030\002 \001(\003\"8\n$ListS2t"
+  "NormalizationPipelinesRequest\022\020\n\010languag"
+  "e\030\001 \001(\t\"L\n%ListS2tNormalizationPipelines"
+  "Response\022#\n\033s2t_normalization_pipelines\030"
+  "\001 \003(\t*M\n\010Decoding\022\013\n\007DEFAULT\020\000\022\n\n\006GREEDY"
+  "\020\001\022\027\n\023BEAM_SEARCH_WITH_LM\020\002\022\017\n\013BEAM_SEAR"
+  "CH\020\003*\241\002\n\020InferenceBackend\022\035\n\031INFERENCE_B"
+  "ACKEND_UNKNOWN\020\000\022\035\n\031INFERENCE_BACKEND_PY"
+  "TORCH\020\001\022\032\n\026INFERENCE_BACKEND_FLAX\020\002\022*\n&I"
+  "NFERENCE_BACKEND_CLOUD_SERVICE_AMAZON\020\003\022"
+  ",\n(INFERENCE_BACKEND_CLOUD_SERVICE_DEEPG"
+  "RAM\020\004\022*\n&INFERENCE_BACKEND_CLOUD_SERVICE"
+  "_GOOGLE\020\005\022-\n)INFERENCE_BACKEND_CLOUD_SER"
+  "VICE_MICROSOFT\020\006*\246\001\n\013ServiceTier\022\034\n\030SERV"
+  "ICE_TIER_UNSPECIFIED\020\000\022\025\n\021SERVICE_TIER_A"
+  "UTO\020\001\022\030\n\024SERVICE_TIER_DEFAULT\020\002\022\025\n\021SERVI"
+  "CE_TIER_FLEX\020\003\022\026\n\022SERVICE_TIER_SCALE\020\004\022\031"
+  "\n\025SERVICE_TIER_PRIORITY\020\005*c\n\tVerbosity\022\031"
+  "\n\025VERBOSITY_UNSPECIFIED\020\000\022\021\n\rVERBOSITY_L"
+  "OW\020\001\022\024\n\020VERBOSITY_MEDIUM\020\002\022\022\n\016VERBOSITY_"
+  "HIGH\020\003*\243\001\n\017ReasoningEffort\022 \n\034REASONING_"
+  "EFFORT_UNSPECIFIED\020\000\022\034\n\030REASONING_EFFORT"
+  "_MINIMAL\020\001\022\030\n\024REASONING_EFFORT_LOW\020\002\022\033\n\027"
+  "REASONING_EFFORT_MEDIUM\020\003\022\031\n\025REASONING_E"
+  "FFORT_HIGH\020\004*W\n\tVadMethod\022\032\n\026VAD_METHOD_"
+  "UNSPECIFIED\020\000\022\027\n\023VAD_METHOD_PYANNOTE\020\001\022\025"
+  "\n\021VAD_METHOD_SILERO\020\002*o\n\tTsdMethod\022\032\n\026TS"
+  "D_METHOD_UNSPECIFIED\020\000\022\023\n\017TSD_METHOD_NON"
+  "E\020\001\022\027\n\023TSD_METHOD_PYANNOTE\020\002\022\030\n\024TSD_METH"
+  "OD_WESPEAKER\020\0032\363\013\n\013Speech2Text\022Y\n\016Transc"
+  "ribeFile\022!.ondewo.s2t.TranscribeFileRequ"
+  "est\032\".ondewo.s2t.TranscribeFileResponse\""
+  "\000\022c\n\020TranscribeStream\022#.ondewo.s2t.Trans"
+  "cribeStreamRequest\032$.ondewo.s2t.Transcri"
+  "beStreamResponse\"\000(\0010\001\022L\n\016GetS2tPipeline"
+  "\022\031.ondewo.s2t.S2tPipelineId\032\035.ondewo.s2t"
+  ".Speech2TextConfig\"\000\022O\n\021CreateS2tPipelin"
+  "e\022\035.ondewo.s2t.Speech2TextConfig\032\031.ondew"
+  "o.s2t.S2tPipelineId\"\000\022H\n\021DeleteS2tPipeli"
+  "ne\022\031.ondewo.s2t.S2tPipelineId\032\026.google.p"
+  "rotobuf.Empty\"\000\022L\n\021UpdateS2tPipeline\022\035.o"
+  "ndewo.s2t.Speech2TextConfig\032\026.google.pro"
+  "tobuf.Empty\"\000\022_\n\020ListS2tPipelines\022#.onde"
+  "wo.s2t.ListS2tPipelinesRequest\032$.ondewo."
+  "s2t.ListS2tPipelinesResponse\"\000\022_\n\020ListS2"
+  "tLanguages\022#.ondewo.s2t.ListS2tLanguages"
+  "Request\032$.ondewo.s2t.ListS2tLanguagesRes"
+  "ponse\"\000\022Y\n\016ListS2tDomains\022!.ondewo.s2t.L"
+  "istS2tDomainsRequest\032\".ondewo.s2t.ListS2"
+  "tDomainsResponse\"\000\022Q\n\016GetServiceInfo\022\026.g"
+  "oogle.protobuf.Empty\032%.ondewo.s2t.S2tGet"
+  "ServiceInfoResponse\"\000\022n\n\025ListS2tLanguage"
+  "Models\022(.ondewo.s2t.ListS2tLanguageModel"
+  "sRequest\032).ondewo.s2t.ListS2tLanguageMod"
+  "elsResponse\"\000\022_\n\027CreateUserLanguageModel"
+  "\022*.ondewo.s2t.CreateUserLanguageModelReq"
+  "uest\032\026.google.protobuf.Empty\"\000\022_\n\027Delete"
+  "UserLanguageModel\022*.ondewo.s2t.DeleteUse"
   "rLanguageModelRequest\032\026.google.protobuf."
-  "Empty\"\000\022_\n\027DeleteUserLanguageModel\022*.ond"
-  "ewo.s2t.DeleteUserLanguageModelRequest\032\026"
-  ".google.protobuf.Empty\"\000\022e\n\032AddDataToUse"
-  "rLanguageModel\022-.ondewo.s2t.AddDataToUse"
-  "rLanguageModelRequest\032\026.google.protobuf."
-  "Empty\"\000\022]\n\026TrainUserLanguageModel\022).onde"
-  "wo.s2t.TrainUserLanguageModelRequest\032\026.g"
-  "oogle.protobuf.Empty\"\000\022\204\001\n\035ListS2tNormal"
-  "izationPipelines\0220.ondewo.s2t.ListS2tNor"
-  "malizationPipelinesRequest\0321.ondewo.s2t."
-  "ListS2tNormalizationPipelinesResponseb\006p"
-  "roto3"
+  "Empty\"\000\022e\n\032AddDataToUserLanguageModel\022-."
+  "ondewo.s2t.AddDataToUserLanguageModelReq"
+  "uest\032\026.google.protobuf.Empty\"\000\022]\n\026TrainU"
+  "serLanguageModel\022).ondewo.s2t.TrainUserL"
+  "anguageModelRequest\032\026.google.protobuf.Em"
+  "pty\"\000\022\204\001\n\035ListS2tNormalizationPipelines\022"
+  "0.ondewo.s2t.ListS2tNormalizationPipelin"
+  "esRequest\0321.ondewo.s2t.ListS2tNormalizat"
+  "ionPipelinesResponseb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_deps[2] = {
   &::descriptor_table_google_2fprotobuf_2fempty_2eproto,
@@ -3055,9 +3118,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_ondewo_2fs2t_2fspee
 };
 static ::_pbi::once_flag descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto = {
-    false, false, 21165, descriptor_table_protodef_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto,
+    false, false, 22108, descriptor_table_protodef_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto,
     "ondewo/s2t/speech-to-text.proto",
-    &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once, descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_deps, 2, 80,
+    &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once, descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_deps, 2, 81,
     schemas, file_default_instances, TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto::offsets,
     file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto, file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto,
     file_level_service_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto,
@@ -3070,9 +3133,79 @@ PROTOBUF_ATTRIBUTE_WEAK const ::_pbi::DescriptorTable* descriptor_table_ondewo_2
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
 namespace ondewo {
 namespace s2t {
-const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* TurnDetectionContextTurn_Role_descriptor() {
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* TurnDecision_Outcome_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
   return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[0];
+}
+bool TurnDecision_Outcome_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+      return true;
+    default:
+      return false;
+  }
+}
+
+#if (__cplusplus < 201703) && (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_UNSPECIFIED;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_NOT_FINISHED;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_NO_VERDICT;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_DICTATION_GUARD;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_HOLD_UNCERTAIN;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_HOLD_MIN_DELAY;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_FINISHED;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_HOLD_ELAPSED;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_SILENCE_LIMIT;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_END_OF_SPEECH;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_MAX_UTTERANCE_DURATION;
+constexpr TurnDecision_Outcome TurnDecision::OUTCOME_END_OF_STREAM;
+constexpr TurnDecision_Outcome TurnDecision::Outcome_MIN;
+constexpr TurnDecision_Outcome TurnDecision::Outcome_MAX;
+constexpr int TurnDecision::Outcome_ARRAYSIZE;
+#endif  // (__cplusplus < 201703) && (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* TurnDecision_TurnDetector_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[1];
+}
+bool TurnDecision_TurnDetector_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+      return true;
+    default:
+      return false;
+  }
+}
+
+#if (__cplusplus < 201703) && (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
+constexpr TurnDecision_TurnDetector TurnDecision::TURN_DETECTOR_UNSPECIFIED;
+constexpr TurnDecision_TurnDetector TurnDecision::TURN_DETECTOR_CHAT_LLM;
+constexpr TurnDecision_TurnDetector TurnDecision::TURN_DETECTOR_END_OF_UTTERANCE_LLM;
+constexpr TurnDecision_TurnDetector TurnDecision::TURN_DETECTOR_ONDEWO_DE;
+constexpr TurnDecision_TurnDetector TurnDecision::TURN_DETECTOR_ONDEWO_DE_FUSION;
+constexpr TurnDecision_TurnDetector TurnDecision::TURN_DETECTOR_PIPECAT_SMART_TURN;
+constexpr TurnDecision_TurnDetector TurnDecision::TurnDetector_MIN;
+constexpr TurnDecision_TurnDetector TurnDecision::TurnDetector_MAX;
+constexpr int TurnDecision::TurnDetector_ARRAYSIZE;
+#endif  // (__cplusplus < 201703) && (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* TurnDetectionContextTurn_Role_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[2];
 }
 bool TurnDetectionContextTurn_Role_IsValid(int value) {
   switch (value) {
@@ -3095,7 +3228,7 @@ constexpr int TurnDetectionContextTurn::Role_ARRAYSIZE;
 #endif  // (__cplusplus < 201703) && (!defined(_MSC_VER) || (_MSC_VER >= 1900 && _MSC_VER < 1912))
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* Decoding_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
-  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[1];
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[3];
 }
 bool Decoding_IsValid(int value) {
   switch (value) {
@@ -3111,7 +3244,7 @@ bool Decoding_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* InferenceBackend_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
-  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[2];
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[4];
 }
 bool InferenceBackend_IsValid(int value) {
   switch (value) {
@@ -3130,7 +3263,7 @@ bool InferenceBackend_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* ServiceTier_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
-  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[3];
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[5];
 }
 bool ServiceTier_IsValid(int value) {
   switch (value) {
@@ -3148,7 +3281,7 @@ bool ServiceTier_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* Verbosity_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
-  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[4];
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[6];
 }
 bool Verbosity_IsValid(int value) {
   switch (value) {
@@ -3164,7 +3297,7 @@ bool Verbosity_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* ReasoningEffort_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
-  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[5];
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[7];
 }
 bool ReasoningEffort_IsValid(int value) {
   switch (value) {
@@ -3181,7 +3314,7 @@ bool ReasoningEffort_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* VadMethod_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
-  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[6];
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[8];
 }
 bool VadMethod_IsValid(int value) {
   switch (value) {
@@ -3196,7 +3329,7 @@ bool VadMethod_IsValid(int value) {
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* TsdMethod_descriptor() {
   ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto);
-  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[7];
+  return file_level_enum_descriptors_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[9];
 }
 bool TsdMethod_IsValid(int value) {
   switch (value) {
@@ -5729,12 +5862,13 @@ TranscriptionReturnOptions::TranscriptionReturnOptions(const TranscriptionReturn
     , decltype(_impl_.return_alternative_words_){}
     , decltype(_impl_.return_word_timing_){}
     , decltype(_impl_.return_end_of_speech_candidate_){}
+    , decltype(_impl_.return_turn_decisions_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   ::memcpy(&_impl_.return_start_of_speech_, &from._impl_.return_start_of_speech_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.return_end_of_speech_candidate_) -
-    reinterpret_cast<char*>(&_impl_.return_start_of_speech_)) + sizeof(_impl_.return_end_of_speech_candidate_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.return_turn_decisions_) -
+    reinterpret_cast<char*>(&_impl_.return_start_of_speech_)) + sizeof(_impl_.return_turn_decisions_));
   // @@protoc_insertion_point(copy_constructor:ondewo.s2t.TranscriptionReturnOptions)
 }
 
@@ -5752,6 +5886,7 @@ inline void TranscriptionReturnOptions::SharedCtor(
     , decltype(_impl_.return_alternative_words_){false}
     , decltype(_impl_.return_word_timing_){false}
     , decltype(_impl_.return_end_of_speech_candidate_){false}
+    , decltype(_impl_.return_turn_decisions_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -5780,8 +5915,8 @@ void TranscriptionReturnOptions::Clear() {
   (void) cached_has_bits;
 
   ::memset(&_impl_.return_start_of_speech_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.return_end_of_speech_candidate_) -
-      reinterpret_cast<char*>(&_impl_.return_start_of_speech_)) + sizeof(_impl_.return_end_of_speech_candidate_));
+      reinterpret_cast<char*>(&_impl_.return_turn_decisions_) -
+      reinterpret_cast<char*>(&_impl_.return_start_of_speech_)) + sizeof(_impl_.return_turn_decisions_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -5859,6 +5994,14 @@ const char* TranscriptionReturnOptions::_InternalParse(const char* ptr, ::_pbi::
       case 9:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
           _impl_.return_end_of_speech_candidate_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool return_turn_decisions = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _impl_.return_turn_decisions_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -5946,6 +6089,12 @@ uint8_t* TranscriptionReturnOptions::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteBoolToArray(9, this->_internal_return_end_of_speech_candidate(), target);
   }
 
+  // bool return_turn_decisions = 10;
+  if (this->_internal_return_turn_decisions() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(10, this->_internal_return_turn_decisions(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -6007,6 +6156,11 @@ size_t TranscriptionReturnOptions::ByteSizeLong() const {
     total_size += 1 + 1;
   }
 
+  // bool return_turn_decisions = 10;
+  if (this->_internal_return_turn_decisions() != 0) {
+    total_size += 1 + 1;
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -6052,6 +6206,9 @@ void TranscriptionReturnOptions::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_
   if (from._internal_return_end_of_speech_candidate() != 0) {
     _this->_internal_set_return_end_of_speech_candidate(from._internal_return_end_of_speech_candidate());
   }
+  if (from._internal_return_turn_decisions() != 0) {
+    _this->_internal_set_return_turn_decisions(from._internal_return_turn_decisions());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -6070,8 +6227,8 @@ void TranscriptionReturnOptions::InternalSwap(TranscriptionReturnOptions* other)
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(TranscriptionReturnOptions, _impl_.return_end_of_speech_candidate_)
-      + sizeof(TranscriptionReturnOptions::_impl_.return_end_of_speech_candidate_)
+      PROTOBUF_FIELD_OFFSET(TranscriptionReturnOptions, _impl_.return_turn_decisions_)
+      + sizeof(TranscriptionReturnOptions::_impl_.return_turn_decisions_)
       - PROTOBUF_FIELD_OFFSET(TranscriptionReturnOptions, _impl_.return_start_of_speech_)>(
           reinterpret_cast<char*>(&_impl_.return_start_of_speech_),
           reinterpret_cast<char*>(&other->_impl_.return_start_of_speech_));
@@ -8282,9 +8439,14 @@ void TranscribeStreamRequest::InternalSwap(TranscribeStreamRequest* other) {
 
 class TranscribeStreamResponse::_Internal {
  public:
+  static const ::ondewo::s2t::TurnDecision& turn_decision(const TranscribeStreamResponse* msg);
   static const ::ondewo::s2t::TranscribeRequestConfig& config(const TranscribeStreamResponse* msg);
 };
 
+const ::ondewo::s2t::TurnDecision&
+TranscribeStreamResponse::_Internal::turn_decision(const TranscribeStreamResponse* msg) {
+  return *msg->_impl_.turn_decision_;
+}
 const ::ondewo::s2t::TranscribeRequestConfig&
 TranscribeStreamResponse::_Internal::config(const TranscribeStreamResponse* msg) {
   return *msg->_impl_.oneof_config_.config_;
@@ -8317,6 +8479,7 @@ TranscribeStreamResponse::TranscribeStreamResponse(const TranscribeStreamRespons
       decltype(_impl_.transcriptions_){from._impl_.transcriptions_}
     , decltype(_impl_.audio_){}
     , decltype(_impl_.audio_uuid_){}
+    , decltype(_impl_.turn_decision_){nullptr}
     , decltype(_impl_.time_){}
     , decltype(_impl_.final_){}
     , decltype(_impl_.return_audio_){}
@@ -8343,6 +8506,9 @@ TranscribeStreamResponse::TranscribeStreamResponse(const TranscribeStreamRespons
     _this->_impl_.audio_uuid_.Set(from._internal_audio_uuid(), 
       _this->GetArenaForAllocation());
   }
+  if (from._internal_has_turn_decision()) {
+    _this->_impl_.turn_decision_ = new ::ondewo::s2t::TurnDecision(*from._impl_.turn_decision_);
+  }
   ::memcpy(&_impl_.time_, &from._impl_.time_,
     static_cast<size_t>(reinterpret_cast<char*>(&_impl_.end_of_speech_candidate_) -
     reinterpret_cast<char*>(&_impl_.time_)) + sizeof(_impl_.end_of_speech_candidate_));
@@ -8368,6 +8534,7 @@ inline void TranscribeStreamResponse::SharedCtor(
       decltype(_impl_.transcriptions_){arena}
     , decltype(_impl_.audio_){}
     , decltype(_impl_.audio_uuid_){}
+    , decltype(_impl_.turn_decision_){nullptr}
     , decltype(_impl_.time_){0}
     , decltype(_impl_.final_){false}
     , decltype(_impl_.return_audio_){false}
@@ -8402,6 +8569,7 @@ inline void TranscribeStreamResponse::SharedDtor() {
   _impl_.transcriptions_.~RepeatedPtrField();
   _impl_.audio_.Destroy();
   _impl_.audio_uuid_.Destroy();
+  if (this != internal_default_instance()) delete _impl_.turn_decision_;
   if (has_oneof_config()) {
     clear_oneof_config();
   }
@@ -8437,6 +8605,10 @@ void TranscribeStreamResponse::Clear() {
   _impl_.transcriptions_.Clear();
   _impl_.audio_.ClearToEmpty();
   _impl_.audio_uuid_.ClearToEmpty();
+  if (GetArenaForAllocation() == nullptr && _impl_.turn_decision_ != nullptr) {
+    delete _impl_.turn_decision_;
+  }
+  _impl_.turn_decision_ = nullptr;
   ::memset(&_impl_.time_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&_impl_.end_of_speech_candidate_) -
       reinterpret_cast<char*>(&_impl_.time_)) + sizeof(_impl_.end_of_speech_candidate_));
@@ -8526,6 +8698,14 @@ const char* TranscribeStreamResponse::_InternalParse(const char* ptr, ::_pbi::Pa
       case 9:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
           _impl_.end_of_speech_candidate_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.s2t.TurnDecision turn_decision = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 82)) {
+          ptr = ctx->ParseMessage(_internal_mutable_turn_decision(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -8624,6 +8804,13 @@ uint8_t* TranscribeStreamResponse::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteBoolToArray(9, this->_internal_end_of_speech_candidate(), target);
   }
 
+  // .ondewo.s2t.TurnDecision turn_decision = 10;
+  if (this->_internal_has_turn_decision()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(10, _Internal::turn_decision(this),
+        _Internal::turn_decision(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -8659,6 +8846,13 @@ size_t TranscribeStreamResponse::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
         this->_internal_audio_uuid());
+  }
+
+  // .ondewo.s2t.TurnDecision turn_decision = 10;
+  if (this->_internal_has_turn_decision()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.turn_decision_);
   }
 
   // float time = 2;
@@ -8727,6 +8921,10 @@ void TranscribeStreamResponse::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_ms
   if (!from._internal_audio_uuid().empty()) {
     _this->_internal_set_audio_uuid(from._internal_audio_uuid());
   }
+  if (from._internal_has_turn_decision()) {
+    _this->_internal_mutable_turn_decision()->::ondewo::s2t::TurnDecision::MergeFrom(
+        from._internal_turn_decision());
+  }
   static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
   float tmp_time = from._internal_time();
   uint32_t raw_time;
@@ -8787,9 +8985,9 @@ void TranscribeStreamResponse::InternalSwap(TranscribeStreamResponse* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(TranscribeStreamResponse, _impl_.end_of_speech_candidate_)
       + sizeof(TranscribeStreamResponse::_impl_.end_of_speech_candidate_)
-      - PROTOBUF_FIELD_OFFSET(TranscribeStreamResponse, _impl_.time_)>(
-          reinterpret_cast<char*>(&_impl_.time_),
-          reinterpret_cast<char*>(&other->_impl_.time_));
+      - PROTOBUF_FIELD_OFFSET(TranscribeStreamResponse, _impl_.turn_decision_)>(
+          reinterpret_cast<char*>(&_impl_.turn_decision_),
+          reinterpret_cast<char*>(&other->_impl_.turn_decision_));
   swap(_impl_.oneof_config_, other->_impl_.oneof_config_);
   swap(_impl_._oneof_case_[0], other->_impl_._oneof_case_[0]);
 }
@@ -8798,6 +8996,336 @@ void TranscribeStreamResponse::InternalSwap(TranscribeStreamResponse* other) {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
       file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[14]);
+}
+
+// ===================================================================
+
+class TurnDecision::_Internal {
+ public:
+  using HasBits = decltype(std::declval<TurnDecision>()._impl_._has_bits_);
+  static void set_has_end_of_turn_probability(HasBits* has_bits) {
+    (*has_bits)[0] |= 1u;
+  }
+  static void set_has_end_of_turn_probability_threshold(HasBits* has_bits) {
+    (*has_bits)[0] |= 2u;
+  }
+};
+
+TurnDecision::TurnDecision(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:ondewo.s2t.TurnDecision)
+}
+TurnDecision::TurnDecision(const TurnDecision& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  TurnDecision* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){from._impl_._has_bits_}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.outcome_){}
+    , decltype(_impl_.turn_detector_){}
+    , decltype(_impl_.end_of_turn_probability_){}
+    , decltype(_impl_.end_of_turn_probability_threshold_){}
+    , decltype(_impl_.silence_seconds_){}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.outcome_, &from._impl_.outcome_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.silence_seconds_) -
+    reinterpret_cast<char*>(&_impl_.outcome_)) + sizeof(_impl_.silence_seconds_));
+  // @@protoc_insertion_point(copy_constructor:ondewo.s2t.TurnDecision)
+}
+
+inline void TurnDecision::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_._has_bits_){}
+    , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.outcome_){0}
+    , decltype(_impl_.turn_detector_){0}
+    , decltype(_impl_.end_of_turn_probability_){0}
+    , decltype(_impl_.end_of_turn_probability_threshold_){0}
+    , decltype(_impl_.silence_seconds_){0}
+  };
+}
+
+TurnDecision::~TurnDecision() {
+  // @@protoc_insertion_point(destructor:ondewo.s2t.TurnDecision)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void TurnDecision::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void TurnDecision::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void TurnDecision::Clear() {
+// @@protoc_insertion_point(message_clear_start:ondewo.s2t.TurnDecision)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.outcome_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.turn_detector_) -
+      reinterpret_cast<char*>(&_impl_.outcome_)) + sizeof(_impl_.turn_detector_));
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    ::memset(&_impl_.end_of_turn_probability_, 0, static_cast<size_t>(
+        reinterpret_cast<char*>(&_impl_.end_of_turn_probability_threshold_) -
+        reinterpret_cast<char*>(&_impl_.end_of_turn_probability_)) + sizeof(_impl_.end_of_turn_probability_threshold_));
+  }
+  _impl_.silence_seconds_ = 0;
+  _impl_._has_bits_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* TurnDecision::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  _Internal::HasBits has_bits{};
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // .ondewo.s2t.TurnDecision.Outcome outcome = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_outcome(static_cast<::ondewo::s2t::TurnDecision_Outcome>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // .ondewo.s2t.TurnDecision.TurnDetector turn_detector = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_turn_detector(static_cast<::ondewo::s2t::TurnDecision_TurnDetector>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // optional float end_of_turn_probability = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 29)) {
+          _Internal::set_has_end_of_turn_probability(&has_bits);
+          _impl_.end_of_turn_probability_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // optional float end_of_turn_probability_threshold = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 37)) {
+          _Internal::set_has_end_of_turn_probability_threshold(&has_bits);
+          _impl_.end_of_turn_probability_threshold_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      // float silence_seconds = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 45)) {
+          _impl_.silence_seconds_ = ::PROTOBUF_NAMESPACE_ID::internal::UnalignedLoad<float>(ptr);
+          ptr += sizeof(float);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  _impl_._has_bits_.Or(has_bits);
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* TurnDecision::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:ondewo.s2t.TurnDecision)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // .ondewo.s2t.TurnDecision.Outcome outcome = 1;
+  if (this->_internal_outcome() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      1, this->_internal_outcome(), target);
+  }
+
+  // .ondewo.s2t.TurnDecision.TurnDetector turn_detector = 2;
+  if (this->_internal_turn_detector() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      2, this->_internal_turn_detector(), target);
+  }
+
+  // optional float end_of_turn_probability = 3;
+  if (_internal_has_end_of_turn_probability()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(3, this->_internal_end_of_turn_probability(), target);
+  }
+
+  // optional float end_of_turn_probability_threshold = 4;
+  if (_internal_has_end_of_turn_probability_threshold()) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(4, this->_internal_end_of_turn_probability_threshold(), target);
+  }
+
+  // float silence_seconds = 5;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_silence_seconds = this->_internal_silence_seconds();
+  uint32_t raw_silence_seconds;
+  memcpy(&raw_silence_seconds, &tmp_silence_seconds, sizeof(tmp_silence_seconds));
+  if (raw_silence_seconds != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteFloatToArray(5, this->_internal_silence_seconds(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:ondewo.s2t.TurnDecision)
+  return target;
+}
+
+size_t TurnDecision::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:ondewo.s2t.TurnDecision)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .ondewo.s2t.TurnDecision.Outcome outcome = 1;
+  if (this->_internal_outcome() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_outcome());
+  }
+
+  // .ondewo.s2t.TurnDecision.TurnDetector turn_detector = 2;
+  if (this->_internal_turn_detector() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_turn_detector());
+  }
+
+  cached_has_bits = _impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    // optional float end_of_turn_probability = 3;
+    if (cached_has_bits & 0x00000001u) {
+      total_size += 1 + 4;
+    }
+
+    // optional float end_of_turn_probability_threshold = 4;
+    if (cached_has_bits & 0x00000002u) {
+      total_size += 1 + 4;
+    }
+
+  }
+  // float silence_seconds = 5;
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_silence_seconds = this->_internal_silence_seconds();
+  uint32_t raw_silence_seconds;
+  memcpy(&raw_silence_seconds, &tmp_silence_seconds, sizeof(tmp_silence_seconds));
+  if (raw_silence_seconds != 0) {
+    total_size += 1 + 4;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData TurnDecision::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    TurnDecision::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*TurnDecision::GetClassData() const { return &_class_data_; }
+
+
+void TurnDecision::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<TurnDecision*>(&to_msg);
+  auto& from = static_cast<const TurnDecision&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:ondewo.s2t.TurnDecision)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_outcome() != 0) {
+    _this->_internal_set_outcome(from._internal_outcome());
+  }
+  if (from._internal_turn_detector() != 0) {
+    _this->_internal_set_turn_detector(from._internal_turn_detector());
+  }
+  cached_has_bits = from._impl_._has_bits_[0];
+  if (cached_has_bits & 0x00000003u) {
+    if (cached_has_bits & 0x00000001u) {
+      _this->_impl_.end_of_turn_probability_ = from._impl_.end_of_turn_probability_;
+    }
+    if (cached_has_bits & 0x00000002u) {
+      _this->_impl_.end_of_turn_probability_threshold_ = from._impl_.end_of_turn_probability_threshold_;
+    }
+    _this->_impl_._has_bits_[0] |= cached_has_bits;
+  }
+  static_assert(sizeof(uint32_t) == sizeof(float), "Code assumes uint32_t and float are the same size.");
+  float tmp_silence_seconds = from._internal_silence_seconds();
+  uint32_t raw_silence_seconds;
+  memcpy(&raw_silence_seconds, &tmp_silence_seconds, sizeof(tmp_silence_seconds));
+  if (raw_silence_seconds != 0) {
+    _this->_internal_set_silence_seconds(from._internal_silence_seconds());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void TurnDecision::CopyFrom(const TurnDecision& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:ondewo.s2t.TurnDecision)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool TurnDecision::IsInitialized() const {
+  return true;
+}
+
+void TurnDecision::InternalSwap(TurnDecision* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(TurnDecision, _impl_.silence_seconds_)
+      + sizeof(TurnDecision::_impl_.silence_seconds_)
+      - PROTOBUF_FIELD_OFFSET(TurnDecision, _impl_.outcome_)>(
+          reinterpret_cast<char*>(&_impl_.outcome_),
+          reinterpret_cast<char*>(&other->_impl_.outcome_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata TurnDecision::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[15]);
 }
 
 // ===================================================================
@@ -9037,7 +9565,7 @@ void TranscribeFileRequest::InternalSwap(TranscribeFileRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TranscribeFileRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[15]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[16]);
 }
 
 // ===================================================================
@@ -9313,7 +9841,7 @@ void TranscribeFileResponse::InternalSwap(TranscribeFileResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TranscribeFileResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[16]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[17]);
 }
 
 // ===================================================================
@@ -9516,7 +10044,7 @@ void S2tPipelineId::InternalSwap(S2tPipelineId* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tPipelineId::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[17]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[18]);
 }
 
 // ===================================================================
@@ -9811,7 +10339,7 @@ void ListS2tPipelinesRequest::InternalSwap(ListS2tPipelinesRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tPipelinesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[18]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[19]);
 }
 
 // ===================================================================
@@ -9996,7 +10524,7 @@ void ListS2tPipelinesResponse::InternalSwap(ListS2tPipelinesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tPipelinesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[19]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[20]);
 }
 
 // ===================================================================
@@ -10225,7 +10753,7 @@ void ListS2tLanguagesRequest::InternalSwap(ListS2tLanguagesRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tLanguagesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[20]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[21]);
 }
 
 // ===================================================================
@@ -10415,7 +10943,7 @@ void ListS2tLanguagesResponse::InternalSwap(ListS2tLanguagesResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tLanguagesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[21]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[22]);
 }
 
 // ===================================================================
@@ -10644,7 +11172,7 @@ void ListS2tDomainsRequest::InternalSwap(ListS2tDomainsRequest* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tDomainsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[22]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[23]);
 }
 
 // ===================================================================
@@ -10834,7 +11362,7 @@ void ListS2tDomainsResponse::InternalSwap(ListS2tDomainsResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tDomainsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[23]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[24]);
 }
 
 // ===================================================================
@@ -11037,7 +11565,7 @@ void S2tGetServiceInfoResponse::InternalSwap(S2tGetServiceInfoResponse* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tGetServiceInfoResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[24]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[25]);
 }
 
 // ===================================================================
@@ -11518,7 +12046,7 @@ void Speech2TextConfig::InternalSwap(Speech2TextConfig* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Speech2TextConfig::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[25]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[26]);
 }
 
 // ===================================================================
@@ -11871,7 +12399,7 @@ void S2tDescription::InternalSwap(S2tDescription* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tDescription::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[26]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[27]);
 }
 
 // ===================================================================
@@ -12139,7 +12667,7 @@ void S2tInference::InternalSwap(S2tInference* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tInference::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[27]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[28]);
 }
 
 // ===================================================================
@@ -12717,7 +13245,7 @@ void AcousticModels::InternalSwap(AcousticModels* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata AcousticModels::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[28]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[29]);
 }
 
 // ===================================================================
@@ -13130,7 +13658,7 @@ void S2tCloudServiceAmazon::InternalSwap(S2tCloudServiceAmazon* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tCloudServiceAmazon::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[29]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[30]);
 }
 
 // ===================================================================
@@ -13515,7 +14043,7 @@ void S2tCloudServiceDeepgram::InternalSwap(S2tCloudServiceDeepgram* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tCloudServiceDeepgram::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[30]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[31]);
 }
 
 // ===================================================================
@@ -13900,7 +14428,7 @@ void S2tCloudServiceGoogle::InternalSwap(S2tCloudServiceGoogle* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tCloudServiceGoogle::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[31]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[32]);
 }
 
 // ===================================================================
@@ -14163,7 +14691,7 @@ void S2tCloudServiceMicrosoft::InternalSwap(S2tCloudServiceMicrosoft* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tCloudServiceMicrosoft::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[32]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[33]);
 }
 
 // ===================================================================
@@ -14493,7 +15021,7 @@ void Whisper::InternalSwap(Whisper* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Whisper::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[33]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[34]);
 }
 
 // ===================================================================
@@ -15006,7 +15534,7 @@ void WhisperTriton::InternalSwap(WhisperTriton* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata WhisperTriton::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[34]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[35]);
 }
 
 // ===================================================================
@@ -15236,7 +15764,7 @@ void Wav2Vec::InternalSwap(Wav2Vec* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Wav2Vec::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[35]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[36]);
 }
 
 // ===================================================================
@@ -15649,7 +16177,7 @@ void Wav2VecTriton::InternalSwap(Wav2VecTriton* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Wav2VecTriton::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[36]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[37]);
 }
 
 // ===================================================================
@@ -16012,7 +16540,7 @@ void Parakeet::InternalSwap(Parakeet* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Parakeet::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[37]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[38]);
 }
 
 // ===================================================================
@@ -16265,7 +16793,7 @@ void PtFiles::InternalSwap(PtFiles* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata PtFiles::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[38]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[39]);
 }
 
 // ===================================================================
@@ -16468,7 +16996,7 @@ void CkptFile::InternalSwap(CkptFile* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata CkptFile::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[39]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[40]);
 }
 
 // ===================================================================
@@ -16829,7 +17357,7 @@ void LanguageModels::InternalSwap(LanguageModels* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata LanguageModels::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[40]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[41]);
 }
 
 // ===================================================================
@@ -17155,7 +17683,7 @@ void StreamingServer::InternalSwap(StreamingServer* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamingServer::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[41]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[42]);
 }
 
 // ===================================================================
@@ -17562,7 +18090,7 @@ void StreamingSpeechRecognition::InternalSwap(StreamingSpeechRecognition* other)
 ::PROTOBUF_NAMESPACE_ID::Metadata StreamingSpeechRecognition::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[42]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[43]);
 }
 
 // ===================================================================
@@ -18356,7 +18884,7 @@ void TurnDetectionOptions::InternalSwap(TurnDetectionOptions* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[43]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[44]);
 }
 
 // ===================================================================
@@ -18680,7 +19208,7 @@ void TurnDetectionChatLlmOptions::InternalSwap(TurnDetectionChatLlmOptions* othe
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionChatLlmOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[44]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[45]);
 }
 
 // ===================================================================
@@ -19034,7 +19562,7 @@ void TurnDetectionEndOfUtteranceLlmOptions::InternalSwap(TurnDetectionEndOfUtter
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionEndOfUtteranceLlmOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[45]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[46]);
 }
 
 // ===================================================================
@@ -19280,7 +19808,7 @@ void TurnDetectionOndewoDeOptions::InternalSwap(TurnDetectionOndewoDeOptions* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionOndewoDeOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[46]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[47]);
 }
 
 // ===================================================================
@@ -19526,7 +20054,7 @@ void TurnDetectionOndewoDeFusionOptions::InternalSwap(TurnDetectionOndewoDeFusio
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionOndewoDeFusionOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[47]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[48]);
 }
 
 // ===================================================================
@@ -19932,7 +20460,7 @@ void TurnDetectionPipecatSmartTurnOptions::InternalSwap(TurnDetectionPipecatSmar
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionPipecatSmartTurnOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[48]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[49]);
 }
 
 // ===================================================================
@@ -20117,7 +20645,7 @@ void TurnDetectionConversationContext::InternalSwap(TurnDetectionConversationCon
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionConversationContext::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[49]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[50]);
 }
 
 // ===================================================================
@@ -20350,7 +20878,7 @@ void TurnDetectionContextTurn::InternalSwap(TurnDetectionContextTurn* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionContextTurn::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[50]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[51]);
 }
 
 // ===================================================================
@@ -20535,7 +21063,7 @@ void TurnDetectionHoldBands::InternalSwap(TurnDetectionHoldBands* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionHoldBands::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[51]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[52]);
 }
 
 // ===================================================================
@@ -20770,7 +21298,7 @@ void TurnDetectionHoldBand::InternalSwap(TurnDetectionHoldBand* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata TurnDetectionHoldBand::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[52]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[53]);
 }
 
 // ===================================================================
@@ -20784,7 +21312,7 @@ void OpenaiLlmOptions_DefaultHeadersEntry_DoNotUse::MergeFrom(const OpenaiLlmOpt
 ::PROTOBUF_NAMESPACE_ID::Metadata OpenaiLlmOptions_DefaultHeadersEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[53]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[54]);
 }
 
 // ===================================================================
@@ -20798,7 +21326,7 @@ void OpenaiLlmOptions_LogitBiasEntry_DoNotUse::MergeFrom(const OpenaiLlmOptions_
 ::PROTOBUF_NAMESPACE_ID::Metadata OpenaiLlmOptions_LogitBiasEntry_DoNotUse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[54]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[55]);
 }
 
 // ===================================================================
@@ -22400,7 +22928,7 @@ void OpenaiLlmOptions::InternalSwap(OpenaiLlmOptions* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata OpenaiLlmOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[55]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[56]);
 }
 
 // ===================================================================
@@ -22816,7 +23344,7 @@ void VoiceActivityDetection::InternalSwap(VoiceActivityDetection* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata VoiceActivityDetection::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[56]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[57]);
 }
 
 // ===================================================================
@@ -23201,7 +23729,7 @@ void Pyannote::InternalSwap(Pyannote* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Pyannote::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[57]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[58]);
 }
 
 // ===================================================================
@@ -23645,7 +24173,7 @@ void Silero::InternalSwap(Silero* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Silero::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[58]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[59]);
 }
 
 // ===================================================================
@@ -24060,7 +24588,7 @@ void WespeakerTsd::InternalSwap(WespeakerTsd* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata WespeakerTsd::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[59]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[60]);
 }
 
 // ===================================================================
@@ -24292,7 +24820,7 @@ void PostProcessing::InternalSwap(PostProcessing* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata PostProcessing::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[60]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[61]);
 }
 
 // ===================================================================
@@ -24572,7 +25100,7 @@ void PostProcessors::InternalSwap(PostProcessors* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata PostProcessors::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[61]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[62]);
 }
 
 // ===================================================================
@@ -24835,7 +25363,7 @@ void SymSpell::InternalSwap(SymSpell* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SymSpell::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[62]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[63]);
 }
 
 // ===================================================================
@@ -25077,7 +25605,7 @@ void S2tNormalization::InternalSwap(S2tNormalization* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tNormalization::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[63]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[64]);
 }
 
 // ===================================================================
@@ -25808,7 +26336,7 @@ void S2tLlmPostProcessing::InternalSwap(S2tLlmPostProcessing* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tLlmPostProcessing::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[64]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[65]);
 }
 
 // ===================================================================
@@ -26119,7 +26647,7 @@ void S2tLlmPostProcessingTranslationOptions::InternalSwap(S2tLlmPostProcessingTr
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tLlmPostProcessingTranslationOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[65]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[66]);
 }
 
 // ===================================================================
@@ -26587,7 +27115,7 @@ void S2tLlmPostProcessingInverseNormalizationOptions::InternalSwap(S2tLlmPostPro
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tLlmPostProcessingInverseNormalizationOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[66]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[67]);
 }
 
 // ===================================================================
@@ -27055,7 +27583,7 @@ void S2tLlmPostProcessingNormalizationOptions::InternalSwap(S2tLlmPostProcessing
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tLlmPostProcessingNormalizationOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[67]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[68]);
 }
 
 // ===================================================================
@@ -27376,7 +27904,7 @@ void S2tLlmPostProcessingSummarizationOptions::InternalSwap(S2tLlmPostProcessing
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tLlmPostProcessingSummarizationOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[68]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[69]);
 }
 
 // ===================================================================
@@ -27630,7 +28158,7 @@ void S2tLlmPostProcessingSubTaskOptions::InternalSwap(S2tLlmPostProcessingSubTas
 ::PROTOBUF_NAMESPACE_ID::Metadata S2tLlmPostProcessingSubTaskOptions::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[69]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[70]);
 }
 
 // ===================================================================
@@ -27883,7 +28411,7 @@ void Logging::InternalSwap(Logging* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata Logging::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[70]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[71]);
 }
 
 // ===================================================================
@@ -28073,7 +28601,7 @@ void ListS2tLanguageModelsRequest::InternalSwap(ListS2tLanguageModelsRequest* ot
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tLanguageModelsRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[71]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[72]);
 }
 
 // ===================================================================
@@ -28315,7 +28843,7 @@ void LanguageModelPipelineId::InternalSwap(LanguageModelPipelineId* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata LanguageModelPipelineId::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[72]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[73]);
 }
 
 // ===================================================================
@@ -28500,7 +29028,7 @@ void ListS2tLanguageModelsResponse::InternalSwap(ListS2tLanguageModelsResponse* 
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tLanguageModelsResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[73]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[74]);
 }
 
 // ===================================================================
@@ -28703,7 +29231,7 @@ void CreateUserLanguageModelRequest::InternalSwap(CreateUserLanguageModelRequest
 ::PROTOBUF_NAMESPACE_ID::Metadata CreateUserLanguageModelRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[74]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[75]);
 }
 
 // ===================================================================
@@ -28906,7 +29434,7 @@ void DeleteUserLanguageModelRequest::InternalSwap(DeleteUserLanguageModelRequest
 ::PROTOBUF_NAMESPACE_ID::Metadata DeleteUserLanguageModelRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[75]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[76]);
 }
 
 // ===================================================================
@@ -29154,7 +29682,7 @@ void AddDataToUserLanguageModelRequest::InternalSwap(AddDataToUserLanguageModelR
 ::PROTOBUF_NAMESPACE_ID::Metadata AddDataToUserLanguageModelRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[76]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[77]);
 }
 
 // ===================================================================
@@ -29384,7 +29912,7 @@ void TrainUserLanguageModelRequest::InternalSwap(TrainUserLanguageModelRequest* 
 ::PROTOBUF_NAMESPACE_ID::Metadata TrainUserLanguageModelRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[77]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[78]);
 }
 
 // ===================================================================
@@ -29587,7 +30115,7 @@ void ListS2tNormalizationPipelinesRequest::InternalSwap(ListS2tNormalizationPipe
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tNormalizationPipelinesRequest::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[78]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[79]);
 }
 
 // ===================================================================
@@ -29777,7 +30305,7 @@ void ListS2tNormalizationPipelinesResponse::InternalSwap(ListS2tNormalizationPip
 ::PROTOBUF_NAMESPACE_ID::Metadata ListS2tNormalizationPipelinesResponse::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_getter, &descriptor_table_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto_once,
-      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[79]);
+      file_level_metadata_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto[80]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -29843,6 +30371,10 @@ Arena::CreateMaybeMessage< ::ondewo::s2t::TranscribeStreamRequest >(Arena* arena
 template<> PROTOBUF_NOINLINE ::ondewo::s2t::TranscribeStreamResponse*
 Arena::CreateMaybeMessage< ::ondewo::s2t::TranscribeStreamResponse >(Arena* arena) {
   return Arena::CreateMessageInternal< ::ondewo::s2t::TranscribeStreamResponse >(arena);
+}
+template<> PROTOBUF_NOINLINE ::ondewo::s2t::TurnDecision*
+Arena::CreateMaybeMessage< ::ondewo::s2t::TurnDecision >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::ondewo::s2t::TurnDecision >(arena);
 }
 template<> PROTOBUF_NOINLINE ::ondewo::s2t::TranscribeFileRequest*
 Arena::CreateMaybeMessage< ::ondewo::s2t::TranscribeFileRequest >(Arena* arena) {

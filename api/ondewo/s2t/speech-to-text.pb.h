@@ -235,6 +235,9 @@ extern TranscriptionAlternativeDefaultTypeInternal _TranscriptionAlternative_def
 class TranscriptionReturnOptions;
 struct TranscriptionReturnOptionsDefaultTypeInternal;
 extern TranscriptionReturnOptionsDefaultTypeInternal _TranscriptionReturnOptions_default_instance_;
+class TurnDecision;
+struct TurnDecisionDefaultTypeInternal;
+extern TurnDecisionDefaultTypeInternal _TurnDecision_default_instance_;
 class TurnDetectionChatLlmOptions;
 struct TurnDetectionChatLlmOptionsDefaultTypeInternal;
 extern TurnDetectionChatLlmOptionsDefaultTypeInternal _TurnDetectionChatLlmOptions_default_instance_;
@@ -356,6 +359,7 @@ template<> ::ondewo::s2t::TranscribeStreamResponse* Arena::CreateMaybeMessage<::
 template<> ::ondewo::s2t::Transcription* Arena::CreateMaybeMessage<::ondewo::s2t::Transcription>(Arena*);
 template<> ::ondewo::s2t::TranscriptionAlternative* Arena::CreateMaybeMessage<::ondewo::s2t::TranscriptionAlternative>(Arena*);
 template<> ::ondewo::s2t::TranscriptionReturnOptions* Arena::CreateMaybeMessage<::ondewo::s2t::TranscriptionReturnOptions>(Arena*);
+template<> ::ondewo::s2t::TurnDecision* Arena::CreateMaybeMessage<::ondewo::s2t::TurnDecision>(Arena*);
 template<> ::ondewo::s2t::TurnDetectionChatLlmOptions* Arena::CreateMaybeMessage<::ondewo::s2t::TurnDetectionChatLlmOptions>(Arena*);
 template<> ::ondewo::s2t::TurnDetectionContextTurn* Arena::CreateMaybeMessage<::ondewo::s2t::TurnDetectionContextTurn>(Arena*);
 template<> ::ondewo::s2t::TurnDetectionConversationContext* Arena::CreateMaybeMessage<::ondewo::s2t::TurnDetectionConversationContext>(Arena*);
@@ -379,6 +383,70 @@ PROTOBUF_NAMESPACE_CLOSE
 namespace ondewo {
 namespace s2t {
 
+enum TurnDecision_Outcome : int {
+  TurnDecision_Outcome_OUTCOME_UNSPECIFIED = 0,
+  TurnDecision_Outcome_OUTCOME_NOT_FINISHED = 1,
+  TurnDecision_Outcome_OUTCOME_NO_VERDICT = 2,
+  TurnDecision_Outcome_OUTCOME_DICTATION_GUARD = 3,
+  TurnDecision_Outcome_OUTCOME_HOLD_UNCERTAIN = 4,
+  TurnDecision_Outcome_OUTCOME_HOLD_MIN_DELAY = 5,
+  TurnDecision_Outcome_OUTCOME_FINISHED = 6,
+  TurnDecision_Outcome_OUTCOME_HOLD_ELAPSED = 7,
+  TurnDecision_Outcome_OUTCOME_SILENCE_LIMIT = 8,
+  TurnDecision_Outcome_OUTCOME_END_OF_SPEECH = 9,
+  TurnDecision_Outcome_OUTCOME_MAX_UTTERANCE_DURATION = 10,
+  TurnDecision_Outcome_OUTCOME_END_OF_STREAM = 11,
+  TurnDecision_Outcome_TurnDecision_Outcome_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  TurnDecision_Outcome_TurnDecision_Outcome_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool TurnDecision_Outcome_IsValid(int value);
+constexpr TurnDecision_Outcome TurnDecision_Outcome_Outcome_MIN = TurnDecision_Outcome_OUTCOME_UNSPECIFIED;
+constexpr TurnDecision_Outcome TurnDecision_Outcome_Outcome_MAX = TurnDecision_Outcome_OUTCOME_END_OF_STREAM;
+constexpr int TurnDecision_Outcome_Outcome_ARRAYSIZE = TurnDecision_Outcome_Outcome_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* TurnDecision_Outcome_descriptor();
+template<typename T>
+inline const std::string& TurnDecision_Outcome_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, TurnDecision_Outcome>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function TurnDecision_Outcome_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    TurnDecision_Outcome_descriptor(), enum_t_value);
+}
+inline bool TurnDecision_Outcome_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, TurnDecision_Outcome* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<TurnDecision_Outcome>(
+    TurnDecision_Outcome_descriptor(), name, value);
+}
+enum TurnDecision_TurnDetector : int {
+  TurnDecision_TurnDetector_TURN_DETECTOR_UNSPECIFIED = 0,
+  TurnDecision_TurnDetector_TURN_DETECTOR_CHAT_LLM = 1,
+  TurnDecision_TurnDetector_TURN_DETECTOR_END_OF_UTTERANCE_LLM = 2,
+  TurnDecision_TurnDetector_TURN_DETECTOR_ONDEWO_DE = 3,
+  TurnDecision_TurnDetector_TURN_DETECTOR_ONDEWO_DE_FUSION = 4,
+  TurnDecision_TurnDetector_TURN_DETECTOR_PIPECAT_SMART_TURN = 5,
+  TurnDecision_TurnDetector_TurnDecision_TurnDetector_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  TurnDecision_TurnDetector_TurnDecision_TurnDetector_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool TurnDecision_TurnDetector_IsValid(int value);
+constexpr TurnDecision_TurnDetector TurnDecision_TurnDetector_TurnDetector_MIN = TurnDecision_TurnDetector_TURN_DETECTOR_UNSPECIFIED;
+constexpr TurnDecision_TurnDetector TurnDecision_TurnDetector_TurnDetector_MAX = TurnDecision_TurnDetector_TURN_DETECTOR_PIPECAT_SMART_TURN;
+constexpr int TurnDecision_TurnDetector_TurnDetector_ARRAYSIZE = TurnDecision_TurnDetector_TurnDetector_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* TurnDecision_TurnDetector_descriptor();
+template<typename T>
+inline const std::string& TurnDecision_TurnDetector_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, TurnDecision_TurnDetector>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function TurnDecision_TurnDetector_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    TurnDecision_TurnDetector_descriptor(), enum_t_value);
+}
+inline bool TurnDecision_TurnDetector_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, TurnDecision_TurnDetector* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<TurnDecision_TurnDetector>(
+    TurnDecision_TurnDetector_descriptor(), name, value);
+}
 enum TurnDetectionContextTurn_Role : int {
   TurnDetectionContextTurn_Role_ROLE_UNSPECIFIED = 0,
   TurnDetectionContextTurn_Role_ROLE_USER = 1,
@@ -2178,6 +2246,7 @@ class TranscriptionReturnOptions final :
     kReturnAlternativeWordsFieldNumber = 6,
     kReturnWordTimingFieldNumber = 8,
     kReturnEndOfSpeechCandidateFieldNumber = 9,
+    kReturnTurnDecisionsFieldNumber = 10,
   };
   // bool return_start_of_speech = 1;
   void clear_return_start_of_speech();
@@ -2260,6 +2329,15 @@ class TranscriptionReturnOptions final :
   void _internal_set_return_end_of_speech_candidate(bool value);
   public:
 
+  // bool return_turn_decisions = 10;
+  void clear_return_turn_decisions();
+  bool return_turn_decisions() const;
+  void set_return_turn_decisions(bool value);
+  private:
+  bool _internal_return_turn_decisions() const;
+  void _internal_set_return_turn_decisions(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:ondewo.s2t.TranscriptionReturnOptions)
  private:
   class _Internal;
@@ -2277,6 +2355,7 @@ class TranscriptionReturnOptions final :
     bool return_alternative_words_;
     bool return_word_timing_;
     bool return_end_of_speech_candidate_;
+    bool return_turn_decisions_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -3802,6 +3881,7 @@ class TranscribeStreamResponse final :
     kTranscriptionsFieldNumber = 1,
     kAudioFieldNumber = 5,
     kAudioUuidFieldNumber = 7,
+    kTurnDecisionFieldNumber = 10,
     kTimeFieldNumber = 2,
     kFinalFieldNumber = 3,
     kReturnAudioFieldNumber = 4,
@@ -3854,6 +3934,24 @@ class TranscribeStreamResponse final :
   inline PROTOBUF_ALWAYS_INLINE void _internal_set_audio_uuid(const std::string& value);
   std::string* _internal_mutable_audio_uuid();
   public:
+
+  // .ondewo.s2t.TurnDecision turn_decision = 10;
+  bool has_turn_decision() const;
+  private:
+  bool _internal_has_turn_decision() const;
+  public:
+  void clear_turn_decision();
+  const ::ondewo::s2t::TurnDecision& turn_decision() const;
+  PROTOBUF_NODISCARD ::ondewo::s2t::TurnDecision* release_turn_decision();
+  ::ondewo::s2t::TurnDecision* mutable_turn_decision();
+  void set_allocated_turn_decision(::ondewo::s2t::TurnDecision* turn_decision);
+  private:
+  const ::ondewo::s2t::TurnDecision& _internal_turn_decision() const;
+  ::ondewo::s2t::TurnDecision* _internal_mutable_turn_decision();
+  public:
+  void unsafe_arena_set_allocated_turn_decision(
+      ::ondewo::s2t::TurnDecision* turn_decision);
+  ::ondewo::s2t::TurnDecision* unsafe_arena_release_turn_decision();
 
   // float time = 2;
   void clear_time();
@@ -3935,6 +4033,7 @@ class TranscribeStreamResponse final :
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::Transcription > transcriptions_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr audio_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr audio_uuid_;
+    ::ondewo::s2t::TurnDecision* turn_decision_;
     float time_;
     bool final_;
     bool return_audio_;
@@ -3948,6 +4047,295 @@ class TranscribeStreamResponse final :
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t _oneof_case_[1];
 
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto;
+};
+// -------------------------------------------------------------------
+
+class TurnDecision final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.s2t.TurnDecision) */ {
+ public:
+  inline TurnDecision() : TurnDecision(nullptr) {}
+  ~TurnDecision() override;
+  explicit PROTOBUF_CONSTEXPR TurnDecision(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  TurnDecision(const TurnDecision& from);
+  TurnDecision(TurnDecision&& from) noexcept
+    : TurnDecision() {
+    *this = ::std::move(from);
+  }
+
+  inline TurnDecision& operator=(const TurnDecision& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline TurnDecision& operator=(TurnDecision&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const TurnDecision& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const TurnDecision* internal_default_instance() {
+    return reinterpret_cast<const TurnDecision*>(
+               &_TurnDecision_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    15;
+
+  friend void swap(TurnDecision& a, TurnDecision& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(TurnDecision* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(TurnDecision* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  TurnDecision* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<TurnDecision>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const TurnDecision& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const TurnDecision& from) {
+    TurnDecision::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(TurnDecision* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.s2t.TurnDecision";
+  }
+  protected:
+  explicit TurnDecision(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  typedef TurnDecision_Outcome Outcome;
+  static constexpr Outcome OUTCOME_UNSPECIFIED =
+    TurnDecision_Outcome_OUTCOME_UNSPECIFIED;
+  static constexpr Outcome OUTCOME_NOT_FINISHED =
+    TurnDecision_Outcome_OUTCOME_NOT_FINISHED;
+  static constexpr Outcome OUTCOME_NO_VERDICT =
+    TurnDecision_Outcome_OUTCOME_NO_VERDICT;
+  static constexpr Outcome OUTCOME_DICTATION_GUARD =
+    TurnDecision_Outcome_OUTCOME_DICTATION_GUARD;
+  static constexpr Outcome OUTCOME_HOLD_UNCERTAIN =
+    TurnDecision_Outcome_OUTCOME_HOLD_UNCERTAIN;
+  static constexpr Outcome OUTCOME_HOLD_MIN_DELAY =
+    TurnDecision_Outcome_OUTCOME_HOLD_MIN_DELAY;
+  static constexpr Outcome OUTCOME_FINISHED =
+    TurnDecision_Outcome_OUTCOME_FINISHED;
+  static constexpr Outcome OUTCOME_HOLD_ELAPSED =
+    TurnDecision_Outcome_OUTCOME_HOLD_ELAPSED;
+  static constexpr Outcome OUTCOME_SILENCE_LIMIT =
+    TurnDecision_Outcome_OUTCOME_SILENCE_LIMIT;
+  static constexpr Outcome OUTCOME_END_OF_SPEECH =
+    TurnDecision_Outcome_OUTCOME_END_OF_SPEECH;
+  static constexpr Outcome OUTCOME_MAX_UTTERANCE_DURATION =
+    TurnDecision_Outcome_OUTCOME_MAX_UTTERANCE_DURATION;
+  static constexpr Outcome OUTCOME_END_OF_STREAM =
+    TurnDecision_Outcome_OUTCOME_END_OF_STREAM;
+  static inline bool Outcome_IsValid(int value) {
+    return TurnDecision_Outcome_IsValid(value);
+  }
+  static constexpr Outcome Outcome_MIN =
+    TurnDecision_Outcome_Outcome_MIN;
+  static constexpr Outcome Outcome_MAX =
+    TurnDecision_Outcome_Outcome_MAX;
+  static constexpr int Outcome_ARRAYSIZE =
+    TurnDecision_Outcome_Outcome_ARRAYSIZE;
+  static inline const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor*
+  Outcome_descriptor() {
+    return TurnDecision_Outcome_descriptor();
+  }
+  template<typename T>
+  static inline const std::string& Outcome_Name(T enum_t_value) {
+    static_assert(::std::is_same<T, Outcome>::value ||
+      ::std::is_integral<T>::value,
+      "Incorrect type passed to function Outcome_Name.");
+    return TurnDecision_Outcome_Name(enum_t_value);
+  }
+  static inline bool Outcome_Parse(::PROTOBUF_NAMESPACE_ID::ConstStringParam name,
+      Outcome* value) {
+    return TurnDecision_Outcome_Parse(name, value);
+  }
+
+  typedef TurnDecision_TurnDetector TurnDetector;
+  static constexpr TurnDetector TURN_DETECTOR_UNSPECIFIED =
+    TurnDecision_TurnDetector_TURN_DETECTOR_UNSPECIFIED;
+  static constexpr TurnDetector TURN_DETECTOR_CHAT_LLM =
+    TurnDecision_TurnDetector_TURN_DETECTOR_CHAT_LLM;
+  static constexpr TurnDetector TURN_DETECTOR_END_OF_UTTERANCE_LLM =
+    TurnDecision_TurnDetector_TURN_DETECTOR_END_OF_UTTERANCE_LLM;
+  static constexpr TurnDetector TURN_DETECTOR_ONDEWO_DE =
+    TurnDecision_TurnDetector_TURN_DETECTOR_ONDEWO_DE;
+  static constexpr TurnDetector TURN_DETECTOR_ONDEWO_DE_FUSION =
+    TurnDecision_TurnDetector_TURN_DETECTOR_ONDEWO_DE_FUSION;
+  static constexpr TurnDetector TURN_DETECTOR_PIPECAT_SMART_TURN =
+    TurnDecision_TurnDetector_TURN_DETECTOR_PIPECAT_SMART_TURN;
+  static inline bool TurnDetector_IsValid(int value) {
+    return TurnDecision_TurnDetector_IsValid(value);
+  }
+  static constexpr TurnDetector TurnDetector_MIN =
+    TurnDecision_TurnDetector_TurnDetector_MIN;
+  static constexpr TurnDetector TurnDetector_MAX =
+    TurnDecision_TurnDetector_TurnDetector_MAX;
+  static constexpr int TurnDetector_ARRAYSIZE =
+    TurnDecision_TurnDetector_TurnDetector_ARRAYSIZE;
+  static inline const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor*
+  TurnDetector_descriptor() {
+    return TurnDecision_TurnDetector_descriptor();
+  }
+  template<typename T>
+  static inline const std::string& TurnDetector_Name(T enum_t_value) {
+    static_assert(::std::is_same<T, TurnDetector>::value ||
+      ::std::is_integral<T>::value,
+      "Incorrect type passed to function TurnDetector_Name.");
+    return TurnDecision_TurnDetector_Name(enum_t_value);
+  }
+  static inline bool TurnDetector_Parse(::PROTOBUF_NAMESPACE_ID::ConstStringParam name,
+      TurnDetector* value) {
+    return TurnDecision_TurnDetector_Parse(name, value);
+  }
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kOutcomeFieldNumber = 1,
+    kTurnDetectorFieldNumber = 2,
+    kEndOfTurnProbabilityFieldNumber = 3,
+    kEndOfTurnProbabilityThresholdFieldNumber = 4,
+    kSilenceSecondsFieldNumber = 5,
+  };
+  // .ondewo.s2t.TurnDecision.Outcome outcome = 1;
+  void clear_outcome();
+  ::ondewo::s2t::TurnDecision_Outcome outcome() const;
+  void set_outcome(::ondewo::s2t::TurnDecision_Outcome value);
+  private:
+  ::ondewo::s2t::TurnDecision_Outcome _internal_outcome() const;
+  void _internal_set_outcome(::ondewo::s2t::TurnDecision_Outcome value);
+  public:
+
+  // .ondewo.s2t.TurnDecision.TurnDetector turn_detector = 2;
+  void clear_turn_detector();
+  ::ondewo::s2t::TurnDecision_TurnDetector turn_detector() const;
+  void set_turn_detector(::ondewo::s2t::TurnDecision_TurnDetector value);
+  private:
+  ::ondewo::s2t::TurnDecision_TurnDetector _internal_turn_detector() const;
+  void _internal_set_turn_detector(::ondewo::s2t::TurnDecision_TurnDetector value);
+  public:
+
+  // optional float end_of_turn_probability = 3;
+  bool has_end_of_turn_probability() const;
+  private:
+  bool _internal_has_end_of_turn_probability() const;
+  public:
+  void clear_end_of_turn_probability();
+  float end_of_turn_probability() const;
+  void set_end_of_turn_probability(float value);
+  private:
+  float _internal_end_of_turn_probability() const;
+  void _internal_set_end_of_turn_probability(float value);
+  public:
+
+  // optional float end_of_turn_probability_threshold = 4;
+  bool has_end_of_turn_probability_threshold() const;
+  private:
+  bool _internal_has_end_of_turn_probability_threshold() const;
+  public:
+  void clear_end_of_turn_probability_threshold();
+  float end_of_turn_probability_threshold() const;
+  void set_end_of_turn_probability_threshold(float value);
+  private:
+  float _internal_end_of_turn_probability_threshold() const;
+  void _internal_set_end_of_turn_probability_threshold(float value);
+  public:
+
+  // float silence_seconds = 5;
+  void clear_silence_seconds();
+  float silence_seconds() const;
+  void set_silence_seconds(float value);
+  private:
+  float _internal_silence_seconds() const;
+  void _internal_set_silence_seconds(float value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.s2t.TurnDecision)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    int outcome_;
+    int turn_detector_;
+    float end_of_turn_probability_;
+    float end_of_turn_probability_threshold_;
+    float silence_seconds_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto;
@@ -4002,7 +4390,7 @@ class TranscribeFileRequest final :
                &_TranscribeFileRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(TranscribeFileRequest& a, TranscribeFileRequest& b) {
     a.Swap(&b);
@@ -4175,7 +4563,7 @@ class TranscribeFileResponse final :
                &_TranscribeFileResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(TranscribeFileResponse& a, TranscribeFileResponse& b) {
     a.Swap(&b);
@@ -4359,7 +4747,7 @@ class S2tPipelineId final :
                &_S2tPipelineId_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(S2tPipelineId& a, S2tPipelineId& b) {
     a.Swap(&b);
@@ -4512,7 +4900,7 @@ class ListS2tPipelinesRequest final :
                &_ListS2tPipelinesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(ListS2tPipelinesRequest& a, ListS2tPipelinesRequest& b) {
     a.Swap(&b);
@@ -4738,7 +5126,7 @@ class ListS2tPipelinesResponse final :
                &_ListS2tPipelinesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(ListS2tPipelinesResponse& a, ListS2tPipelinesResponse& b) {
     a.Swap(&b);
@@ -4895,7 +5283,7 @@ class ListS2tLanguagesRequest final :
                &_ListS2tLanguagesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(ListS2tLanguagesRequest& a, ListS2tLanguagesRequest& b) {
     a.Swap(&b);
@@ -5084,7 +5472,7 @@ class ListS2tLanguagesResponse final :
                &_ListS2tLanguagesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    22;
 
   friend void swap(ListS2tLanguagesResponse& a, ListS2tLanguagesResponse& b) {
     a.Swap(&b);
@@ -5247,7 +5635,7 @@ class ListS2tDomainsRequest final :
                &_ListS2tDomainsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(ListS2tDomainsRequest& a, ListS2tDomainsRequest& b) {
     a.Swap(&b);
@@ -5436,7 +5824,7 @@ class ListS2tDomainsResponse final :
                &_ListS2tDomainsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(ListS2tDomainsResponse& a, ListS2tDomainsResponse& b) {
     a.Swap(&b);
@@ -5599,7 +5987,7 @@ class S2tGetServiceInfoResponse final :
                &_S2tGetServiceInfoResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    25;
 
   friend void swap(S2tGetServiceInfoResponse& a, S2tGetServiceInfoResponse& b) {
     a.Swap(&b);
@@ -5752,7 +6140,7 @@ class Speech2TextConfig final :
                &_Speech2TextConfig_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    26;
 
   friend void swap(Speech2TextConfig& a, Speech2TextConfig& b) {
     a.Swap(&b);
@@ -6036,7 +6424,7 @@ class S2tDescription final :
                &_S2tDescription_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    27;
 
   friend void swap(S2tDescription& a, S2tDescription& b) {
     a.Swap(&b);
@@ -6237,7 +6625,7 @@ class S2tInference final :
                &_S2tInference_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    28;
 
   friend void swap(S2tInference& a, S2tInference& b) {
     a.Swap(&b);
@@ -6425,7 +6813,7 @@ class AcousticModels final :
                &_AcousticModels_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    29;
 
   friend void swap(AcousticModels& a, AcousticModels& b) {
     a.Swap(&b);
@@ -6758,7 +7146,7 @@ class S2tCloudServiceAmazon final :
                &_S2tCloudServiceAmazon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    30;
 
   friend void swap(S2tCloudServiceAmazon& a, S2tCloudServiceAmazon& b) {
     a.Swap(&b);
@@ -6981,7 +7369,7 @@ class S2tCloudServiceDeepgram final :
                &_S2tCloudServiceDeepgram_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    31;
 
   friend void swap(S2tCloudServiceDeepgram& a, S2tCloudServiceDeepgram& b) {
     a.Swap(&b);
@@ -7205,7 +7593,7 @@ class S2tCloudServiceGoogle final :
                &_S2tCloudServiceGoogle_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    32;
 
   friend void swap(S2tCloudServiceGoogle& a, S2tCloudServiceGoogle& b) {
     a.Swap(&b);
@@ -7429,7 +7817,7 @@ class S2tCloudServiceMicrosoft final :
                &_S2tCloudServiceMicrosoft_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    33;
 
   friend void swap(S2tCloudServiceMicrosoft& a, S2tCloudServiceMicrosoft& b) {
     a.Swap(&b);
@@ -7604,7 +7992,7 @@ class Whisper final :
                &_Whisper_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    34;
 
   friend void swap(Whisper& a, Whisper& b) {
     a.Swap(&b);
@@ -7800,7 +8188,7 @@ class WhisperTriton final :
                &_WhisperTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    35;
 
   friend void swap(WhisperTriton& a, WhisperTriton& b) {
     a.Swap(&b);
@@ -8055,7 +8443,7 @@ class Wav2Vec final :
                &_Wav2Vec_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    36;
 
   friend void swap(Wav2Vec& a, Wav2Vec& b) {
     a.Swap(&b);
@@ -8219,7 +8607,7 @@ class Wav2VecTriton final :
                &_Wav2VecTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    37;
 
   friend void swap(Wav2VecTriton& a, Wav2VecTriton& b) {
     a.Swap(&b);
@@ -8442,7 +8830,7 @@ class Parakeet final :
                &_Parakeet_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    38;
 
   friend void swap(Parakeet& a, Parakeet& b) {
     a.Swap(&b);
@@ -8649,7 +9037,7 @@ class PtFiles final :
                &_PtFiles_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    39;
 
   friend void swap(PtFiles& a, PtFiles& b) {
     a.Swap(&b);
@@ -8818,7 +9206,7 @@ class CkptFile final :
                &_CkptFile_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    40;
 
   friend void swap(CkptFile& a, CkptFile& b) {
     a.Swap(&b);
@@ -8971,7 +9359,7 @@ class LanguageModels final :
                &_LanguageModels_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    41;
 
   friend void swap(LanguageModels& a, LanguageModels& b) {
     a.Swap(&b);
@@ -9173,7 +9561,7 @@ class StreamingServer final :
                &_StreamingServer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    42;
 
   friend void swap(StreamingServer& a, StreamingServer& b) {
     a.Swap(&b);
@@ -9373,7 +9761,7 @@ class StreamingSpeechRecognition final :
                &_StreamingSpeechRecognition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    43;
 
   friend void swap(StreamingSpeechRecognition& a, StreamingSpeechRecognition& b) {
     a.Swap(&b);
@@ -9619,7 +10007,7 @@ class TurnDetectionOptions final :
                &_TurnDetectionOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    44;
 
   friend void swap(TurnDetectionOptions& a, TurnDetectionOptions& b) {
     a.Swap(&b);
@@ -9998,7 +10386,7 @@ class TurnDetectionChatLlmOptions final :
                &_TurnDetectionChatLlmOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    45;
 
   friend void swap(TurnDetectionChatLlmOptions& a, TurnDetectionChatLlmOptions& b) {
     a.Swap(&b);
@@ -10196,7 +10584,7 @@ class TurnDetectionEndOfUtteranceLlmOptions final :
                &_TurnDetectionEndOfUtteranceLlmOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    46;
 
   friend void swap(TurnDetectionEndOfUtteranceLlmOptions& a, TurnDetectionEndOfUtteranceLlmOptions& b) {
     a.Swap(&b);
@@ -10419,7 +10807,7 @@ class TurnDetectionOndewoDeOptions final :
                &_TurnDetectionOndewoDeOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    47;
 
   friend void swap(TurnDetectionOndewoDeOptions& a, TurnDetectionOndewoDeOptions& b) {
     a.Swap(&b);
@@ -10592,7 +10980,7 @@ class TurnDetectionOndewoDeFusionOptions final :
                &_TurnDetectionOndewoDeFusionOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    48;
 
   friend void swap(TurnDetectionOndewoDeFusionOptions& a, TurnDetectionOndewoDeFusionOptions& b) {
     a.Swap(&b);
@@ -10765,7 +11153,7 @@ class TurnDetectionPipecatSmartTurnOptions final :
                &_TurnDetectionPipecatSmartTurnOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    49;
 
   friend void swap(TurnDetectionPipecatSmartTurnOptions& a, TurnDetectionPipecatSmartTurnOptions& b) {
     a.Swap(&b);
@@ -11003,7 +11391,7 @@ class TurnDetectionConversationContext final :
                &_TurnDetectionConversationContext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    50;
 
   friend void swap(TurnDetectionConversationContext& a, TurnDetectionConversationContext& b) {
     a.Swap(&b);
@@ -11160,7 +11548,7 @@ class TurnDetectionContextTurn final :
                &_TurnDetectionContextTurn_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    51;
 
   friend void swap(TurnDetectionContextTurn& a, TurnDetectionContextTurn& b) {
     a.Swap(&b);
@@ -11356,7 +11744,7 @@ class TurnDetectionHoldBands final :
                &_TurnDetectionHoldBands_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    52;
 
   friend void swap(TurnDetectionHoldBands& a, TurnDetectionHoldBands& b) {
     a.Swap(&b);
@@ -11513,7 +11901,7 @@ class TurnDetectionHoldBand final :
                &_TurnDetectionHoldBand_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    53;
 
   friend void swap(TurnDetectionHoldBand& a, TurnDetectionHoldBand& b) {
     a.Swap(&b);
@@ -11726,7 +12114,7 @@ class OpenaiLlmOptions final :
                &_OpenaiLlmOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    55;
+    56;
 
   friend void swap(OpenaiLlmOptions& a, OpenaiLlmOptions& b) {
     a.Swap(&b);
@@ -12470,7 +12858,7 @@ class VoiceActivityDetection final :
                &_VoiceActivityDetection_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    57;
 
   friend void swap(VoiceActivityDetection& a, VoiceActivityDetection& b) {
     a.Swap(&b);
@@ -12716,7 +13104,7 @@ class Pyannote final :
                &_Pyannote_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    58;
 
   friend void swap(Pyannote& a, Pyannote& b) {
     a.Swap(&b);
@@ -12929,7 +13317,7 @@ class Silero final :
                &_Silero_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    59;
 
   friend void swap(Silero& a, Silero& b) {
     a.Swap(&b);
@@ -13181,7 +13569,7 @@ class WespeakerTsd final :
                &_WespeakerTsd_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    60;
 
   friend void swap(WespeakerTsd& a, WespeakerTsd& b) {
     a.Swap(&b);
@@ -13414,7 +13802,7 @@ class PostProcessing final :
                &_PostProcessing_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    61;
 
   friend void swap(PostProcessing& a, PostProcessing& b) {
     a.Swap(&b);
@@ -13597,7 +13985,7 @@ class PostProcessors final :
                &_PostProcessors_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    62;
 
   friend void swap(PostProcessors& a, PostProcessors& b) {
     a.Swap(&b);
@@ -13794,7 +14182,7 @@ class SymSpell final :
                &_SymSpell_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    63;
 
   friend void swap(SymSpell& a, SymSpell& b) {
     a.Swap(&b);
@@ -13969,7 +14357,7 @@ class S2tNormalization final :
                &_S2tNormalization_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    64;
 
   friend void swap(S2tNormalization& a, S2tNormalization& b) {
     a.Swap(&b);
@@ -14148,7 +14536,7 @@ class S2tLlmPostProcessing final :
                &_S2tLlmPostProcessing_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    65;
 
   friend void swap(S2tLlmPostProcessing& a, S2tLlmPostProcessing& b) {
     a.Swap(&b);
@@ -14526,7 +14914,7 @@ class S2tLlmPostProcessingTranslationOptions final :
                &_S2tLlmPostProcessingTranslationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    66;
 
   friend void swap(S2tLlmPostProcessingTranslationOptions& a, S2tLlmPostProcessingTranslationOptions& b) {
     a.Swap(&b);
@@ -14719,7 +15107,7 @@ class S2tLlmPostProcessingInverseNormalizationOptions final :
                &_S2tLlmPostProcessingInverseNormalizationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    67;
 
   friend void swap(S2tLlmPostProcessingInverseNormalizationOptions& a, S2tLlmPostProcessingInverseNormalizationOptions& b) {
     a.Swap(&b);
@@ -14992,7 +15380,7 @@ class S2tLlmPostProcessingNormalizationOptions final :
                &_S2tLlmPostProcessingNormalizationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    68;
 
   friend void swap(S2tLlmPostProcessingNormalizationOptions& a, S2tLlmPostProcessingNormalizationOptions& b) {
     a.Swap(&b);
@@ -15265,7 +15653,7 @@ class S2tLlmPostProcessingSummarizationOptions final :
                &_S2tLlmPostProcessingSummarizationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    69;
 
   friend void swap(S2tLlmPostProcessingSummarizationOptions& a, S2tLlmPostProcessingSummarizationOptions& b) {
     a.Swap(&b);
@@ -15468,7 +15856,7 @@ class S2tLlmPostProcessingSubTaskOptions final :
                &_S2tLlmPostProcessingSubTaskOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    70;
 
   friend void swap(S2tLlmPostProcessingSubTaskOptions& a, S2tLlmPostProcessingSubTaskOptions& b) {
     a.Swap(&b);
@@ -15641,7 +16029,7 @@ class Logging final :
                &_Logging_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    71;
 
   friend void swap(Logging& a, Logging& b) {
     a.Swap(&b);
@@ -15810,7 +16198,7 @@ class ListS2tLanguageModelsRequest final :
                &_ListS2tLanguageModelsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    71;
+    72;
 
   friend void swap(ListS2tLanguageModelsRequest& a, ListS2tLanguageModelsRequest& b) {
     a.Swap(&b);
@@ -15973,7 +16361,7 @@ class LanguageModelPipelineId final :
                &_LanguageModelPipelineId_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    72;
+    73;
 
   friend void swap(LanguageModelPipelineId& a, LanguageModelPipelineId& b) {
     a.Swap(&b);
@@ -16152,7 +16540,7 @@ class ListS2tLanguageModelsResponse final :
                &_ListS2tLanguageModelsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    73;
+    74;
 
   friend void swap(ListS2tLanguageModelsResponse& a, ListS2tLanguageModelsResponse& b) {
     a.Swap(&b);
@@ -16309,7 +16697,7 @@ class CreateUserLanguageModelRequest final :
                &_CreateUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    74;
+    75;
 
   friend void swap(CreateUserLanguageModelRequest& a, CreateUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -16462,7 +16850,7 @@ class DeleteUserLanguageModelRequest final :
                &_DeleteUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    75;
+    76;
 
   friend void swap(DeleteUserLanguageModelRequest& a, DeleteUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -16615,7 +17003,7 @@ class AddDataToUserLanguageModelRequest final :
                &_AddDataToUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    76;
+    77;
 
   friend void swap(AddDataToUserLanguageModelRequest& a, AddDataToUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -16784,7 +17172,7 @@ class TrainUserLanguageModelRequest final :
                &_TrainUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    77;
+    78;
 
   friend void swap(TrainUserLanguageModelRequest& a, TrainUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -16948,7 +17336,7 @@ class ListS2tNormalizationPipelinesRequest final :
                &_ListS2tNormalizationPipelinesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    78;
+    79;
 
   friend void swap(ListS2tNormalizationPipelinesRequest& a, ListS2tNormalizationPipelinesRequest& b) {
     a.Swap(&b);
@@ -17101,7 +17489,7 @@ class ListS2tNormalizationPipelinesResponse final :
                &_ListS2tNormalizationPipelinesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    79;
+    80;
 
   friend void swap(ListS2tNormalizationPipelinesResponse& a, ListS2tNormalizationPipelinesResponse& b) {
     a.Swap(&b);
@@ -19158,6 +19546,26 @@ inline void TranscriptionReturnOptions::set_return_end_of_speech_candidate(bool 
   // @@protoc_insertion_point(field_set:ondewo.s2t.TranscriptionReturnOptions.return_end_of_speech_candidate)
 }
 
+// bool return_turn_decisions = 10;
+inline void TranscriptionReturnOptions::clear_return_turn_decisions() {
+  _impl_.return_turn_decisions_ = false;
+}
+inline bool TranscriptionReturnOptions::_internal_return_turn_decisions() const {
+  return _impl_.return_turn_decisions_;
+}
+inline bool TranscriptionReturnOptions::return_turn_decisions() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TranscriptionReturnOptions.return_turn_decisions)
+  return _internal_return_turn_decisions();
+}
+inline void TranscriptionReturnOptions::_internal_set_return_turn_decisions(bool value) {
+  
+  _impl_.return_turn_decisions_ = value;
+}
+inline void TranscriptionReturnOptions::set_return_turn_decisions(bool value) {
+  _internal_set_return_turn_decisions(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TranscriptionReturnOptions.return_turn_decisions)
+}
+
 // -------------------------------------------------------------------
 
 // UtteranceDetectionOptions
@@ -20446,6 +20854,96 @@ inline void TranscribeStreamResponse::set_end_of_speech_candidate(bool value) {
   // @@protoc_insertion_point(field_set:ondewo.s2t.TranscribeStreamResponse.end_of_speech_candidate)
 }
 
+// .ondewo.s2t.TurnDecision turn_decision = 10;
+inline bool TranscribeStreamResponse::_internal_has_turn_decision() const {
+  return this != internal_default_instance() && _impl_.turn_decision_ != nullptr;
+}
+inline bool TranscribeStreamResponse::has_turn_decision() const {
+  return _internal_has_turn_decision();
+}
+inline void TranscribeStreamResponse::clear_turn_decision() {
+  if (GetArenaForAllocation() == nullptr && _impl_.turn_decision_ != nullptr) {
+    delete _impl_.turn_decision_;
+  }
+  _impl_.turn_decision_ = nullptr;
+}
+inline const ::ondewo::s2t::TurnDecision& TranscribeStreamResponse::_internal_turn_decision() const {
+  const ::ondewo::s2t::TurnDecision* p = _impl_.turn_decision_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ondewo::s2t::TurnDecision&>(
+      ::ondewo::s2t::_TurnDecision_default_instance_);
+}
+inline const ::ondewo::s2t::TurnDecision& TranscribeStreamResponse::turn_decision() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TranscribeStreamResponse.turn_decision)
+  return _internal_turn_decision();
+}
+inline void TranscribeStreamResponse::unsafe_arena_set_allocated_turn_decision(
+    ::ondewo::s2t::TurnDecision* turn_decision) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.turn_decision_);
+  }
+  _impl_.turn_decision_ = turn_decision;
+  if (turn_decision) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.s2t.TranscribeStreamResponse.turn_decision)
+}
+inline ::ondewo::s2t::TurnDecision* TranscribeStreamResponse::release_turn_decision() {
+  
+  ::ondewo::s2t::TurnDecision* temp = _impl_.turn_decision_;
+  _impl_.turn_decision_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::ondewo::s2t::TurnDecision* TranscribeStreamResponse::unsafe_arena_release_turn_decision() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.TranscribeStreamResponse.turn_decision)
+  
+  ::ondewo::s2t::TurnDecision* temp = _impl_.turn_decision_;
+  _impl_.turn_decision_ = nullptr;
+  return temp;
+}
+inline ::ondewo::s2t::TurnDecision* TranscribeStreamResponse::_internal_mutable_turn_decision() {
+  
+  if (_impl_.turn_decision_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ondewo::s2t::TurnDecision>(GetArenaForAllocation());
+    _impl_.turn_decision_ = p;
+  }
+  return _impl_.turn_decision_;
+}
+inline ::ondewo::s2t::TurnDecision* TranscribeStreamResponse::mutable_turn_decision() {
+  ::ondewo::s2t::TurnDecision* _msg = _internal_mutable_turn_decision();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.TranscribeStreamResponse.turn_decision)
+  return _msg;
+}
+inline void TranscribeStreamResponse::set_allocated_turn_decision(::ondewo::s2t::TurnDecision* turn_decision) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.turn_decision_;
+  }
+  if (turn_decision) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(turn_decision);
+    if (message_arena != submessage_arena) {
+      turn_decision = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, turn_decision, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.turn_decision_ = turn_decision;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.TranscribeStreamResponse.turn_decision)
+}
+
 // .ondewo.s2t.TranscribeRequestConfig config = 8;
 inline bool TranscribeStreamResponse::_internal_has_config() const {
   return oneof_config_case() == kConfig;
@@ -20529,6 +21027,126 @@ inline void TranscribeStreamResponse::clear_has_oneof_config() {
 inline TranscribeStreamResponse::OneofConfigCase TranscribeStreamResponse::oneof_config_case() const {
   return TranscribeStreamResponse::OneofConfigCase(_impl_._oneof_case_[0]);
 }
+// -------------------------------------------------------------------
+
+// TurnDecision
+
+// .ondewo.s2t.TurnDecision.Outcome outcome = 1;
+inline void TurnDecision::clear_outcome() {
+  _impl_.outcome_ = 0;
+}
+inline ::ondewo::s2t::TurnDecision_Outcome TurnDecision::_internal_outcome() const {
+  return static_cast< ::ondewo::s2t::TurnDecision_Outcome >(_impl_.outcome_);
+}
+inline ::ondewo::s2t::TurnDecision_Outcome TurnDecision::outcome() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TurnDecision.outcome)
+  return _internal_outcome();
+}
+inline void TurnDecision::_internal_set_outcome(::ondewo::s2t::TurnDecision_Outcome value) {
+  
+  _impl_.outcome_ = value;
+}
+inline void TurnDecision::set_outcome(::ondewo::s2t::TurnDecision_Outcome value) {
+  _internal_set_outcome(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TurnDecision.outcome)
+}
+
+// .ondewo.s2t.TurnDecision.TurnDetector turn_detector = 2;
+inline void TurnDecision::clear_turn_detector() {
+  _impl_.turn_detector_ = 0;
+}
+inline ::ondewo::s2t::TurnDecision_TurnDetector TurnDecision::_internal_turn_detector() const {
+  return static_cast< ::ondewo::s2t::TurnDecision_TurnDetector >(_impl_.turn_detector_);
+}
+inline ::ondewo::s2t::TurnDecision_TurnDetector TurnDecision::turn_detector() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TurnDecision.turn_detector)
+  return _internal_turn_detector();
+}
+inline void TurnDecision::_internal_set_turn_detector(::ondewo::s2t::TurnDecision_TurnDetector value) {
+  
+  _impl_.turn_detector_ = value;
+}
+inline void TurnDecision::set_turn_detector(::ondewo::s2t::TurnDecision_TurnDetector value) {
+  _internal_set_turn_detector(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TurnDecision.turn_detector)
+}
+
+// optional float end_of_turn_probability = 3;
+inline bool TurnDecision::_internal_has_end_of_turn_probability() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool TurnDecision::has_end_of_turn_probability() const {
+  return _internal_has_end_of_turn_probability();
+}
+inline void TurnDecision::clear_end_of_turn_probability() {
+  _impl_.end_of_turn_probability_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline float TurnDecision::_internal_end_of_turn_probability() const {
+  return _impl_.end_of_turn_probability_;
+}
+inline float TurnDecision::end_of_turn_probability() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TurnDecision.end_of_turn_probability)
+  return _internal_end_of_turn_probability();
+}
+inline void TurnDecision::_internal_set_end_of_turn_probability(float value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.end_of_turn_probability_ = value;
+}
+inline void TurnDecision::set_end_of_turn_probability(float value) {
+  _internal_set_end_of_turn_probability(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TurnDecision.end_of_turn_probability)
+}
+
+// optional float end_of_turn_probability_threshold = 4;
+inline bool TurnDecision::_internal_has_end_of_turn_probability_threshold() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool TurnDecision::has_end_of_turn_probability_threshold() const {
+  return _internal_has_end_of_turn_probability_threshold();
+}
+inline void TurnDecision::clear_end_of_turn_probability_threshold() {
+  _impl_.end_of_turn_probability_threshold_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline float TurnDecision::_internal_end_of_turn_probability_threshold() const {
+  return _impl_.end_of_turn_probability_threshold_;
+}
+inline float TurnDecision::end_of_turn_probability_threshold() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TurnDecision.end_of_turn_probability_threshold)
+  return _internal_end_of_turn_probability_threshold();
+}
+inline void TurnDecision::_internal_set_end_of_turn_probability_threshold(float value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.end_of_turn_probability_threshold_ = value;
+}
+inline void TurnDecision::set_end_of_turn_probability_threshold(float value) {
+  _internal_set_end_of_turn_probability_threshold(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TurnDecision.end_of_turn_probability_threshold)
+}
+
+// float silence_seconds = 5;
+inline void TurnDecision::clear_silence_seconds() {
+  _impl_.silence_seconds_ = 0;
+}
+inline float TurnDecision::_internal_silence_seconds() const {
+  return _impl_.silence_seconds_;
+}
+inline float TurnDecision::silence_seconds() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TurnDecision.silence_seconds)
+  return _internal_silence_seconds();
+}
+inline void TurnDecision::_internal_set_silence_seconds(float value) {
+  
+  _impl_.silence_seconds_ = value;
+}
+inline void TurnDecision::set_silence_seconds(float value) {
+  _internal_set_silence_seconds(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TurnDecision.silence_seconds)
+}
+
 // -------------------------------------------------------------------
 
 // TranscribeFileRequest
@@ -34995,6 +35613,8 @@ ListS2tNormalizationPipelinesResponse::mutable_s2t_normalization_pipelines() {
 
 // -------------------------------------------------------------------
 
+// -------------------------------------------------------------------
+
 
 // @@protoc_insertion_point(namespace_scope)
 
@@ -35003,6 +35623,16 @@ ListS2tNormalizationPipelinesResponse::mutable_s2t_normalization_pipelines() {
 
 PROTOBUF_NAMESPACE_OPEN
 
+template <> struct is_proto_enum< ::ondewo::s2t::TurnDecision_Outcome> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::ondewo::s2t::TurnDecision_Outcome>() {
+  return ::ondewo::s2t::TurnDecision_Outcome_descriptor();
+}
+template <> struct is_proto_enum< ::ondewo::s2t::TurnDecision_TurnDetector> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::ondewo::s2t::TurnDecision_TurnDetector>() {
+  return ::ondewo::s2t::TurnDecision_TurnDetector_descriptor();
+}
 template <> struct is_proto_enum< ::ondewo::s2t::TurnDetectionContextTurn_Role> : ::std::true_type {};
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::ondewo::s2t::TurnDetectionContextTurn_Role>() {
