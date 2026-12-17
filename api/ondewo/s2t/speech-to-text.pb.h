@@ -106,6 +106,9 @@ extern ListS2tPipelinesResponseDefaultTypeInternal _ListS2tPipelinesResponse_def
 class Logging;
 struct LoggingDefaultTypeInternal;
 extern LoggingDefaultTypeInternal _Logging_default_instance_;
+class NemotronStreaming;
+struct NemotronStreamingDefaultTypeInternal;
+extern NemotronStreamingDefaultTypeInternal _NemotronStreaming_default_instance_;
 class OpenaiLlmOptions;
 struct OpenaiLlmOptionsDefaultTypeInternal;
 extern OpenaiLlmOptionsDefaultTypeInternal _OpenaiLlmOptions_default_instance_;
@@ -127,6 +130,15 @@ extern PostProcessingOptionsDefaultTypeInternal _PostProcessingOptions_default_i
 class PostProcessors;
 struct PostProcessorsDefaultTypeInternal;
 extern PostProcessorsDefaultTypeInternal _PostProcessors_default_instance_;
+class ProcessingMetrics;
+struct ProcessingMetricsDefaultTypeInternal;
+extern ProcessingMetricsDefaultTypeInternal _ProcessingMetrics_default_instance_;
+class ProcessingStep;
+struct ProcessingStepDefaultTypeInternal;
+extern ProcessingStepDefaultTypeInternal _ProcessingStep_default_instance_;
+class ProcessingStep_DetailsEntry_DoNotUse;
+struct ProcessingStep_DetailsEntry_DoNotUseDefaultTypeInternal;
+extern ProcessingStep_DetailsEntry_DoNotUseDefaultTypeInternal _ProcessingStep_DetailsEntry_DoNotUse_default_instance_;
 class PtFiles;
 struct PtFilesDefaultTypeInternal;
 extern PtFilesDefaultTypeInternal _PtFiles_default_instance_;
@@ -316,6 +328,7 @@ template<> ::ondewo::s2t::ListS2tNormalizationPipelinesResponse* Arena::CreateMa
 template<> ::ondewo::s2t::ListS2tPipelinesRequest* Arena::CreateMaybeMessage<::ondewo::s2t::ListS2tPipelinesRequest>(Arena*);
 template<> ::ondewo::s2t::ListS2tPipelinesResponse* Arena::CreateMaybeMessage<::ondewo::s2t::ListS2tPipelinesResponse>(Arena*);
 template<> ::ondewo::s2t::Logging* Arena::CreateMaybeMessage<::ondewo::s2t::Logging>(Arena*);
+template<> ::ondewo::s2t::NemotronStreaming* Arena::CreateMaybeMessage<::ondewo::s2t::NemotronStreaming>(Arena*);
 template<> ::ondewo::s2t::OpenaiLlmOptions* Arena::CreateMaybeMessage<::ondewo::s2t::OpenaiLlmOptions>(Arena*);
 template<> ::ondewo::s2t::OpenaiLlmOptions_DefaultHeadersEntry_DoNotUse* Arena::CreateMaybeMessage<::ondewo::s2t::OpenaiLlmOptions_DefaultHeadersEntry_DoNotUse>(Arena*);
 template<> ::ondewo::s2t::OpenaiLlmOptions_LogitBiasEntry_DoNotUse* Arena::CreateMaybeMessage<::ondewo::s2t::OpenaiLlmOptions_LogitBiasEntry_DoNotUse>(Arena*);
@@ -323,6 +336,9 @@ template<> ::ondewo::s2t::Parakeet* Arena::CreateMaybeMessage<::ondewo::s2t::Par
 template<> ::ondewo::s2t::PostProcessing* Arena::CreateMaybeMessage<::ondewo::s2t::PostProcessing>(Arena*);
 template<> ::ondewo::s2t::PostProcessingOptions* Arena::CreateMaybeMessage<::ondewo::s2t::PostProcessingOptions>(Arena*);
 template<> ::ondewo::s2t::PostProcessors* Arena::CreateMaybeMessage<::ondewo::s2t::PostProcessors>(Arena*);
+template<> ::ondewo::s2t::ProcessingMetrics* Arena::CreateMaybeMessage<::ondewo::s2t::ProcessingMetrics>(Arena*);
+template<> ::ondewo::s2t::ProcessingStep* Arena::CreateMaybeMessage<::ondewo::s2t::ProcessingStep>(Arena*);
+template<> ::ondewo::s2t::ProcessingStep_DetailsEntry_DoNotUse* Arena::CreateMaybeMessage<::ondewo::s2t::ProcessingStep_DetailsEntry_DoNotUse>(Arena*);
 template<> ::ondewo::s2t::PtFiles* Arena::CreateMaybeMessage<::ondewo::s2t::PtFiles>(Arena*);
 template<> ::ondewo::s2t::Pyannote* Arena::CreateMaybeMessage<::ondewo::s2t::Pyannote>(Arena*);
 template<> ::ondewo::s2t::S2tCloudProviderConfig* Arena::CreateMaybeMessage<::ondewo::s2t::S2tCloudProviderConfig>(Arena*);
@@ -729,6 +745,7 @@ class TranscribeRequestConfig final :
 
   enum VoiceActivityDetectionCase {
     kPyannote = 6,
+    kSilero = 13,
     VOICE_ACTIVITY_DETECTION_NOT_SET = 0,
   };
 
@@ -820,11 +837,13 @@ class TranscribeRequestConfig final :
     kTaskFieldNumber = 10,
     kS2TServiceConfigFieldNumber = 11,
     kS2TCloudProviderConfigFieldNumber = 12,
+    kAcousticModelLookaheadFieldNumber = 20,
     kDecodingFieldNumber = 2,
     kLanguageModelNameFieldNumber = 3,
     kPostProcessingFieldNumber = 4,
     kUtteranceDetectionFieldNumber = 5,
     kPyannoteFieldNumber = 6,
+    kSileroFieldNumber = 13,
     kReturnOptionsFieldNumber = 8,
   };
   // string s2t_pipeline_id = 1;
@@ -913,6 +932,19 @@ class TranscribeRequestConfig final :
       ::ondewo::s2t::S2tCloudProviderConfig* s2t_cloud_provider_config);
   ::ondewo::s2t::S2tCloudProviderConfig* unsafe_arena_release_s2t_cloud_provider_config();
 
+  // optional int64 acoustic_model_lookahead = 20;
+  bool has_acoustic_model_lookahead() const;
+  private:
+  bool _internal_has_acoustic_model_lookahead() const;
+  public:
+  void clear_acoustic_model_lookahead();
+  int64_t acoustic_model_lookahead() const;
+  void set_acoustic_model_lookahead(int64_t value);
+  private:
+  int64_t _internal_acoustic_model_lookahead() const;
+  void _internal_set_acoustic_model_lookahead(int64_t value);
+  public:
+
   // .ondewo.s2t.Decoding decoding = 2;
   void clear_decoding();
   ::ondewo::s2t::Decoding decoding() const;
@@ -994,6 +1026,24 @@ class TranscribeRequestConfig final :
       ::ondewo::s2t::Pyannote* pyannote);
   ::ondewo::s2t::Pyannote* unsafe_arena_release_pyannote();
 
+  // .ondewo.s2t.Silero silero = 13;
+  bool has_silero() const;
+  private:
+  bool _internal_has_silero() const;
+  public:
+  void clear_silero();
+  const ::ondewo::s2t::Silero& silero() const;
+  PROTOBUF_NODISCARD ::ondewo::s2t::Silero* release_silero();
+  ::ondewo::s2t::Silero* mutable_silero();
+  void set_allocated_silero(::ondewo::s2t::Silero* silero);
+  private:
+  const ::ondewo::s2t::Silero& _internal_silero() const;
+  ::ondewo::s2t::Silero* _internal_mutable_silero();
+  public:
+  void unsafe_arena_set_allocated_silero(
+      ::ondewo::s2t::Silero* silero);
+  ::ondewo::s2t::Silero* unsafe_arena_release_silero();
+
   // .ondewo.s2t.TranscriptionReturnOptions return_options = 8;
   bool has_return_options() const;
   private:
@@ -1029,6 +1079,7 @@ class TranscribeRequestConfig final :
   void set_has_post_processing();
   void set_has_utterance_detection();
   void set_has_pyannote();
+  void set_has_silero();
   void set_has_return_options();
 
   inline bool has_oneof_language_model_name() const;
@@ -1057,6 +1108,7 @@ class TranscribeRequestConfig final :
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr task_;
     ::PROTOBUF_NAMESPACE_ID::Struct* s2t_service_config_;
     ::ondewo::s2t::S2tCloudProviderConfig* s2t_cloud_provider_config_;
+    int64_t acoustic_model_lookahead_;
     int decoding_;
     union OneofLanguageModelNameUnion {
       constexpr OneofLanguageModelNameUnion() : _constinit_{} {}
@@ -1077,6 +1129,7 @@ class TranscribeRequestConfig final :
       constexpr VoiceActivityDetectionUnion() : _constinit_{} {}
         ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
       ::ondewo::s2t::Pyannote* pyannote_;
+      ::ondewo::s2t::Silero* silero_;
     } voice_activity_detection_;
     union OneofReturnOptionsUnion {
       constexpr OneofReturnOptionsUnion() : _constinit_{} {}
@@ -2247,6 +2300,7 @@ class TranscriptionReturnOptions final :
     kReturnWordTimingFieldNumber = 8,
     kReturnEndOfSpeechCandidateFieldNumber = 9,
     kReturnTurnDecisionsFieldNumber = 10,
+    kReturnProcessingMetricsFieldNumber = 11,
   };
   // bool return_start_of_speech = 1;
   void clear_return_start_of_speech();
@@ -2338,6 +2392,15 @@ class TranscriptionReturnOptions final :
   void _internal_set_return_turn_decisions(bool value);
   public:
 
+  // bool return_processing_metrics = 11;
+  void clear_return_processing_metrics();
+  bool return_processing_metrics() const;
+  void set_return_processing_metrics(bool value);
+  private:
+  bool _internal_return_processing_metrics() const;
+  void _internal_set_return_processing_metrics(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:ondewo.s2t.TranscriptionReturnOptions)
  private:
   class _Internal;
@@ -2356,6 +2419,7 @@ class TranscriptionReturnOptions final :
     bool return_word_timing_;
     bool return_end_of_speech_candidate_;
     bool return_turn_decisions_;
+    bool return_processing_metrics_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -2923,6 +2987,7 @@ class Transcription final :
     kWordsFieldNumber = 3,
     kAlternativesFieldNumber = 4,
     kTranscriptionFieldNumber = 1,
+    kDetectedLanguageFieldNumber = 20,
     kConfidenceScoreFieldNumber = 2,
   };
   // repeated .ondewo.s2t.WordDetail words = 3;
@@ -2975,6 +3040,20 @@ class Transcription final :
   std::string* _internal_mutable_transcription();
   public:
 
+  // string detected_language = 20;
+  void clear_detected_language();
+  const std::string& detected_language() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_detected_language(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_detected_language();
+  PROTOBUF_NODISCARD std::string* release_detected_language();
+  void set_allocated_detected_language(std::string* detected_language);
+  private:
+  const std::string& _internal_detected_language() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_detected_language(const std::string& value);
+  std::string* _internal_mutable_detected_language();
+  public:
+
   // float confidence_score = 2;
   void clear_confidence_score();
   float confidence_score() const;
@@ -2995,6 +3074,7 @@ class Transcription final :
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::WordDetail > words_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::TranscriptionAlternative > alternatives_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr transcription_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr detected_language_;
     float confidence_score_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
@@ -3882,6 +3962,7 @@ class TranscribeStreamResponse final :
     kAudioFieldNumber = 5,
     kAudioUuidFieldNumber = 7,
     kTurnDecisionFieldNumber = 10,
+    kProcessingMetricsFieldNumber = 11,
     kTimeFieldNumber = 2,
     kFinalFieldNumber = 3,
     kReturnAudioFieldNumber = 4,
@@ -3952,6 +4033,24 @@ class TranscribeStreamResponse final :
   void unsafe_arena_set_allocated_turn_decision(
       ::ondewo::s2t::TurnDecision* turn_decision);
   ::ondewo::s2t::TurnDecision* unsafe_arena_release_turn_decision();
+
+  // .ondewo.s2t.ProcessingMetrics processing_metrics = 11;
+  bool has_processing_metrics() const;
+  private:
+  bool _internal_has_processing_metrics() const;
+  public:
+  void clear_processing_metrics();
+  const ::ondewo::s2t::ProcessingMetrics& processing_metrics() const;
+  PROTOBUF_NODISCARD ::ondewo::s2t::ProcessingMetrics* release_processing_metrics();
+  ::ondewo::s2t::ProcessingMetrics* mutable_processing_metrics();
+  void set_allocated_processing_metrics(::ondewo::s2t::ProcessingMetrics* processing_metrics);
+  private:
+  const ::ondewo::s2t::ProcessingMetrics& _internal_processing_metrics() const;
+  ::ondewo::s2t::ProcessingMetrics* _internal_mutable_processing_metrics();
+  public:
+  void unsafe_arena_set_allocated_processing_metrics(
+      ::ondewo::s2t::ProcessingMetrics* processing_metrics);
+  ::ondewo::s2t::ProcessingMetrics* unsafe_arena_release_processing_metrics();
 
   // float time = 2;
   void clear_time();
@@ -4034,6 +4133,7 @@ class TranscribeStreamResponse final :
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr audio_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr audio_uuid_;
     ::ondewo::s2t::TurnDecision* turn_decision_;
+    ::ondewo::s2t::ProcessingMetrics* processing_metrics_;
     float time_;
     bool final_;
     bool return_audio_;
@@ -4638,6 +4738,7 @@ class TranscribeFileResponse final :
   enum : int {
     kTranscriptionsFieldNumber = 1,
     kAudioUuidFieldNumber = 3,
+    kProcessingMetricsFieldNumber = 4,
     kTimeFieldNumber = 2,
   };
   // repeated .ondewo.s2t.Transcription transcriptions = 1;
@@ -4672,6 +4773,24 @@ class TranscribeFileResponse final :
   std::string* _internal_mutable_audio_uuid();
   public:
 
+  // .ondewo.s2t.ProcessingMetrics processing_metrics = 4;
+  bool has_processing_metrics() const;
+  private:
+  bool _internal_has_processing_metrics() const;
+  public:
+  void clear_processing_metrics();
+  const ::ondewo::s2t::ProcessingMetrics& processing_metrics() const;
+  PROTOBUF_NODISCARD ::ondewo::s2t::ProcessingMetrics* release_processing_metrics();
+  ::ondewo::s2t::ProcessingMetrics* mutable_processing_metrics();
+  void set_allocated_processing_metrics(::ondewo::s2t::ProcessingMetrics* processing_metrics);
+  private:
+  const ::ondewo::s2t::ProcessingMetrics& _internal_processing_metrics() const;
+  ::ondewo::s2t::ProcessingMetrics* _internal_mutable_processing_metrics();
+  public:
+  void unsafe_arena_set_allocated_processing_metrics(
+      ::ondewo::s2t::ProcessingMetrics* processing_metrics);
+  ::ondewo::s2t::ProcessingMetrics* unsafe_arena_release_processing_metrics();
+
   // float time = 2;
   void clear_time();
   float time() const;
@@ -4691,8 +4810,502 @@ class TranscribeFileResponse final :
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::Transcription > transcriptions_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr audio_uuid_;
+    ::ondewo::s2t::ProcessingMetrics* processing_metrics_;
     float time_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ProcessingMetrics final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.s2t.ProcessingMetrics) */ {
+ public:
+  inline ProcessingMetrics() : ProcessingMetrics(nullptr) {}
+  ~ProcessingMetrics() override;
+  explicit PROTOBUF_CONSTEXPR ProcessingMetrics(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ProcessingMetrics(const ProcessingMetrics& from);
+  ProcessingMetrics(ProcessingMetrics&& from) noexcept
+    : ProcessingMetrics() {
+    *this = ::std::move(from);
+  }
+
+  inline ProcessingMetrics& operator=(const ProcessingMetrics& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ProcessingMetrics& operator=(ProcessingMetrics&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ProcessingMetrics& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ProcessingMetrics* internal_default_instance() {
+    return reinterpret_cast<const ProcessingMetrics*>(
+               &_ProcessingMetrics_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    18;
+
+  friend void swap(ProcessingMetrics& a, ProcessingMetrics& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ProcessingMetrics* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ProcessingMetrics* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ProcessingMetrics* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ProcessingMetrics>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ProcessingMetrics& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ProcessingMetrics& from) {
+    ProcessingMetrics::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ProcessingMetrics* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.s2t.ProcessingMetrics";
+  }
+  protected:
+  explicit ProcessingMetrics(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kStepsFieldNumber = 1,
+    kAudioReceivedSecondsFieldNumber = 3,
+    kElapsedSecondsFieldNumber = 4,
+    kDroppedStepsFieldNumber = 2,
+  };
+  // repeated .ondewo.s2t.ProcessingStep steps = 1;
+  int steps_size() const;
+  private:
+  int _internal_steps_size() const;
+  public:
+  void clear_steps();
+  ::ondewo::s2t::ProcessingStep* mutable_steps(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::ProcessingStep >*
+      mutable_steps();
+  private:
+  const ::ondewo::s2t::ProcessingStep& _internal_steps(int index) const;
+  ::ondewo::s2t::ProcessingStep* _internal_add_steps();
+  public:
+  const ::ondewo::s2t::ProcessingStep& steps(int index) const;
+  ::ondewo::s2t::ProcessingStep* add_steps();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::ProcessingStep >&
+      steps() const;
+
+  // double audio_received_seconds = 3;
+  void clear_audio_received_seconds();
+  double audio_received_seconds() const;
+  void set_audio_received_seconds(double value);
+  private:
+  double _internal_audio_received_seconds() const;
+  void _internal_set_audio_received_seconds(double value);
+  public:
+
+  // double elapsed_seconds = 4;
+  void clear_elapsed_seconds();
+  double elapsed_seconds() const;
+  void set_elapsed_seconds(double value);
+  private:
+  double _internal_elapsed_seconds() const;
+  void _internal_set_elapsed_seconds(double value);
+  public:
+
+  // int32 dropped_steps = 2;
+  void clear_dropped_steps();
+  int32_t dropped_steps() const;
+  void set_dropped_steps(int32_t value);
+  private:
+  int32_t _internal_dropped_steps() const;
+  void _internal_set_dropped_steps(int32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.s2t.ProcessingMetrics)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::ProcessingStep > steps_;
+    double audio_received_seconds_;
+    double elapsed_seconds_;
+    int32_t dropped_steps_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto;
+};
+// -------------------------------------------------------------------
+
+class ProcessingStep_DetailsEntry_DoNotUse : public ::PROTOBUF_NAMESPACE_ID::internal::MapEntry<ProcessingStep_DetailsEntry_DoNotUse, 
+    std::string, std::string,
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING,
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING> {
+public:
+  typedef ::PROTOBUF_NAMESPACE_ID::internal::MapEntry<ProcessingStep_DetailsEntry_DoNotUse, 
+    std::string, std::string,
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING,
+    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING> SuperType;
+  ProcessingStep_DetailsEntry_DoNotUse();
+  explicit PROTOBUF_CONSTEXPR ProcessingStep_DetailsEntry_DoNotUse(
+      ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+  explicit ProcessingStep_DetailsEntry_DoNotUse(::PROTOBUF_NAMESPACE_ID::Arena* arena);
+  void MergeFrom(const ProcessingStep_DetailsEntry_DoNotUse& other);
+  static const ProcessingStep_DetailsEntry_DoNotUse* internal_default_instance() { return reinterpret_cast<const ProcessingStep_DetailsEntry_DoNotUse*>(&_ProcessingStep_DetailsEntry_DoNotUse_default_instance_); }
+  static bool ValidateKey(std::string* s) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(s->data(), static_cast<int>(s->size()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::PARSE, "ondewo.s2t.ProcessingStep.DetailsEntry.key");
+ }
+  static bool ValidateValue(std::string* s) {
+    return ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(s->data(), static_cast<int>(s->size()), ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::PARSE, "ondewo.s2t.ProcessingStep.DetailsEntry.value");
+ }
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+  friend struct ::TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto;
+};
+
+// -------------------------------------------------------------------
+
+class ProcessingStep final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.s2t.ProcessingStep) */ {
+ public:
+  inline ProcessingStep() : ProcessingStep(nullptr) {}
+  ~ProcessingStep() override;
+  explicit PROTOBUF_CONSTEXPR ProcessingStep(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  ProcessingStep(const ProcessingStep& from);
+  ProcessingStep(ProcessingStep&& from) noexcept
+    : ProcessingStep() {
+    *this = ::std::move(from);
+  }
+
+  inline ProcessingStep& operator=(const ProcessingStep& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline ProcessingStep& operator=(ProcessingStep&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const ProcessingStep& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const ProcessingStep* internal_default_instance() {
+    return reinterpret_cast<const ProcessingStep*>(
+               &_ProcessingStep_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    20;
+
+  friend void swap(ProcessingStep& a, ProcessingStep& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(ProcessingStep* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(ProcessingStep* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  ProcessingStep* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<ProcessingStep>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const ProcessingStep& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const ProcessingStep& from) {
+    ProcessingStep::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(ProcessingStep* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.s2t.ProcessingStep";
+  }
+  protected:
+  explicit ProcessingStep(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  private:
+  static void ArenaDtor(void* object);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kDetailsFieldNumber = 9,
+    kComponentFieldNumber = 1,
+    kStepFieldNumber = 2,
+    kDecisionFieldNumber = 8,
+    kStreamTimeSecondsFieldNumber = 3,
+    kStartSecondsFieldNumber = 4,
+    kDurationMsFieldNumber = 5,
+    kScoreFieldNumber = 6,
+    kThresholdFieldNumber = 7,
+  };
+  // map<string, string> details = 9;
+  int details_size() const;
+  private:
+  int _internal_details_size() const;
+  public:
+  void clear_details();
+  private:
+  const ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >&
+      _internal_details() const;
+  ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >*
+      _internal_mutable_details();
+  public:
+  const ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >&
+      details() const;
+  ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >*
+      mutable_details();
+
+  // string component = 1;
+  void clear_component();
+  const std::string& component() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_component(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_component();
+  PROTOBUF_NODISCARD std::string* release_component();
+  void set_allocated_component(std::string* component);
+  private:
+  const std::string& _internal_component() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_component(const std::string& value);
+  std::string* _internal_mutable_component();
+  public:
+
+  // string step = 2;
+  void clear_step();
+  const std::string& step() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_step(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_step();
+  PROTOBUF_NODISCARD std::string* release_step();
+  void set_allocated_step(std::string* step);
+  private:
+  const std::string& _internal_step() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_step(const std::string& value);
+  std::string* _internal_mutable_step();
+  public:
+
+  // string decision = 8;
+  void clear_decision();
+  const std::string& decision() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_decision(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_decision();
+  PROTOBUF_NODISCARD std::string* release_decision();
+  void set_allocated_decision(std::string* decision);
+  private:
+  const std::string& _internal_decision() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_decision(const std::string& value);
+  std::string* _internal_mutable_decision();
+  public:
+
+  // double stream_time_seconds = 3;
+  void clear_stream_time_seconds();
+  double stream_time_seconds() const;
+  void set_stream_time_seconds(double value);
+  private:
+  double _internal_stream_time_seconds() const;
+  void _internal_set_stream_time_seconds(double value);
+  public:
+
+  // double start_seconds = 4;
+  void clear_start_seconds();
+  double start_seconds() const;
+  void set_start_seconds(double value);
+  private:
+  double _internal_start_seconds() const;
+  void _internal_set_start_seconds(double value);
+  public:
+
+  // double duration_ms = 5;
+  void clear_duration_ms();
+  double duration_ms() const;
+  void set_duration_ms(double value);
+  private:
+  double _internal_duration_ms() const;
+  void _internal_set_duration_ms(double value);
+  public:
+
+  // optional double score = 6;
+  bool has_score() const;
+  private:
+  bool _internal_has_score() const;
+  public:
+  void clear_score();
+  double score() const;
+  void set_score(double value);
+  private:
+  double _internal_score() const;
+  void _internal_set_score(double value);
+  public:
+
+  // optional double threshold = 7;
+  bool has_threshold() const;
+  private:
+  bool _internal_has_threshold() const;
+  public:
+  void clear_threshold();
+  double threshold() const;
+  void set_threshold(double value);
+  private:
+  double _internal_threshold() const;
+  void _internal_set_threshold(double value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.s2t.ProcessingStep)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::internal::MapField<
+        ProcessingStep_DetailsEntry_DoNotUse,
+        std::string, std::string,
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING,
+        ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::TYPE_STRING> details_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr component_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr step_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr decision_;
+    double stream_time_seconds_;
+    double start_seconds_;
+    double duration_ms_;
+    double score_;
+    double threshold_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto;
@@ -4747,7 +5360,7 @@ class S2tPipelineId final :
                &_S2tPipelineId_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    21;
 
   friend void swap(S2tPipelineId& a, S2tPipelineId& b) {
     a.Swap(&b);
@@ -4900,7 +5513,7 @@ class ListS2tPipelinesRequest final :
                &_ListS2tPipelinesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    22;
 
   friend void swap(ListS2tPipelinesRequest& a, ListS2tPipelinesRequest& b) {
     a.Swap(&b);
@@ -5126,7 +5739,7 @@ class ListS2tPipelinesResponse final :
                &_ListS2tPipelinesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    23;
 
   friend void swap(ListS2tPipelinesResponse& a, ListS2tPipelinesResponse& b) {
     a.Swap(&b);
@@ -5283,7 +5896,7 @@ class ListS2tLanguagesRequest final :
                &_ListS2tLanguagesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    24;
 
   friend void swap(ListS2tLanguagesRequest& a, ListS2tLanguagesRequest& b) {
     a.Swap(&b);
@@ -5472,7 +6085,7 @@ class ListS2tLanguagesResponse final :
                &_ListS2tLanguagesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    25;
 
   friend void swap(ListS2tLanguagesResponse& a, ListS2tLanguagesResponse& b) {
     a.Swap(&b);
@@ -5635,7 +6248,7 @@ class ListS2tDomainsRequest final :
                &_ListS2tDomainsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    26;
 
   friend void swap(ListS2tDomainsRequest& a, ListS2tDomainsRequest& b) {
     a.Swap(&b);
@@ -5824,7 +6437,7 @@ class ListS2tDomainsResponse final :
                &_ListS2tDomainsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    27;
 
   friend void swap(ListS2tDomainsResponse& a, ListS2tDomainsResponse& b) {
     a.Swap(&b);
@@ -5987,7 +6600,7 @@ class S2tGetServiceInfoResponse final :
                &_S2tGetServiceInfoResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    28;
 
   friend void swap(S2tGetServiceInfoResponse& a, S2tGetServiceInfoResponse& b) {
     a.Swap(&b);
@@ -6140,7 +6753,7 @@ class Speech2TextConfig final :
                &_Speech2TextConfig_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    29;
 
   friend void swap(Speech2TextConfig& a, Speech2TextConfig& b) {
     a.Swap(&b);
@@ -6424,7 +7037,7 @@ class S2tDescription final :
                &_S2tDescription_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    30;
 
   friend void swap(S2tDescription& a, S2tDescription& b) {
     a.Swap(&b);
@@ -6625,7 +7238,7 @@ class S2tInference final :
                &_S2tInference_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    31;
 
   friend void swap(S2tInference& a, S2tInference& b) {
     a.Swap(&b);
@@ -6813,7 +7426,7 @@ class AcousticModels final :
                &_AcousticModels_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    32;
 
   friend void swap(AcousticModels& a, AcousticModels& b) {
     a.Swap(&b);
@@ -6896,6 +7509,7 @@ class AcousticModels final :
     kS2TCloudServiceGoogleFieldNumber = 8,
     kS2TCloudServiceMicrosoftFieldNumber = 9,
     kParakeetFieldNumber = 10,
+    kNemotronStreamingFieldNumber = 11,
   };
   // string type = 1;
   void clear_type();
@@ -7073,6 +7687,24 @@ class AcousticModels final :
       ::ondewo::s2t::Parakeet* parakeet);
   ::ondewo::s2t::Parakeet* unsafe_arena_release_parakeet();
 
+  // .ondewo.s2t.NemotronStreaming nemotron_streaming = 11;
+  bool has_nemotron_streaming() const;
+  private:
+  bool _internal_has_nemotron_streaming() const;
+  public:
+  void clear_nemotron_streaming();
+  const ::ondewo::s2t::NemotronStreaming& nemotron_streaming() const;
+  PROTOBUF_NODISCARD ::ondewo::s2t::NemotronStreaming* release_nemotron_streaming();
+  ::ondewo::s2t::NemotronStreaming* mutable_nemotron_streaming();
+  void set_allocated_nemotron_streaming(::ondewo::s2t::NemotronStreaming* nemotron_streaming);
+  private:
+  const ::ondewo::s2t::NemotronStreaming& _internal_nemotron_streaming() const;
+  ::ondewo::s2t::NemotronStreaming* _internal_mutable_nemotron_streaming();
+  public:
+  void unsafe_arena_set_allocated_nemotron_streaming(
+      ::ondewo::s2t::NemotronStreaming* nemotron_streaming);
+  ::ondewo::s2t::NemotronStreaming* unsafe_arena_release_nemotron_streaming();
+
   // @@protoc_insertion_point(class_scope:ondewo.s2t.AcousticModels)
  private:
   class _Internal;
@@ -7091,6 +7723,7 @@ class AcousticModels final :
     ::ondewo::s2t::S2tCloudServiceGoogle* s2t_cloud_service_google_;
     ::ondewo::s2t::S2tCloudServiceMicrosoft* s2t_cloud_service_microsoft_;
     ::ondewo::s2t::Parakeet* parakeet_;
+    ::ondewo::s2t::NemotronStreaming* nemotron_streaming_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -7146,7 +7779,7 @@ class S2tCloudServiceAmazon final :
                &_S2tCloudServiceAmazon_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    33;
 
   friend void swap(S2tCloudServiceAmazon& a, S2tCloudServiceAmazon& b) {
     a.Swap(&b);
@@ -7369,7 +8002,7 @@ class S2tCloudServiceDeepgram final :
                &_S2tCloudServiceDeepgram_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    34;
 
   friend void swap(S2tCloudServiceDeepgram& a, S2tCloudServiceDeepgram& b) {
     a.Swap(&b);
@@ -7593,7 +8226,7 @@ class S2tCloudServiceGoogle final :
                &_S2tCloudServiceGoogle_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    35;
 
   friend void swap(S2tCloudServiceGoogle& a, S2tCloudServiceGoogle& b) {
     a.Swap(&b);
@@ -7817,7 +8450,7 @@ class S2tCloudServiceMicrosoft final :
                &_S2tCloudServiceMicrosoft_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    36;
 
   friend void swap(S2tCloudServiceMicrosoft& a, S2tCloudServiceMicrosoft& b) {
     a.Swap(&b);
@@ -7992,7 +8625,7 @@ class Whisper final :
                &_Whisper_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    37;
 
   friend void swap(Whisper& a, Whisper& b) {
     a.Swap(&b);
@@ -8188,7 +8821,7 @@ class WhisperTriton final :
                &_WhisperTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    38;
 
   friend void swap(WhisperTriton& a, WhisperTriton& b) {
     a.Swap(&b);
@@ -8443,7 +9076,7 @@ class Wav2Vec final :
                &_Wav2Vec_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    39;
 
   friend void swap(Wav2Vec& a, Wav2Vec& b) {
     a.Swap(&b);
@@ -8607,7 +9240,7 @@ class Wav2VecTriton final :
                &_Wav2VecTriton_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    40;
 
   friend void swap(Wav2VecTriton& a, Wav2VecTriton& b) {
     a.Swap(&b);
@@ -8830,7 +9463,7 @@ class Parakeet final :
                &_Parakeet_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    41;
 
   friend void swap(Parakeet& a, Parakeet& b) {
     a.Swap(&b);
@@ -8989,6 +9622,354 @@ class Parakeet final :
 };
 // -------------------------------------------------------------------
 
+class NemotronStreaming final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.s2t.NemotronStreaming) */ {
+ public:
+  inline NemotronStreaming() : NemotronStreaming(nullptr) {}
+  ~NemotronStreaming() override;
+  explicit PROTOBUF_CONSTEXPR NemotronStreaming(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  NemotronStreaming(const NemotronStreaming& from);
+  NemotronStreaming(NemotronStreaming&& from) noexcept
+    : NemotronStreaming() {
+    *this = ::std::move(from);
+  }
+
+  inline NemotronStreaming& operator=(const NemotronStreaming& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline NemotronStreaming& operator=(NemotronStreaming&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const NemotronStreaming& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const NemotronStreaming* internal_default_instance() {
+    return reinterpret_cast<const NemotronStreaming*>(
+               &_NemotronStreaming_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    42;
+
+  friend void swap(NemotronStreaming& a, NemotronStreaming& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(NemotronStreaming* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(NemotronStreaming* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  NemotronStreaming* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<NemotronStreaming>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const NemotronStreaming& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const NemotronStreaming& from) {
+    NemotronStreaming::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(NemotronStreaming* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "ondewo.s2t.NemotronStreaming";
+  }
+  protected:
+  explicit NemotronStreaming(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTritonModelNameFieldNumber = 1,
+    kTritonModelVersionFieldNumber = 2,
+    kOfflineTritonModelNameFieldNumber = 3,
+    kOfflineTritonModelVersionFieldNumber = 4,
+    kTritonServerHostFieldNumber = 6,
+    kLanguageFieldNumber = 8,
+    kWordTimingFieldNumber = 10,
+    kCheckStatusTimeoutFieldNumber = 5,
+    kTritonServerPortFieldNumber = 7,
+    kLookaheadFieldNumber = 9,
+    kFinalFromOfflineFieldNumber = 11,
+    kApplyTranscribeNotFinalPeriodFieldNumber = 12,
+    kRequestTimeoutSecondsFieldNumber = 13,
+  };
+  // string triton_model_name = 1;
+  void clear_triton_model_name();
+  const std::string& triton_model_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_triton_model_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_triton_model_name();
+  PROTOBUF_NODISCARD std::string* release_triton_model_name();
+  void set_allocated_triton_model_name(std::string* triton_model_name);
+  private:
+  const std::string& _internal_triton_model_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_triton_model_name(const std::string& value);
+  std::string* _internal_mutable_triton_model_name();
+  public:
+
+  // optional string triton_model_version = 2;
+  bool has_triton_model_version() const;
+  private:
+  bool _internal_has_triton_model_version() const;
+  public:
+  void clear_triton_model_version();
+  const std::string& triton_model_version() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_triton_model_version(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_triton_model_version();
+  PROTOBUF_NODISCARD std::string* release_triton_model_version();
+  void set_allocated_triton_model_version(std::string* triton_model_version);
+  private:
+  const std::string& _internal_triton_model_version() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_triton_model_version(const std::string& value);
+  std::string* _internal_mutable_triton_model_version();
+  public:
+
+  // string offline_triton_model_name = 3;
+  void clear_offline_triton_model_name();
+  const std::string& offline_triton_model_name() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_offline_triton_model_name(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_offline_triton_model_name();
+  PROTOBUF_NODISCARD std::string* release_offline_triton_model_name();
+  void set_allocated_offline_triton_model_name(std::string* offline_triton_model_name);
+  private:
+  const std::string& _internal_offline_triton_model_name() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_offline_triton_model_name(const std::string& value);
+  std::string* _internal_mutable_offline_triton_model_name();
+  public:
+
+  // optional string offline_triton_model_version = 4;
+  bool has_offline_triton_model_version() const;
+  private:
+  bool _internal_has_offline_triton_model_version() const;
+  public:
+  void clear_offline_triton_model_version();
+  const std::string& offline_triton_model_version() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_offline_triton_model_version(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_offline_triton_model_version();
+  PROTOBUF_NODISCARD std::string* release_offline_triton_model_version();
+  void set_allocated_offline_triton_model_version(std::string* offline_triton_model_version);
+  private:
+  const std::string& _internal_offline_triton_model_version() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_offline_triton_model_version(const std::string& value);
+  std::string* _internal_mutable_offline_triton_model_version();
+  public:
+
+  // string triton_server_host = 6;
+  void clear_triton_server_host();
+  const std::string& triton_server_host() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_triton_server_host(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_triton_server_host();
+  PROTOBUF_NODISCARD std::string* release_triton_server_host();
+  void set_allocated_triton_server_host(std::string* triton_server_host);
+  private:
+  const std::string& _internal_triton_server_host() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_triton_server_host(const std::string& value);
+  std::string* _internal_mutable_triton_server_host();
+  public:
+
+  // optional string language = 8;
+  bool has_language() const;
+  private:
+  bool _internal_has_language() const;
+  public:
+  void clear_language();
+  const std::string& language() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_language(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_language();
+  PROTOBUF_NODISCARD std::string* release_language();
+  void set_allocated_language(std::string* language);
+  private:
+  const std::string& _internal_language() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_language(const std::string& value);
+  std::string* _internal_mutable_language();
+  public:
+
+  // optional string word_timing = 10;
+  bool has_word_timing() const;
+  private:
+  bool _internal_has_word_timing() const;
+  public:
+  void clear_word_timing();
+  const std::string& word_timing() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_word_timing(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_word_timing();
+  PROTOBUF_NODISCARD std::string* release_word_timing();
+  void set_allocated_word_timing(std::string* word_timing);
+  private:
+  const std::string& _internal_word_timing() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_word_timing(const std::string& value);
+  std::string* _internal_mutable_word_timing();
+  public:
+
+  // optional int64 check_status_timeout = 5;
+  bool has_check_status_timeout() const;
+  private:
+  bool _internal_has_check_status_timeout() const;
+  public:
+  void clear_check_status_timeout();
+  int64_t check_status_timeout() const;
+  void set_check_status_timeout(int64_t value);
+  private:
+  int64_t _internal_check_status_timeout() const;
+  void _internal_set_check_status_timeout(int64_t value);
+  public:
+
+  // optional int64 triton_server_port = 7;
+  bool has_triton_server_port() const;
+  private:
+  bool _internal_has_triton_server_port() const;
+  public:
+  void clear_triton_server_port();
+  int64_t triton_server_port() const;
+  void set_triton_server_port(int64_t value);
+  private:
+  int64_t _internal_triton_server_port() const;
+  void _internal_set_triton_server_port(int64_t value);
+  public:
+
+  // optional int64 lookahead = 9;
+  bool has_lookahead() const;
+  private:
+  bool _internal_has_lookahead() const;
+  public:
+  void clear_lookahead();
+  int64_t lookahead() const;
+  void set_lookahead(int64_t value);
+  private:
+  int64_t _internal_lookahead() const;
+  void _internal_set_lookahead(int64_t value);
+  public:
+
+  // bool final_from_offline = 11;
+  void clear_final_from_offline();
+  bool final_from_offline() const;
+  void set_final_from_offline(bool value);
+  private:
+  bool _internal_final_from_offline() const;
+  void _internal_set_final_from_offline(bool value);
+  public:
+
+  // bool apply_transcribe_not_final_period = 12;
+  void clear_apply_transcribe_not_final_period();
+  bool apply_transcribe_not_final_period() const;
+  void set_apply_transcribe_not_final_period(bool value);
+  private:
+  bool _internal_apply_transcribe_not_final_period() const;
+  void _internal_set_apply_transcribe_not_final_period(bool value);
+  public:
+
+  // optional float request_timeout_seconds = 13;
+  bool has_request_timeout_seconds() const;
+  private:
+  bool _internal_has_request_timeout_seconds() const;
+  public:
+  void clear_request_timeout_seconds();
+  float request_timeout_seconds() const;
+  void set_request_timeout_seconds(float value);
+  private:
+  float _internal_request_timeout_seconds() const;
+  void _internal_set_request_timeout_seconds(float value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:ondewo.s2t.NemotronStreaming)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr triton_model_name_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr triton_model_version_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr offline_triton_model_name_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr offline_triton_model_version_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr triton_server_host_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr language_;
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr word_timing_;
+    int64_t check_status_timeout_;
+    int64_t triton_server_port_;
+    int64_t lookahead_;
+    bool final_from_offline_;
+    bool apply_transcribe_not_final_period_;
+    float request_timeout_seconds_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_ondewo_2fs2t_2fspeech_2dto_2dtext_2eproto;
+};
+// -------------------------------------------------------------------
+
 class PtFiles final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:ondewo.s2t.PtFiles) */ {
  public:
@@ -9037,7 +10018,7 @@ class PtFiles final :
                &_PtFiles_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    43;
 
   friend void swap(PtFiles& a, PtFiles& b) {
     a.Swap(&b);
@@ -9206,7 +10187,7 @@ class CkptFile final :
                &_CkptFile_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    44;
 
   friend void swap(CkptFile& a, CkptFile& b) {
     a.Swap(&b);
@@ -9359,7 +10340,7 @@ class LanguageModels final :
                &_LanguageModels_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    45;
 
   friend void swap(LanguageModels& a, LanguageModels& b) {
     a.Swap(&b);
@@ -9561,7 +10542,7 @@ class StreamingServer final :
                &_StreamingServer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    46;
 
   friend void swap(StreamingServer& a, StreamingServer& b) {
     a.Swap(&b);
@@ -9761,7 +10742,7 @@ class StreamingSpeechRecognition final :
                &_StreamingSpeechRecognition_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    43;
+    47;
 
   friend void swap(StreamingSpeechRecognition& a, StreamingSpeechRecognition& b) {
     a.Swap(&b);
@@ -10007,7 +10988,7 @@ class TurnDetectionOptions final :
                &_TurnDetectionOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    44;
+    48;
 
   friend void swap(TurnDetectionOptions& a, TurnDetectionOptions& b) {
     a.Swap(&b);
@@ -10386,7 +11367,7 @@ class TurnDetectionChatLlmOptions final :
                &_TurnDetectionChatLlmOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    45;
+    49;
 
   friend void swap(TurnDetectionChatLlmOptions& a, TurnDetectionChatLlmOptions& b) {
     a.Swap(&b);
@@ -10584,7 +11565,7 @@ class TurnDetectionEndOfUtteranceLlmOptions final :
                &_TurnDetectionEndOfUtteranceLlmOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    46;
+    50;
 
   friend void swap(TurnDetectionEndOfUtteranceLlmOptions& a, TurnDetectionEndOfUtteranceLlmOptions& b) {
     a.Swap(&b);
@@ -10807,7 +11788,7 @@ class TurnDetectionOndewoDeOptions final :
                &_TurnDetectionOndewoDeOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    47;
+    51;
 
   friend void swap(TurnDetectionOndewoDeOptions& a, TurnDetectionOndewoDeOptions& b) {
     a.Swap(&b);
@@ -10980,7 +11961,7 @@ class TurnDetectionOndewoDeFusionOptions final :
                &_TurnDetectionOndewoDeFusionOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    48;
+    52;
 
   friend void swap(TurnDetectionOndewoDeFusionOptions& a, TurnDetectionOndewoDeFusionOptions& b) {
     a.Swap(&b);
@@ -11153,7 +12134,7 @@ class TurnDetectionPipecatSmartTurnOptions final :
                &_TurnDetectionPipecatSmartTurnOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    49;
+    53;
 
   friend void swap(TurnDetectionPipecatSmartTurnOptions& a, TurnDetectionPipecatSmartTurnOptions& b) {
     a.Swap(&b);
@@ -11391,7 +12372,7 @@ class TurnDetectionConversationContext final :
                &_TurnDetectionConversationContext_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    50;
+    54;
 
   friend void swap(TurnDetectionConversationContext& a, TurnDetectionConversationContext& b) {
     a.Swap(&b);
@@ -11548,7 +12529,7 @@ class TurnDetectionContextTurn final :
                &_TurnDetectionContextTurn_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    51;
+    55;
 
   friend void swap(TurnDetectionContextTurn& a, TurnDetectionContextTurn& b) {
     a.Swap(&b);
@@ -11744,7 +12725,7 @@ class TurnDetectionHoldBands final :
                &_TurnDetectionHoldBands_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    52;
+    56;
 
   friend void swap(TurnDetectionHoldBands& a, TurnDetectionHoldBands& b) {
     a.Swap(&b);
@@ -11901,7 +12882,7 @@ class TurnDetectionHoldBand final :
                &_TurnDetectionHoldBand_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    53;
+    57;
 
   friend void swap(TurnDetectionHoldBand& a, TurnDetectionHoldBand& b) {
     a.Swap(&b);
@@ -12114,7 +13095,7 @@ class OpenaiLlmOptions final :
                &_OpenaiLlmOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    56;
+    60;
 
   friend void swap(OpenaiLlmOptions& a, OpenaiLlmOptions& b) {
     a.Swap(&b);
@@ -12858,7 +13839,7 @@ class VoiceActivityDetection final :
                &_VoiceActivityDetection_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    57;
+    61;
 
   friend void swap(VoiceActivityDetection& a, VoiceActivityDetection& b) {
     a.Swap(&b);
@@ -13104,7 +14085,7 @@ class Pyannote final :
                &_Pyannote_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    58;
+    62;
 
   friend void swap(Pyannote& a, Pyannote& b) {
     a.Swap(&b);
@@ -13317,7 +14298,7 @@ class Silero final :
                &_Silero_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    59;
+    63;
 
   friend void swap(Silero& a, Silero& b) {
     a.Swap(&b);
@@ -13569,7 +14550,7 @@ class WespeakerTsd final :
                &_WespeakerTsd_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    60;
+    64;
 
   friend void swap(WespeakerTsd& a, WespeakerTsd& b) {
     a.Swap(&b);
@@ -13802,7 +14783,7 @@ class PostProcessing final :
                &_PostProcessing_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    61;
+    65;
 
   friend void swap(PostProcessing& a, PostProcessing& b) {
     a.Swap(&b);
@@ -13985,7 +14966,7 @@ class PostProcessors final :
                &_PostProcessors_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    62;
+    66;
 
   friend void swap(PostProcessors& a, PostProcessors& b) {
     a.Swap(&b);
@@ -14182,7 +15163,7 @@ class SymSpell final :
                &_SymSpell_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    63;
+    67;
 
   friend void swap(SymSpell& a, SymSpell& b) {
     a.Swap(&b);
@@ -14357,7 +15338,7 @@ class S2tNormalization final :
                &_S2tNormalization_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    64;
+    68;
 
   friend void swap(S2tNormalization& a, S2tNormalization& b) {
     a.Swap(&b);
@@ -14536,7 +15517,7 @@ class S2tLlmPostProcessing final :
                &_S2tLlmPostProcessing_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    65;
+    69;
 
   friend void swap(S2tLlmPostProcessing& a, S2tLlmPostProcessing& b) {
     a.Swap(&b);
@@ -14914,7 +15895,7 @@ class S2tLlmPostProcessingTranslationOptions final :
                &_S2tLlmPostProcessingTranslationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    66;
+    70;
 
   friend void swap(S2tLlmPostProcessingTranslationOptions& a, S2tLlmPostProcessingTranslationOptions& b) {
     a.Swap(&b);
@@ -15107,7 +16088,7 @@ class S2tLlmPostProcessingInverseNormalizationOptions final :
                &_S2tLlmPostProcessingInverseNormalizationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    67;
+    71;
 
   friend void swap(S2tLlmPostProcessingInverseNormalizationOptions& a, S2tLlmPostProcessingInverseNormalizationOptions& b) {
     a.Swap(&b);
@@ -15380,7 +16361,7 @@ class S2tLlmPostProcessingNormalizationOptions final :
                &_S2tLlmPostProcessingNormalizationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    68;
+    72;
 
   friend void swap(S2tLlmPostProcessingNormalizationOptions& a, S2tLlmPostProcessingNormalizationOptions& b) {
     a.Swap(&b);
@@ -15653,7 +16634,7 @@ class S2tLlmPostProcessingSummarizationOptions final :
                &_S2tLlmPostProcessingSummarizationOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    69;
+    73;
 
   friend void swap(S2tLlmPostProcessingSummarizationOptions& a, S2tLlmPostProcessingSummarizationOptions& b) {
     a.Swap(&b);
@@ -15856,7 +16837,7 @@ class S2tLlmPostProcessingSubTaskOptions final :
                &_S2tLlmPostProcessingSubTaskOptions_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    70;
+    74;
 
   friend void swap(S2tLlmPostProcessingSubTaskOptions& a, S2tLlmPostProcessingSubTaskOptions& b) {
     a.Swap(&b);
@@ -16029,7 +17010,7 @@ class Logging final :
                &_Logging_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    71;
+    75;
 
   friend void swap(Logging& a, Logging& b) {
     a.Swap(&b);
@@ -16198,7 +17179,7 @@ class ListS2tLanguageModelsRequest final :
                &_ListS2tLanguageModelsRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    72;
+    76;
 
   friend void swap(ListS2tLanguageModelsRequest& a, ListS2tLanguageModelsRequest& b) {
     a.Swap(&b);
@@ -16361,7 +17342,7 @@ class LanguageModelPipelineId final :
                &_LanguageModelPipelineId_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    73;
+    77;
 
   friend void swap(LanguageModelPipelineId& a, LanguageModelPipelineId& b) {
     a.Swap(&b);
@@ -16540,7 +17521,7 @@ class ListS2tLanguageModelsResponse final :
                &_ListS2tLanguageModelsResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    74;
+    78;
 
   friend void swap(ListS2tLanguageModelsResponse& a, ListS2tLanguageModelsResponse& b) {
     a.Swap(&b);
@@ -16697,7 +17678,7 @@ class CreateUserLanguageModelRequest final :
                &_CreateUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    75;
+    79;
 
   friend void swap(CreateUserLanguageModelRequest& a, CreateUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -16850,7 +17831,7 @@ class DeleteUserLanguageModelRequest final :
                &_DeleteUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    76;
+    80;
 
   friend void swap(DeleteUserLanguageModelRequest& a, DeleteUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -17003,7 +17984,7 @@ class AddDataToUserLanguageModelRequest final :
                &_AddDataToUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    77;
+    81;
 
   friend void swap(AddDataToUserLanguageModelRequest& a, AddDataToUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -17172,7 +18153,7 @@ class TrainUserLanguageModelRequest final :
                &_TrainUserLanguageModelRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    78;
+    82;
 
   friend void swap(TrainUserLanguageModelRequest& a, TrainUserLanguageModelRequest& b) {
     a.Swap(&b);
@@ -17336,7 +18317,7 @@ class ListS2tNormalizationPipelinesRequest final :
                &_ListS2tNormalizationPipelinesRequest_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    79;
+    83;
 
   friend void swap(ListS2tNormalizationPipelinesRequest& a, ListS2tNormalizationPipelinesRequest& b) {
     a.Swap(&b);
@@ -17489,7 +18470,7 @@ class ListS2tNormalizationPipelinesResponse final :
                &_ListS2tNormalizationPipelinesResponse_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    80;
+    84;
 
   friend void swap(ListS2tNormalizationPipelinesResponse& a, ListS2tNormalizationPipelinesResponse& b) {
     a.Swap(&b);
@@ -17982,6 +18963,80 @@ inline ::ondewo::s2t::Pyannote* TranscribeRequestConfig::mutable_pyannote() {
   return _msg;
 }
 
+// .ondewo.s2t.Silero silero = 13;
+inline bool TranscribeRequestConfig::_internal_has_silero() const {
+  return voice_activity_detection_case() == kSilero;
+}
+inline bool TranscribeRequestConfig::has_silero() const {
+  return _internal_has_silero();
+}
+inline void TranscribeRequestConfig::set_has_silero() {
+  _impl_._oneof_case_[3] = kSilero;
+}
+inline void TranscribeRequestConfig::clear_silero() {
+  if (_internal_has_silero()) {
+    if (GetArenaForAllocation() == nullptr) {
+      delete _impl_.voice_activity_detection_.silero_;
+    }
+    clear_has_voice_activity_detection();
+  }
+}
+inline ::ondewo::s2t::Silero* TranscribeRequestConfig::release_silero() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.TranscribeRequestConfig.silero)
+  if (_internal_has_silero()) {
+    clear_has_voice_activity_detection();
+    ::ondewo::s2t::Silero* temp = _impl_.voice_activity_detection_.silero_;
+    if (GetArenaForAllocation() != nullptr) {
+      temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+    }
+    _impl_.voice_activity_detection_.silero_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline const ::ondewo::s2t::Silero& TranscribeRequestConfig::_internal_silero() const {
+  return _internal_has_silero()
+      ? *_impl_.voice_activity_detection_.silero_
+      : reinterpret_cast< ::ondewo::s2t::Silero&>(::ondewo::s2t::_Silero_default_instance_);
+}
+inline const ::ondewo::s2t::Silero& TranscribeRequestConfig::silero() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TranscribeRequestConfig.silero)
+  return _internal_silero();
+}
+inline ::ondewo::s2t::Silero* TranscribeRequestConfig::unsafe_arena_release_silero() {
+  // @@protoc_insertion_point(field_unsafe_arena_release:ondewo.s2t.TranscribeRequestConfig.silero)
+  if (_internal_has_silero()) {
+    clear_has_voice_activity_detection();
+    ::ondewo::s2t::Silero* temp = _impl_.voice_activity_detection_.silero_;
+    _impl_.voice_activity_detection_.silero_ = nullptr;
+    return temp;
+  } else {
+    return nullptr;
+  }
+}
+inline void TranscribeRequestConfig::unsafe_arena_set_allocated_silero(::ondewo::s2t::Silero* silero) {
+  clear_voice_activity_detection();
+  if (silero) {
+    set_has_silero();
+    _impl_.voice_activity_detection_.silero_ = silero;
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.s2t.TranscribeRequestConfig.silero)
+}
+inline ::ondewo::s2t::Silero* TranscribeRequestConfig::_internal_mutable_silero() {
+  if (!_internal_has_silero()) {
+    clear_voice_activity_detection();
+    set_has_silero();
+    _impl_.voice_activity_detection_.silero_ = CreateMaybeMessage< ::ondewo::s2t::Silero >(GetArenaForAllocation());
+  }
+  return _impl_.voice_activity_detection_.silero_;
+}
+inline ::ondewo::s2t::Silero* TranscribeRequestConfig::mutable_silero() {
+  ::ondewo::s2t::Silero* _msg = _internal_mutable_silero();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.TranscribeRequestConfig.silero)
+  return _msg;
+}
+
 // .ondewo.s2t.TranscriptionReturnOptions return_options = 8;
 inline bool TranscribeRequestConfig::_internal_has_return_options() const {
   return oneof_return_options_case() == kReturnOptions;
@@ -18367,6 +19422,34 @@ inline void TranscribeRequestConfig::set_allocated_s2t_cloud_provider_config(::o
   }
   _impl_.s2t_cloud_provider_config_ = s2t_cloud_provider_config;
   // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.TranscribeRequestConfig.s2t_cloud_provider_config)
+}
+
+// optional int64 acoustic_model_lookahead = 20;
+inline bool TranscribeRequestConfig::_internal_has_acoustic_model_lookahead() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000010u) != 0;
+  return value;
+}
+inline bool TranscribeRequestConfig::has_acoustic_model_lookahead() const {
+  return _internal_has_acoustic_model_lookahead();
+}
+inline void TranscribeRequestConfig::clear_acoustic_model_lookahead() {
+  _impl_.acoustic_model_lookahead_ = int64_t{0};
+  _impl_._has_bits_[0] &= ~0x00000010u;
+}
+inline int64_t TranscribeRequestConfig::_internal_acoustic_model_lookahead() const {
+  return _impl_.acoustic_model_lookahead_;
+}
+inline int64_t TranscribeRequestConfig::acoustic_model_lookahead() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TranscribeRequestConfig.acoustic_model_lookahead)
+  return _internal_acoustic_model_lookahead();
+}
+inline void TranscribeRequestConfig::_internal_set_acoustic_model_lookahead(int64_t value) {
+  _impl_._has_bits_[0] |= 0x00000010u;
+  _impl_.acoustic_model_lookahead_ = value;
+}
+inline void TranscribeRequestConfig::set_acoustic_model_lookahead(int64_t value) {
+  _internal_set_acoustic_model_lookahead(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TranscribeRequestConfig.acoustic_model_lookahead)
 }
 
 inline bool TranscribeRequestConfig::has_oneof_language_model_name() const {
@@ -19566,6 +20649,26 @@ inline void TranscriptionReturnOptions::set_return_turn_decisions(bool value) {
   // @@protoc_insertion_point(field_set:ondewo.s2t.TranscriptionReturnOptions.return_turn_decisions)
 }
 
+// bool return_processing_metrics = 11;
+inline void TranscriptionReturnOptions::clear_return_processing_metrics() {
+  _impl_.return_processing_metrics_ = false;
+}
+inline bool TranscriptionReturnOptions::_internal_return_processing_metrics() const {
+  return _impl_.return_processing_metrics_;
+}
+inline bool TranscriptionReturnOptions::return_processing_metrics() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TranscriptionReturnOptions.return_processing_metrics)
+  return _internal_return_processing_metrics();
+}
+inline void TranscriptionReturnOptions::_internal_set_return_processing_metrics(bool value) {
+  
+  _impl_.return_processing_metrics_ = value;
+}
+inline void TranscriptionReturnOptions::set_return_processing_metrics(bool value) {
+  _internal_set_return_processing_metrics(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.TranscriptionReturnOptions.return_processing_metrics)
+}
+
 // -------------------------------------------------------------------
 
 // UtteranceDetectionOptions
@@ -20082,6 +21185,56 @@ inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::Transcrip
 Transcription::alternatives() const {
   // @@protoc_insertion_point(field_list:ondewo.s2t.Transcription.alternatives)
   return _impl_.alternatives_;
+}
+
+// string detected_language = 20;
+inline void Transcription::clear_detected_language() {
+  _impl_.detected_language_.ClearToEmpty();
+}
+inline const std::string& Transcription::detected_language() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.Transcription.detected_language)
+  return _internal_detected_language();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void Transcription::set_detected_language(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.detected_language_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.Transcription.detected_language)
+}
+inline std::string* Transcription::mutable_detected_language() {
+  std::string* _s = _internal_mutable_detected_language();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.Transcription.detected_language)
+  return _s;
+}
+inline const std::string& Transcription::_internal_detected_language() const {
+  return _impl_.detected_language_.Get();
+}
+inline void Transcription::_internal_set_detected_language(const std::string& value) {
+  
+  _impl_.detected_language_.Set(value, GetArenaForAllocation());
+}
+inline std::string* Transcription::_internal_mutable_detected_language() {
+  
+  return _impl_.detected_language_.Mutable(GetArenaForAllocation());
+}
+inline std::string* Transcription::release_detected_language() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.Transcription.detected_language)
+  return _impl_.detected_language_.Release();
+}
+inline void Transcription::set_allocated_detected_language(std::string* detected_language) {
+  if (detected_language != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.detected_language_.SetAllocated(detected_language, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.detected_language_.IsDefault()) {
+    _impl_.detected_language_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.Transcription.detected_language)
 }
 
 // -------------------------------------------------------------------
@@ -20944,6 +22097,96 @@ inline void TranscribeStreamResponse::set_allocated_turn_decision(::ondewo::s2t:
   // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.TranscribeStreamResponse.turn_decision)
 }
 
+// .ondewo.s2t.ProcessingMetrics processing_metrics = 11;
+inline bool TranscribeStreamResponse::_internal_has_processing_metrics() const {
+  return this != internal_default_instance() && _impl_.processing_metrics_ != nullptr;
+}
+inline bool TranscribeStreamResponse::has_processing_metrics() const {
+  return _internal_has_processing_metrics();
+}
+inline void TranscribeStreamResponse::clear_processing_metrics() {
+  if (GetArenaForAllocation() == nullptr && _impl_.processing_metrics_ != nullptr) {
+    delete _impl_.processing_metrics_;
+  }
+  _impl_.processing_metrics_ = nullptr;
+}
+inline const ::ondewo::s2t::ProcessingMetrics& TranscribeStreamResponse::_internal_processing_metrics() const {
+  const ::ondewo::s2t::ProcessingMetrics* p = _impl_.processing_metrics_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ondewo::s2t::ProcessingMetrics&>(
+      ::ondewo::s2t::_ProcessingMetrics_default_instance_);
+}
+inline const ::ondewo::s2t::ProcessingMetrics& TranscribeStreamResponse::processing_metrics() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TranscribeStreamResponse.processing_metrics)
+  return _internal_processing_metrics();
+}
+inline void TranscribeStreamResponse::unsafe_arena_set_allocated_processing_metrics(
+    ::ondewo::s2t::ProcessingMetrics* processing_metrics) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.processing_metrics_);
+  }
+  _impl_.processing_metrics_ = processing_metrics;
+  if (processing_metrics) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.s2t.TranscribeStreamResponse.processing_metrics)
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeStreamResponse::release_processing_metrics() {
+  
+  ::ondewo::s2t::ProcessingMetrics* temp = _impl_.processing_metrics_;
+  _impl_.processing_metrics_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeStreamResponse::unsafe_arena_release_processing_metrics() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.TranscribeStreamResponse.processing_metrics)
+  
+  ::ondewo::s2t::ProcessingMetrics* temp = _impl_.processing_metrics_;
+  _impl_.processing_metrics_ = nullptr;
+  return temp;
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeStreamResponse::_internal_mutable_processing_metrics() {
+  
+  if (_impl_.processing_metrics_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ondewo::s2t::ProcessingMetrics>(GetArenaForAllocation());
+    _impl_.processing_metrics_ = p;
+  }
+  return _impl_.processing_metrics_;
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeStreamResponse::mutable_processing_metrics() {
+  ::ondewo::s2t::ProcessingMetrics* _msg = _internal_mutable_processing_metrics();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.TranscribeStreamResponse.processing_metrics)
+  return _msg;
+}
+inline void TranscribeStreamResponse::set_allocated_processing_metrics(::ondewo::s2t::ProcessingMetrics* processing_metrics) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.processing_metrics_;
+  }
+  if (processing_metrics) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(processing_metrics);
+    if (message_arena != submessage_arena) {
+      processing_metrics = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, processing_metrics, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.processing_metrics_ = processing_metrics;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.TranscribeStreamResponse.processing_metrics)
+}
+
 // .ondewo.s2t.TranscribeRequestConfig config = 8;
 inline bool TranscribeStreamResponse::_internal_has_config() const {
   return oneof_config_case() == kConfig;
@@ -21403,6 +22646,501 @@ inline void TranscribeFileResponse::set_allocated_audio_uuid(std::string* audio_
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.TranscribeFileResponse.audio_uuid)
+}
+
+// .ondewo.s2t.ProcessingMetrics processing_metrics = 4;
+inline bool TranscribeFileResponse::_internal_has_processing_metrics() const {
+  return this != internal_default_instance() && _impl_.processing_metrics_ != nullptr;
+}
+inline bool TranscribeFileResponse::has_processing_metrics() const {
+  return _internal_has_processing_metrics();
+}
+inline void TranscribeFileResponse::clear_processing_metrics() {
+  if (GetArenaForAllocation() == nullptr && _impl_.processing_metrics_ != nullptr) {
+    delete _impl_.processing_metrics_;
+  }
+  _impl_.processing_metrics_ = nullptr;
+}
+inline const ::ondewo::s2t::ProcessingMetrics& TranscribeFileResponse::_internal_processing_metrics() const {
+  const ::ondewo::s2t::ProcessingMetrics* p = _impl_.processing_metrics_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ondewo::s2t::ProcessingMetrics&>(
+      ::ondewo::s2t::_ProcessingMetrics_default_instance_);
+}
+inline const ::ondewo::s2t::ProcessingMetrics& TranscribeFileResponse::processing_metrics() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.TranscribeFileResponse.processing_metrics)
+  return _internal_processing_metrics();
+}
+inline void TranscribeFileResponse::unsafe_arena_set_allocated_processing_metrics(
+    ::ondewo::s2t::ProcessingMetrics* processing_metrics) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.processing_metrics_);
+  }
+  _impl_.processing_metrics_ = processing_metrics;
+  if (processing_metrics) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.s2t.TranscribeFileResponse.processing_metrics)
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeFileResponse::release_processing_metrics() {
+  
+  ::ondewo::s2t::ProcessingMetrics* temp = _impl_.processing_metrics_;
+  _impl_.processing_metrics_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeFileResponse::unsafe_arena_release_processing_metrics() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.TranscribeFileResponse.processing_metrics)
+  
+  ::ondewo::s2t::ProcessingMetrics* temp = _impl_.processing_metrics_;
+  _impl_.processing_metrics_ = nullptr;
+  return temp;
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeFileResponse::_internal_mutable_processing_metrics() {
+  
+  if (_impl_.processing_metrics_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ondewo::s2t::ProcessingMetrics>(GetArenaForAllocation());
+    _impl_.processing_metrics_ = p;
+  }
+  return _impl_.processing_metrics_;
+}
+inline ::ondewo::s2t::ProcessingMetrics* TranscribeFileResponse::mutable_processing_metrics() {
+  ::ondewo::s2t::ProcessingMetrics* _msg = _internal_mutable_processing_metrics();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.TranscribeFileResponse.processing_metrics)
+  return _msg;
+}
+inline void TranscribeFileResponse::set_allocated_processing_metrics(::ondewo::s2t::ProcessingMetrics* processing_metrics) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.processing_metrics_;
+  }
+  if (processing_metrics) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(processing_metrics);
+    if (message_arena != submessage_arena) {
+      processing_metrics = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, processing_metrics, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.processing_metrics_ = processing_metrics;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.TranscribeFileResponse.processing_metrics)
+}
+
+// -------------------------------------------------------------------
+
+// ProcessingMetrics
+
+// repeated .ondewo.s2t.ProcessingStep steps = 1;
+inline int ProcessingMetrics::_internal_steps_size() const {
+  return _impl_.steps_.size();
+}
+inline int ProcessingMetrics::steps_size() const {
+  return _internal_steps_size();
+}
+inline void ProcessingMetrics::clear_steps() {
+  _impl_.steps_.Clear();
+}
+inline ::ondewo::s2t::ProcessingStep* ProcessingMetrics::mutable_steps(int index) {
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.ProcessingMetrics.steps)
+  return _impl_.steps_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::ProcessingStep >*
+ProcessingMetrics::mutable_steps() {
+  // @@protoc_insertion_point(field_mutable_list:ondewo.s2t.ProcessingMetrics.steps)
+  return &_impl_.steps_;
+}
+inline const ::ondewo::s2t::ProcessingStep& ProcessingMetrics::_internal_steps(int index) const {
+  return _impl_.steps_.Get(index);
+}
+inline const ::ondewo::s2t::ProcessingStep& ProcessingMetrics::steps(int index) const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingMetrics.steps)
+  return _internal_steps(index);
+}
+inline ::ondewo::s2t::ProcessingStep* ProcessingMetrics::_internal_add_steps() {
+  return _impl_.steps_.Add();
+}
+inline ::ondewo::s2t::ProcessingStep* ProcessingMetrics::add_steps() {
+  ::ondewo::s2t::ProcessingStep* _add = _internal_add_steps();
+  // @@protoc_insertion_point(field_add:ondewo.s2t.ProcessingMetrics.steps)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::ondewo::s2t::ProcessingStep >&
+ProcessingMetrics::steps() const {
+  // @@protoc_insertion_point(field_list:ondewo.s2t.ProcessingMetrics.steps)
+  return _impl_.steps_;
+}
+
+// int32 dropped_steps = 2;
+inline void ProcessingMetrics::clear_dropped_steps() {
+  _impl_.dropped_steps_ = 0;
+}
+inline int32_t ProcessingMetrics::_internal_dropped_steps() const {
+  return _impl_.dropped_steps_;
+}
+inline int32_t ProcessingMetrics::dropped_steps() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingMetrics.dropped_steps)
+  return _internal_dropped_steps();
+}
+inline void ProcessingMetrics::_internal_set_dropped_steps(int32_t value) {
+  
+  _impl_.dropped_steps_ = value;
+}
+inline void ProcessingMetrics::set_dropped_steps(int32_t value) {
+  _internal_set_dropped_steps(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingMetrics.dropped_steps)
+}
+
+// double audio_received_seconds = 3;
+inline void ProcessingMetrics::clear_audio_received_seconds() {
+  _impl_.audio_received_seconds_ = 0;
+}
+inline double ProcessingMetrics::_internal_audio_received_seconds() const {
+  return _impl_.audio_received_seconds_;
+}
+inline double ProcessingMetrics::audio_received_seconds() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingMetrics.audio_received_seconds)
+  return _internal_audio_received_seconds();
+}
+inline void ProcessingMetrics::_internal_set_audio_received_seconds(double value) {
+  
+  _impl_.audio_received_seconds_ = value;
+}
+inline void ProcessingMetrics::set_audio_received_seconds(double value) {
+  _internal_set_audio_received_seconds(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingMetrics.audio_received_seconds)
+}
+
+// double elapsed_seconds = 4;
+inline void ProcessingMetrics::clear_elapsed_seconds() {
+  _impl_.elapsed_seconds_ = 0;
+}
+inline double ProcessingMetrics::_internal_elapsed_seconds() const {
+  return _impl_.elapsed_seconds_;
+}
+inline double ProcessingMetrics::elapsed_seconds() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingMetrics.elapsed_seconds)
+  return _internal_elapsed_seconds();
+}
+inline void ProcessingMetrics::_internal_set_elapsed_seconds(double value) {
+  
+  _impl_.elapsed_seconds_ = value;
+}
+inline void ProcessingMetrics::set_elapsed_seconds(double value) {
+  _internal_set_elapsed_seconds(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingMetrics.elapsed_seconds)
+}
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// ProcessingStep
+
+// string component = 1;
+inline void ProcessingStep::clear_component() {
+  _impl_.component_.ClearToEmpty();
+}
+inline const std::string& ProcessingStep::component() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.component)
+  return _internal_component();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ProcessingStep::set_component(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.component_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.component)
+}
+inline std::string* ProcessingStep::mutable_component() {
+  std::string* _s = _internal_mutable_component();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.ProcessingStep.component)
+  return _s;
+}
+inline const std::string& ProcessingStep::_internal_component() const {
+  return _impl_.component_.Get();
+}
+inline void ProcessingStep::_internal_set_component(const std::string& value) {
+  
+  _impl_.component_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ProcessingStep::_internal_mutable_component() {
+  
+  return _impl_.component_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ProcessingStep::release_component() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.ProcessingStep.component)
+  return _impl_.component_.Release();
+}
+inline void ProcessingStep::set_allocated_component(std::string* component) {
+  if (component != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.component_.SetAllocated(component, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.component_.IsDefault()) {
+    _impl_.component_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.ProcessingStep.component)
+}
+
+// string step = 2;
+inline void ProcessingStep::clear_step() {
+  _impl_.step_.ClearToEmpty();
+}
+inline const std::string& ProcessingStep::step() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.step)
+  return _internal_step();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ProcessingStep::set_step(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.step_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.step)
+}
+inline std::string* ProcessingStep::mutable_step() {
+  std::string* _s = _internal_mutable_step();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.ProcessingStep.step)
+  return _s;
+}
+inline const std::string& ProcessingStep::_internal_step() const {
+  return _impl_.step_.Get();
+}
+inline void ProcessingStep::_internal_set_step(const std::string& value) {
+  
+  _impl_.step_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ProcessingStep::_internal_mutable_step() {
+  
+  return _impl_.step_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ProcessingStep::release_step() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.ProcessingStep.step)
+  return _impl_.step_.Release();
+}
+inline void ProcessingStep::set_allocated_step(std::string* step) {
+  if (step != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.step_.SetAllocated(step, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.step_.IsDefault()) {
+    _impl_.step_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.ProcessingStep.step)
+}
+
+// double stream_time_seconds = 3;
+inline void ProcessingStep::clear_stream_time_seconds() {
+  _impl_.stream_time_seconds_ = 0;
+}
+inline double ProcessingStep::_internal_stream_time_seconds() const {
+  return _impl_.stream_time_seconds_;
+}
+inline double ProcessingStep::stream_time_seconds() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.stream_time_seconds)
+  return _internal_stream_time_seconds();
+}
+inline void ProcessingStep::_internal_set_stream_time_seconds(double value) {
+  
+  _impl_.stream_time_seconds_ = value;
+}
+inline void ProcessingStep::set_stream_time_seconds(double value) {
+  _internal_set_stream_time_seconds(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.stream_time_seconds)
+}
+
+// double start_seconds = 4;
+inline void ProcessingStep::clear_start_seconds() {
+  _impl_.start_seconds_ = 0;
+}
+inline double ProcessingStep::_internal_start_seconds() const {
+  return _impl_.start_seconds_;
+}
+inline double ProcessingStep::start_seconds() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.start_seconds)
+  return _internal_start_seconds();
+}
+inline void ProcessingStep::_internal_set_start_seconds(double value) {
+  
+  _impl_.start_seconds_ = value;
+}
+inline void ProcessingStep::set_start_seconds(double value) {
+  _internal_set_start_seconds(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.start_seconds)
+}
+
+// double duration_ms = 5;
+inline void ProcessingStep::clear_duration_ms() {
+  _impl_.duration_ms_ = 0;
+}
+inline double ProcessingStep::_internal_duration_ms() const {
+  return _impl_.duration_ms_;
+}
+inline double ProcessingStep::duration_ms() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.duration_ms)
+  return _internal_duration_ms();
+}
+inline void ProcessingStep::_internal_set_duration_ms(double value) {
+  
+  _impl_.duration_ms_ = value;
+}
+inline void ProcessingStep::set_duration_ms(double value) {
+  _internal_set_duration_ms(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.duration_ms)
+}
+
+// optional double score = 6;
+inline bool ProcessingStep::_internal_has_score() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool ProcessingStep::has_score() const {
+  return _internal_has_score();
+}
+inline void ProcessingStep::clear_score() {
+  _impl_.score_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline double ProcessingStep::_internal_score() const {
+  return _impl_.score_;
+}
+inline double ProcessingStep::score() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.score)
+  return _internal_score();
+}
+inline void ProcessingStep::_internal_set_score(double value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.score_ = value;
+}
+inline void ProcessingStep::set_score(double value) {
+  _internal_set_score(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.score)
+}
+
+// optional double threshold = 7;
+inline bool ProcessingStep::_internal_has_threshold() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool ProcessingStep::has_threshold() const {
+  return _internal_has_threshold();
+}
+inline void ProcessingStep::clear_threshold() {
+  _impl_.threshold_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline double ProcessingStep::_internal_threshold() const {
+  return _impl_.threshold_;
+}
+inline double ProcessingStep::threshold() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.threshold)
+  return _internal_threshold();
+}
+inline void ProcessingStep::_internal_set_threshold(double value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.threshold_ = value;
+}
+inline void ProcessingStep::set_threshold(double value) {
+  _internal_set_threshold(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.threshold)
+}
+
+// string decision = 8;
+inline void ProcessingStep::clear_decision() {
+  _impl_.decision_.ClearToEmpty();
+}
+inline const std::string& ProcessingStep::decision() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.ProcessingStep.decision)
+  return _internal_decision();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void ProcessingStep::set_decision(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.decision_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.ProcessingStep.decision)
+}
+inline std::string* ProcessingStep::mutable_decision() {
+  std::string* _s = _internal_mutable_decision();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.ProcessingStep.decision)
+  return _s;
+}
+inline const std::string& ProcessingStep::_internal_decision() const {
+  return _impl_.decision_.Get();
+}
+inline void ProcessingStep::_internal_set_decision(const std::string& value) {
+  
+  _impl_.decision_.Set(value, GetArenaForAllocation());
+}
+inline std::string* ProcessingStep::_internal_mutable_decision() {
+  
+  return _impl_.decision_.Mutable(GetArenaForAllocation());
+}
+inline std::string* ProcessingStep::release_decision() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.ProcessingStep.decision)
+  return _impl_.decision_.Release();
+}
+inline void ProcessingStep::set_allocated_decision(std::string* decision) {
+  if (decision != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.decision_.SetAllocated(decision, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.decision_.IsDefault()) {
+    _impl_.decision_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.ProcessingStep.decision)
+}
+
+// map<string, string> details = 9;
+inline int ProcessingStep::_internal_details_size() const {
+  return _impl_.details_.size();
+}
+inline int ProcessingStep::details_size() const {
+  return _internal_details_size();
+}
+inline void ProcessingStep::clear_details() {
+  _impl_.details_.Clear();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >&
+ProcessingStep::_internal_details() const {
+  return _impl_.details_.GetMap();
+}
+inline const ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >&
+ProcessingStep::details() const {
+  // @@protoc_insertion_point(field_map:ondewo.s2t.ProcessingStep.details)
+  return _internal_details();
+}
+inline ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >*
+ProcessingStep::_internal_mutable_details() {
+  return _impl_.details_.MutableMap();
+}
+inline ::PROTOBUF_NAMESPACE_ID::Map< std::string, std::string >*
+ProcessingStep::mutable_details() {
+  // @@protoc_insertion_point(field_mutable_map:ondewo.s2t.ProcessingStep.details)
+  return _internal_mutable_details();
 }
 
 // -------------------------------------------------------------------
@@ -24158,6 +25896,96 @@ inline void AcousticModels::set_allocated_parakeet(::ondewo::s2t::Parakeet* para
   // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.AcousticModels.parakeet)
 }
 
+// .ondewo.s2t.NemotronStreaming nemotron_streaming = 11;
+inline bool AcousticModels::_internal_has_nemotron_streaming() const {
+  return this != internal_default_instance() && _impl_.nemotron_streaming_ != nullptr;
+}
+inline bool AcousticModels::has_nemotron_streaming() const {
+  return _internal_has_nemotron_streaming();
+}
+inline void AcousticModels::clear_nemotron_streaming() {
+  if (GetArenaForAllocation() == nullptr && _impl_.nemotron_streaming_ != nullptr) {
+    delete _impl_.nemotron_streaming_;
+  }
+  _impl_.nemotron_streaming_ = nullptr;
+}
+inline const ::ondewo::s2t::NemotronStreaming& AcousticModels::_internal_nemotron_streaming() const {
+  const ::ondewo::s2t::NemotronStreaming* p = _impl_.nemotron_streaming_;
+  return p != nullptr ? *p : reinterpret_cast<const ::ondewo::s2t::NemotronStreaming&>(
+      ::ondewo::s2t::_NemotronStreaming_default_instance_);
+}
+inline const ::ondewo::s2t::NemotronStreaming& AcousticModels::nemotron_streaming() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.AcousticModels.nemotron_streaming)
+  return _internal_nemotron_streaming();
+}
+inline void AcousticModels::unsafe_arena_set_allocated_nemotron_streaming(
+    ::ondewo::s2t::NemotronStreaming* nemotron_streaming) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.nemotron_streaming_);
+  }
+  _impl_.nemotron_streaming_ = nemotron_streaming;
+  if (nemotron_streaming) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:ondewo.s2t.AcousticModels.nemotron_streaming)
+}
+inline ::ondewo::s2t::NemotronStreaming* AcousticModels::release_nemotron_streaming() {
+  
+  ::ondewo::s2t::NemotronStreaming* temp = _impl_.nemotron_streaming_;
+  _impl_.nemotron_streaming_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::ondewo::s2t::NemotronStreaming* AcousticModels::unsafe_arena_release_nemotron_streaming() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.AcousticModels.nemotron_streaming)
+  
+  ::ondewo::s2t::NemotronStreaming* temp = _impl_.nemotron_streaming_;
+  _impl_.nemotron_streaming_ = nullptr;
+  return temp;
+}
+inline ::ondewo::s2t::NemotronStreaming* AcousticModels::_internal_mutable_nemotron_streaming() {
+  
+  if (_impl_.nemotron_streaming_ == nullptr) {
+    auto* p = CreateMaybeMessage<::ondewo::s2t::NemotronStreaming>(GetArenaForAllocation());
+    _impl_.nemotron_streaming_ = p;
+  }
+  return _impl_.nemotron_streaming_;
+}
+inline ::ondewo::s2t::NemotronStreaming* AcousticModels::mutable_nemotron_streaming() {
+  ::ondewo::s2t::NemotronStreaming* _msg = _internal_mutable_nemotron_streaming();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.AcousticModels.nemotron_streaming)
+  return _msg;
+}
+inline void AcousticModels::set_allocated_nemotron_streaming(::ondewo::s2t::NemotronStreaming* nemotron_streaming) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.nemotron_streaming_;
+  }
+  if (nemotron_streaming) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(nemotron_streaming);
+    if (message_arena != submessage_arena) {
+      nemotron_streaming = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, nemotron_streaming, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.nemotron_streaming_ = nemotron_streaming;
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.AcousticModels.nemotron_streaming)
+}
+
 // -------------------------------------------------------------------
 
 // S2tCloudServiceAmazon
@@ -25932,6 +27760,584 @@ inline void Parakeet::_internal_set_triton_server_port(int64_t value) {
 inline void Parakeet::set_triton_server_port(int64_t value) {
   _internal_set_triton_server_port(value);
   // @@protoc_insertion_point(field_set:ondewo.s2t.Parakeet.triton_server_port)
+}
+
+// -------------------------------------------------------------------
+
+// NemotronStreaming
+
+// string triton_model_name = 1;
+inline void NemotronStreaming::clear_triton_model_name() {
+  _impl_.triton_model_name_.ClearToEmpty();
+}
+inline const std::string& NemotronStreaming::triton_model_name() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.triton_model_name)
+  return _internal_triton_model_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void NemotronStreaming::set_triton_model_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.triton_model_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.triton_model_name)
+}
+inline std::string* NemotronStreaming::mutable_triton_model_name() {
+  std::string* _s = _internal_mutable_triton_model_name();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.NemotronStreaming.triton_model_name)
+  return _s;
+}
+inline const std::string& NemotronStreaming::_internal_triton_model_name() const {
+  return _impl_.triton_model_name_.Get();
+}
+inline void NemotronStreaming::_internal_set_triton_model_name(const std::string& value) {
+  
+  _impl_.triton_model_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::_internal_mutable_triton_model_name() {
+  
+  return _impl_.triton_model_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::release_triton_model_name() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.NemotronStreaming.triton_model_name)
+  return _impl_.triton_model_name_.Release();
+}
+inline void NemotronStreaming::set_allocated_triton_model_name(std::string* triton_model_name) {
+  if (triton_model_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.triton_model_name_.SetAllocated(triton_model_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.triton_model_name_.IsDefault()) {
+    _impl_.triton_model_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.NemotronStreaming.triton_model_name)
+}
+
+// optional string triton_model_version = 2;
+inline bool NemotronStreaming::_internal_has_triton_model_version() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_triton_model_version() const {
+  return _internal_has_triton_model_version();
+}
+inline void NemotronStreaming::clear_triton_model_version() {
+  _impl_.triton_model_version_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline const std::string& NemotronStreaming::triton_model_version() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.triton_model_version)
+  return _internal_triton_model_version();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void NemotronStreaming::set_triton_model_version(ArgT0&& arg0, ArgT... args) {
+ _impl_._has_bits_[0] |= 0x00000001u;
+ _impl_.triton_model_version_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.triton_model_version)
+}
+inline std::string* NemotronStreaming::mutable_triton_model_version() {
+  std::string* _s = _internal_mutable_triton_model_version();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.NemotronStreaming.triton_model_version)
+  return _s;
+}
+inline const std::string& NemotronStreaming::_internal_triton_model_version() const {
+  return _impl_.triton_model_version_.Get();
+}
+inline void NemotronStreaming::_internal_set_triton_model_version(const std::string& value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.triton_model_version_.Set(value, GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::_internal_mutable_triton_model_version() {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  return _impl_.triton_model_version_.Mutable(GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::release_triton_model_version() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.NemotronStreaming.triton_model_version)
+  if (!_internal_has_triton_model_version()) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000001u;
+  auto* p = _impl_.triton_model_version_.Release();
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.triton_model_version_.IsDefault()) {
+    _impl_.triton_model_version_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  return p;
+}
+inline void NemotronStreaming::set_allocated_triton_model_version(std::string* triton_model_version) {
+  if (triton_model_version != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000001u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000001u;
+  }
+  _impl_.triton_model_version_.SetAllocated(triton_model_version, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.triton_model_version_.IsDefault()) {
+    _impl_.triton_model_version_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.NemotronStreaming.triton_model_version)
+}
+
+// string offline_triton_model_name = 3;
+inline void NemotronStreaming::clear_offline_triton_model_name() {
+  _impl_.offline_triton_model_name_.ClearToEmpty();
+}
+inline const std::string& NemotronStreaming::offline_triton_model_name() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.offline_triton_model_name)
+  return _internal_offline_triton_model_name();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void NemotronStreaming::set_offline_triton_model_name(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.offline_triton_model_name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.offline_triton_model_name)
+}
+inline std::string* NemotronStreaming::mutable_offline_triton_model_name() {
+  std::string* _s = _internal_mutable_offline_triton_model_name();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.NemotronStreaming.offline_triton_model_name)
+  return _s;
+}
+inline const std::string& NemotronStreaming::_internal_offline_triton_model_name() const {
+  return _impl_.offline_triton_model_name_.Get();
+}
+inline void NemotronStreaming::_internal_set_offline_triton_model_name(const std::string& value) {
+  
+  _impl_.offline_triton_model_name_.Set(value, GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::_internal_mutable_offline_triton_model_name() {
+  
+  return _impl_.offline_triton_model_name_.Mutable(GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::release_offline_triton_model_name() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.NemotronStreaming.offline_triton_model_name)
+  return _impl_.offline_triton_model_name_.Release();
+}
+inline void NemotronStreaming::set_allocated_offline_triton_model_name(std::string* offline_triton_model_name) {
+  if (offline_triton_model_name != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.offline_triton_model_name_.SetAllocated(offline_triton_model_name, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.offline_triton_model_name_.IsDefault()) {
+    _impl_.offline_triton_model_name_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.NemotronStreaming.offline_triton_model_name)
+}
+
+// optional string offline_triton_model_version = 4;
+inline bool NemotronStreaming::_internal_has_offline_triton_model_version() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_offline_triton_model_version() const {
+  return _internal_has_offline_triton_model_version();
+}
+inline void NemotronStreaming::clear_offline_triton_model_version() {
+  _impl_.offline_triton_model_version_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline const std::string& NemotronStreaming::offline_triton_model_version() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.offline_triton_model_version)
+  return _internal_offline_triton_model_version();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void NemotronStreaming::set_offline_triton_model_version(ArgT0&& arg0, ArgT... args) {
+ _impl_._has_bits_[0] |= 0x00000002u;
+ _impl_.offline_triton_model_version_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.offline_triton_model_version)
+}
+inline std::string* NemotronStreaming::mutable_offline_triton_model_version() {
+  std::string* _s = _internal_mutable_offline_triton_model_version();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.NemotronStreaming.offline_triton_model_version)
+  return _s;
+}
+inline const std::string& NemotronStreaming::_internal_offline_triton_model_version() const {
+  return _impl_.offline_triton_model_version_.Get();
+}
+inline void NemotronStreaming::_internal_set_offline_triton_model_version(const std::string& value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.offline_triton_model_version_.Set(value, GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::_internal_mutable_offline_triton_model_version() {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  return _impl_.offline_triton_model_version_.Mutable(GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::release_offline_triton_model_version() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.NemotronStreaming.offline_triton_model_version)
+  if (!_internal_has_offline_triton_model_version()) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000002u;
+  auto* p = _impl_.offline_triton_model_version_.Release();
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.offline_triton_model_version_.IsDefault()) {
+    _impl_.offline_triton_model_version_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  return p;
+}
+inline void NemotronStreaming::set_allocated_offline_triton_model_version(std::string* offline_triton_model_version) {
+  if (offline_triton_model_version != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000002u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000002u;
+  }
+  _impl_.offline_triton_model_version_.SetAllocated(offline_triton_model_version, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.offline_triton_model_version_.IsDefault()) {
+    _impl_.offline_triton_model_version_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.NemotronStreaming.offline_triton_model_version)
+}
+
+// optional int64 check_status_timeout = 5;
+inline bool NemotronStreaming::_internal_has_check_status_timeout() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000010u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_check_status_timeout() const {
+  return _internal_has_check_status_timeout();
+}
+inline void NemotronStreaming::clear_check_status_timeout() {
+  _impl_.check_status_timeout_ = int64_t{0};
+  _impl_._has_bits_[0] &= ~0x00000010u;
+}
+inline int64_t NemotronStreaming::_internal_check_status_timeout() const {
+  return _impl_.check_status_timeout_;
+}
+inline int64_t NemotronStreaming::check_status_timeout() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.check_status_timeout)
+  return _internal_check_status_timeout();
+}
+inline void NemotronStreaming::_internal_set_check_status_timeout(int64_t value) {
+  _impl_._has_bits_[0] |= 0x00000010u;
+  _impl_.check_status_timeout_ = value;
+}
+inline void NemotronStreaming::set_check_status_timeout(int64_t value) {
+  _internal_set_check_status_timeout(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.check_status_timeout)
+}
+
+// string triton_server_host = 6;
+inline void NemotronStreaming::clear_triton_server_host() {
+  _impl_.triton_server_host_.ClearToEmpty();
+}
+inline const std::string& NemotronStreaming::triton_server_host() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.triton_server_host)
+  return _internal_triton_server_host();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void NemotronStreaming::set_triton_server_host(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.triton_server_host_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.triton_server_host)
+}
+inline std::string* NemotronStreaming::mutable_triton_server_host() {
+  std::string* _s = _internal_mutable_triton_server_host();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.NemotronStreaming.triton_server_host)
+  return _s;
+}
+inline const std::string& NemotronStreaming::_internal_triton_server_host() const {
+  return _impl_.triton_server_host_.Get();
+}
+inline void NemotronStreaming::_internal_set_triton_server_host(const std::string& value) {
+  
+  _impl_.triton_server_host_.Set(value, GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::_internal_mutable_triton_server_host() {
+  
+  return _impl_.triton_server_host_.Mutable(GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::release_triton_server_host() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.NemotronStreaming.triton_server_host)
+  return _impl_.triton_server_host_.Release();
+}
+inline void NemotronStreaming::set_allocated_triton_server_host(std::string* triton_server_host) {
+  if (triton_server_host != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.triton_server_host_.SetAllocated(triton_server_host, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.triton_server_host_.IsDefault()) {
+    _impl_.triton_server_host_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.NemotronStreaming.triton_server_host)
+}
+
+// optional int64 triton_server_port = 7;
+inline bool NemotronStreaming::_internal_has_triton_server_port() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000020u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_triton_server_port() const {
+  return _internal_has_triton_server_port();
+}
+inline void NemotronStreaming::clear_triton_server_port() {
+  _impl_.triton_server_port_ = int64_t{0};
+  _impl_._has_bits_[0] &= ~0x00000020u;
+}
+inline int64_t NemotronStreaming::_internal_triton_server_port() const {
+  return _impl_.triton_server_port_;
+}
+inline int64_t NemotronStreaming::triton_server_port() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.triton_server_port)
+  return _internal_triton_server_port();
+}
+inline void NemotronStreaming::_internal_set_triton_server_port(int64_t value) {
+  _impl_._has_bits_[0] |= 0x00000020u;
+  _impl_.triton_server_port_ = value;
+}
+inline void NemotronStreaming::set_triton_server_port(int64_t value) {
+  _internal_set_triton_server_port(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.triton_server_port)
+}
+
+// optional string language = 8;
+inline bool NemotronStreaming::_internal_has_language() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_language() const {
+  return _internal_has_language();
+}
+inline void NemotronStreaming::clear_language() {
+  _impl_.language_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000004u;
+}
+inline const std::string& NemotronStreaming::language() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.language)
+  return _internal_language();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void NemotronStreaming::set_language(ArgT0&& arg0, ArgT... args) {
+ _impl_._has_bits_[0] |= 0x00000004u;
+ _impl_.language_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.language)
+}
+inline std::string* NemotronStreaming::mutable_language() {
+  std::string* _s = _internal_mutable_language();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.NemotronStreaming.language)
+  return _s;
+}
+inline const std::string& NemotronStreaming::_internal_language() const {
+  return _impl_.language_.Get();
+}
+inline void NemotronStreaming::_internal_set_language(const std::string& value) {
+  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_.language_.Set(value, GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::_internal_mutable_language() {
+  _impl_._has_bits_[0] |= 0x00000004u;
+  return _impl_.language_.Mutable(GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::release_language() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.NemotronStreaming.language)
+  if (!_internal_has_language()) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000004u;
+  auto* p = _impl_.language_.Release();
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.language_.IsDefault()) {
+    _impl_.language_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  return p;
+}
+inline void NemotronStreaming::set_allocated_language(std::string* language) {
+  if (language != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000004u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000004u;
+  }
+  _impl_.language_.SetAllocated(language, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.language_.IsDefault()) {
+    _impl_.language_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.NemotronStreaming.language)
+}
+
+// optional int64 lookahead = 9;
+inline bool NemotronStreaming::_internal_has_lookahead() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000040u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_lookahead() const {
+  return _internal_has_lookahead();
+}
+inline void NemotronStreaming::clear_lookahead() {
+  _impl_.lookahead_ = int64_t{0};
+  _impl_._has_bits_[0] &= ~0x00000040u;
+}
+inline int64_t NemotronStreaming::_internal_lookahead() const {
+  return _impl_.lookahead_;
+}
+inline int64_t NemotronStreaming::lookahead() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.lookahead)
+  return _internal_lookahead();
+}
+inline void NemotronStreaming::_internal_set_lookahead(int64_t value) {
+  _impl_._has_bits_[0] |= 0x00000040u;
+  _impl_.lookahead_ = value;
+}
+inline void NemotronStreaming::set_lookahead(int64_t value) {
+  _internal_set_lookahead(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.lookahead)
+}
+
+// optional string word_timing = 10;
+inline bool NemotronStreaming::_internal_has_word_timing() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_word_timing() const {
+  return _internal_has_word_timing();
+}
+inline void NemotronStreaming::clear_word_timing() {
+  _impl_.word_timing_.ClearToEmpty();
+  _impl_._has_bits_[0] &= ~0x00000008u;
+}
+inline const std::string& NemotronStreaming::word_timing() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.word_timing)
+  return _internal_word_timing();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void NemotronStreaming::set_word_timing(ArgT0&& arg0, ArgT... args) {
+ _impl_._has_bits_[0] |= 0x00000008u;
+ _impl_.word_timing_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.word_timing)
+}
+inline std::string* NemotronStreaming::mutable_word_timing() {
+  std::string* _s = _internal_mutable_word_timing();
+  // @@protoc_insertion_point(field_mutable:ondewo.s2t.NemotronStreaming.word_timing)
+  return _s;
+}
+inline const std::string& NemotronStreaming::_internal_word_timing() const {
+  return _impl_.word_timing_.Get();
+}
+inline void NemotronStreaming::_internal_set_word_timing(const std::string& value) {
+  _impl_._has_bits_[0] |= 0x00000008u;
+  _impl_.word_timing_.Set(value, GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::_internal_mutable_word_timing() {
+  _impl_._has_bits_[0] |= 0x00000008u;
+  return _impl_.word_timing_.Mutable(GetArenaForAllocation());
+}
+inline std::string* NemotronStreaming::release_word_timing() {
+  // @@protoc_insertion_point(field_release:ondewo.s2t.NemotronStreaming.word_timing)
+  if (!_internal_has_word_timing()) {
+    return nullptr;
+  }
+  _impl_._has_bits_[0] &= ~0x00000008u;
+  auto* p = _impl_.word_timing_.Release();
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.word_timing_.IsDefault()) {
+    _impl_.word_timing_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  return p;
+}
+inline void NemotronStreaming::set_allocated_word_timing(std::string* word_timing) {
+  if (word_timing != nullptr) {
+    _impl_._has_bits_[0] |= 0x00000008u;
+  } else {
+    _impl_._has_bits_[0] &= ~0x00000008u;
+  }
+  _impl_.word_timing_.SetAllocated(word_timing, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.word_timing_.IsDefault()) {
+    _impl_.word_timing_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:ondewo.s2t.NemotronStreaming.word_timing)
+}
+
+// bool final_from_offline = 11;
+inline void NemotronStreaming::clear_final_from_offline() {
+  _impl_.final_from_offline_ = false;
+}
+inline bool NemotronStreaming::_internal_final_from_offline() const {
+  return _impl_.final_from_offline_;
+}
+inline bool NemotronStreaming::final_from_offline() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.final_from_offline)
+  return _internal_final_from_offline();
+}
+inline void NemotronStreaming::_internal_set_final_from_offline(bool value) {
+  
+  _impl_.final_from_offline_ = value;
+}
+inline void NemotronStreaming::set_final_from_offline(bool value) {
+  _internal_set_final_from_offline(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.final_from_offline)
+}
+
+// bool apply_transcribe_not_final_period = 12;
+inline void NemotronStreaming::clear_apply_transcribe_not_final_period() {
+  _impl_.apply_transcribe_not_final_period_ = false;
+}
+inline bool NemotronStreaming::_internal_apply_transcribe_not_final_period() const {
+  return _impl_.apply_transcribe_not_final_period_;
+}
+inline bool NemotronStreaming::apply_transcribe_not_final_period() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.apply_transcribe_not_final_period)
+  return _internal_apply_transcribe_not_final_period();
+}
+inline void NemotronStreaming::_internal_set_apply_transcribe_not_final_period(bool value) {
+  
+  _impl_.apply_transcribe_not_final_period_ = value;
+}
+inline void NemotronStreaming::set_apply_transcribe_not_final_period(bool value) {
+  _internal_set_apply_transcribe_not_final_period(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.apply_transcribe_not_final_period)
+}
+
+// optional float request_timeout_seconds = 13;
+inline bool NemotronStreaming::_internal_has_request_timeout_seconds() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000080u) != 0;
+  return value;
+}
+inline bool NemotronStreaming::has_request_timeout_seconds() const {
+  return _internal_has_request_timeout_seconds();
+}
+inline void NemotronStreaming::clear_request_timeout_seconds() {
+  _impl_.request_timeout_seconds_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000080u;
+}
+inline float NemotronStreaming::_internal_request_timeout_seconds() const {
+  return _impl_.request_timeout_seconds_;
+}
+inline float NemotronStreaming::request_timeout_seconds() const {
+  // @@protoc_insertion_point(field_get:ondewo.s2t.NemotronStreaming.request_timeout_seconds)
+  return _internal_request_timeout_seconds();
+}
+inline void NemotronStreaming::_internal_set_request_timeout_seconds(float value) {
+  _impl_._has_bits_[0] |= 0x00000080u;
+  _impl_.request_timeout_seconds_ = value;
+}
+inline void NemotronStreaming::set_request_timeout_seconds(float value) {
+  _internal_set_request_timeout_seconds(value);
+  // @@protoc_insertion_point(field_set:ondewo.s2t.NemotronStreaming.request_timeout_seconds)
 }
 
 // -------------------------------------------------------------------
@@ -35455,6 +37861,14 @@ ListS2tNormalizationPipelinesResponse::mutable_s2t_normalization_pipelines() {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
